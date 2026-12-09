@@ -25,7 +25,7 @@
           if (parsed && parsed.settings) {
             if (parsed.settings.theme === 'light' || parsed.settings.theme === 'dark') t = parsed.settings.theme;
             else if (parsed.settings.theme === 'glass') { t = 'dark'; s = 'glass'; }
-            if (parsed.settings.themeStyle === 'glass' || parsed.settings.themeStyle === 'classic') s = parsed.settings.themeStyle;
+            if (parsed.settings.themeStyle === 'glass' || parsed.settings.themeStyle === 'classic' || parsed.settings.themeStyle === 'gold') s = parsed.settings.themeStyle;
           }
         }
         document.documentElement.setAttribute('data-theme', t);
@@ -2642,6 +2642,258 @@
       .home-ver-badge { display: none !important; }
     }
     /* === [MOD-80, MOD-81, MOD-82, MOD-83, MOD-84, MOD-85 END] === */
+
+    /* === [MOD-86, MOD-87, MOD-88, MOD-89, MOD-90 START] === */
+
+    /* [MOD-86] Calm continuous floating-object animation for the Clock-side Logo */
+    .hero-transparent-logo::after {
+      display: none !important;
+      content: none !important;
+      animation: none !important;
+    }
+    .hero-transparent-logo img {
+      animation: heroEmblemFloat 5.6s ease-in-out infinite;
+      will-change: transform, filter;
+    }
+    @keyframes heroEmblemFloat {
+      0%, 100% {
+        transform: translate3d(0, 0px, 0) rotate(-0.8deg);
+        filter: drop-shadow(0 5px 10px rgba(var(--accent-rgb), 0.24));
+      }
+      50% {
+        transform: translate3d(0, -6px, 0) rotate(1.1deg);
+        filter: drop-shadow(0 13px 18px rgba(var(--accent-rgb), 0.34));
+      }
+    }
+
+    /* [MOD-87] 3rd Theme Style: Royal Gold (works in both Dark & Light modes, same app identity) */
+    html[data-style="gold"][data-theme="dark"] {
+      --accent: #E5B94C;
+      --accent-dark: #B68A1E;
+      --accent-rgb: 229, 185, 76;
+      --accent-soft: rgba(229, 185, 76, 0.16);
+      --bg: #0D0B07;
+      --surface: #17130B;
+      --surface-2: #221C10;
+      --ink: #FDF9EE;
+      --ink-2: #E6DAC0;
+      --muted: #B8A57E;
+      --border: rgba(229, 185, 76, 0.28);
+      --border-strong: rgba(229, 185, 76, 0.50);
+      --topbar-bg: #0A0804;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.36);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.44);
+    }
+    html[data-style="gold"][data-theme="dark"] body,
+    html[data-style="gold"][data-theme="dark"] .subwin {
+      background-color: #0D0B07 !important;
+    }
+    html[data-style="gold"][data-theme="dark"] .hub-card.primary-card {
+      background: linear-gradient(145deg, #D9AE3E 0%, #9E7316 100%);
+      color: #FFFDF7;
+      box-shadow: 0 10px 26px rgba(217, 174, 62, 0.34);
+    }
+    html[data-style="gold"][data-theme="dark"] .btn-orange,
+    html[data-style="gold"][data-theme="dark"] .btn-primary {
+      background: linear-gradient(135deg, #E5B94C 0%, #B68A1E 100%);
+      color: #161106;
+    }
+
+    html[data-style="gold"][data-theme="light"] {
+      --accent: #B8860B;
+      --accent-dark: #8E6506;
+      --accent-rgb: 184, 134, 11;
+      --accent-soft: #FEF9E7;
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-2: #FBF7EC;
+      --ink: #1C160A;
+      --ink-2: #4A3B1C;
+      --muted: #7C683E;
+      --border: #C9A959;
+      --border-strong: #9A7420;
+      --topbar-bg: #1A1408;
+      --shadow-sm: 0 3px 10px rgba(138, 101, 6, 0.10);
+    }
+    html[data-style="gold"][data-theme="light"] body,
+    html[data-style="gold"][data-theme="light"] .subwin {
+      background-color: #FFFFFF !important;
+    }
+    html[data-style="gold"][data-theme="light"] .hub-card.primary-card {
+      background: linear-gradient(145deg, #C79619 0%, #8E6506 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(184, 134, 11, 0.30);
+    }
+    html[data-style="gold"][data-theme="light"] .hero-strip,
+    html[data-style="gold"][data-theme="light"] .hub-card:not(.primary-card),
+    html[data-style="gold"][data-theme="light"] .block,
+    html[data-style="gold"][data-theme="light"] .record-card,
+    html[data-style="gold"][data-theme="light"] .cat-card,
+    html[data-style="gold"][data-theme="light"] .ic-contact-tile,
+    html[data-style="gold"][data-theme="light"] .mode-switcher,
+    html[data-style="gold"][data-theme="light"] .sheet-modal,
+    html[data-style="gold"][data-theme="light"] .ac-dropdown {
+      border: 1.5px solid #C9A959 !important;
+    }
+    html[data-style="gold"][data-theme="light"] .item-box {
+      border: 1.5px solid #9A7420 !important;
+      background: #FBF7EC !important;
+    }
+    html[data-style="gold"][data-theme="light"] input,
+    html[data-style="gold"][data-theme="light"] select,
+    html[data-style="gold"][data-theme="light"] textarea {
+      border: 1.5px solid #B5923C !important;
+    }
+    html[data-style="gold"][data-theme="light"] .btn:not(.btn-primary):not(.btn-danger):not(.btn-ok),
+    html[data-style="gold"][data-theme="light"] .tab-btn,
+    html[data-style="gold"][data-theme="light"] .mode-btn:not(.active),
+    html[data-style="gold"][data-theme="light"] .rec-btn,
+    html[data-style="gold"][data-theme="light"] .cat-btn {
+      border: 1.5px solid #C09E48 !important;
+    }
+
+    /* [MOD-89] Tiny orange Last Backup Date tag at bottom-right of Home screen */
+    .home-backup-badge {
+      position: absolute;
+      right: 12px;
+      left: auto;
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #F97316;
+      letter-spacing: 0.1px;
+      opacity: 0.9;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      z-index: 6;
+    }
+    .home-backup-badge.overdue {
+      color: #EF4444;
+    }
+
+    /* [MOD-90] Payment Receipts (وصولات التسديد) UI & Ledger 4-tab layout */
+    .mode-switcher.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .mode-switcher.cols-4 .mode-btn {
+      font-size: 12px;
+      padding: 8px 4px;
+      white-space: nowrap;
+    }
+    .paid-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+    .rec-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(var(--accent-rgb), 0.32);
+    }
+    .rec-summary-box {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .rec-sum-cell span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .rec-sum-cell strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .rec-after-bar {
+      margin: 8px 0 12px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(var(--accent-rgb), 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .rec-after-bar.full {
+      background: var(--ok-soft);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--ok);
+    }
+    .rec-preview-img-wrap {
+      width: 100%;
+      background: #0F172A;
+      border-radius: 14px;
+      padding: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+    .rec-preview-img-wrap img {
+      width: 100%;
+      max-height: 54vh;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+    .btn-grid.cols-4-rec {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    @media print {
+      .home-backup-badge { display: none !important; }
+      body.printing-receipt * { visibility: hidden !important; }
+      body.printing-receipt #receiptPrintMount,
+      body.printing-receipt #receiptPrintMount * {
+        visibility: visible !important;
+      }
+      body.printing-receipt #receiptPrintMount {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        background: #fff !important;
+        z-index: 999999 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      body.printing-receipt #receiptPrintMount img {
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+      }
+    }
+    /* === [MOD-86, MOD-87, MOD-88, MOD-89, MOD-90 END] === */
   </style>
 </head>
 <body>
@@ -2742,8 +2994,10 @@
     <div class="dev-wm-wrap" aria-hidden="true">
       <div class="dev-wm"></div>
     </div>
+    <!-- [MOD-89] Tiny Orange Last Backup Date Tag (Bottom-Right) -->
+    <div class="home-backup-badge" id="homeBackupBadge" dir="rtl" aria-hidden="true">آخر نسخ: لا يوجد</div>
     <!-- [MOD-85] Tiny Orange Version & Copyright Tag (Bottom-Left) -->
-    <div class="home-ver-badge" dir="ltr" aria-hidden="true">© v9.5</div>
+    <div class="home-ver-badge" dir="ltr" aria-hidden="true">© v9.6</div>
   </main>
 
   <!-- ==================== SUB-WINDOW 1: INVOICE EDITOR & A4 PREVIEW ==================== -->
@@ -2937,8 +3191,9 @@
 
     <div class="subwin-body">
       <div class="subwin-inner">
-        <div class="mode-switcher cols-3">
+        <div class="mode-switcher cols-4">
           <button type="button" class="mode-btn active" data-led-tab="completed">المكتملة (<span id="cntCompTab">0</span>)</button>
+          <button type="button" class="mode-btn" data-led-tab="receipts">الوصولات (<span id="cntRecTab">0</span>)</button>
           <button type="button" class="mode-btn" data-led-tab="suspended">المعلقة (<span id="cntHoldTab">0</span>)</button>
           <button type="button" class="mode-btn" data-led-tab="deleted">المحذوفة (<span id="cntDelTab">0</span>)</button>
         </div>
@@ -2950,6 +3205,12 @@
 
         <div id="ledgerCompletedPanel" class="panel active">
           <div id="completedListEl"></div>
+        </div>
+
+        <!-- [MOD-90] Payment Receipts Panel -->
+        <div id="ledgerReceiptsPanel" class="panel">
+          <button type="button" class="btn btn-ok" id="btnNewReceiptFromTab" style="width:100%; margin-bottom:10px; min-height:42px; font-size:14px;">+ إصدار وصل تسديد لفاتورة غير مكتملة السداد</button>
+          <div id="receiptsListEl"></div>
         </div>
 
         <div id="ledgerSuspendedPanel" class="panel">
@@ -3079,11 +3340,12 @@
           <div class="setting-item">
             <div class="setting-info">
               <h4>نمط الثيم</h4>
-              <p>كلاسيكي أو زجاجي (يعمل في المظلم والفاتح)</p>
+              <p>كلاسيكي، زجاجي أو ذهبي (يعمل في المظلم والفاتح)</p>
             </div>
             <div class="pill-switch" id="settingsStyleSwitch" style="background:var(--surface-2); border:1px solid var(--border);">
               <button type="button" data-style-val="classic" style="color:var(--ink);">كلاسيكي</button>
               <button type="button" data-style-val="glass" style="color:var(--ink);">زجاجي</button>
+              <button type="button" data-style-val="gold" style="color:var(--ink);">ذهبي</button>
             </div>
           </div>
 
@@ -3221,7 +3483,7 @@
         <div class="block">
           <div class="block-head">
             <h3 class="block-title"><span class="accent-bar"></span>نسخة احتياطية سريعة</h3>
-            <span class="chip-pill ltr-iso">Albayati iOS v9.5</span>
+            <span class="chip-pill ltr-iso">Albayati iOS v9.6</span>
           </div>
           <div class="btn-grid">
             <button type="button" class="btn btn-ok" id="btnSupExport">تصدير نسخة</button>
@@ -3232,6 +3494,114 @@
       </div>
     </div>
   </div>
+
+  <!-- ==================== MODAL: BACKUP 3-DAY REMINDER [MOD-88] ==================== -->
+  <div class="modal-bg" id="backupRemindModal">
+    <div class="sheet-modal">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>تذكير بالنسخ الاحتياطي</h3>
+        <button type="button" class="btn btn-light" id="btnCloseBackupRemind" style="min-height:34px; padding:0 10px;">✕</button>
+      </div>
+      <p id="backupRemindText" style="margin:4px 0 14px; font-size:14.5px; color:var(--ink-2); font-weight:700; line-height:1.55;">مضى أكثر من 3 أيام على آخر نسخة احتياطية. يُنصح بحفظ نسخة جديدة لحماية فواتيرك ووصولاتك.</p>
+      <div class="btn-grid">
+        <button type="button" class="btn btn-ok" id="btnBackupRemindNow">نسخ احتياطي الآن</button>
+        <button type="button" class="btn btn-light" id="btnBackupRemindLater">تذكيري لاحقاً</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ISSUE PAYMENT RECEIPT [MOD-90] ==================== -->
+  <div class="modal-bg" id="receiptModal">
+    <div class="sheet-modal" style="max-height:90vh; overflow-y:auto;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="recModalTitle">إصدار وصل تسديد</h3>
+        <button type="button" class="btn btn-light" id="btnCloseReceiptModal" style="min-height:34px; padding:0 10px;">✕</button>
+      </div>
+
+      <div class="field" id="recInvoiceSelectWrap" style="display:none; margin-bottom:10px;">
+        <label for="selRecInvoice">اختر الفاتورة غير مكتملة السداد</label>
+        <select id="selRecInvoice" class="inp"></select>
+      </div>
+
+      <div id="recInvoiceHeaderInfo" style="margin-bottom:8px; font-size:13.5px; font-weight:800; color:var(--accent);"></div>
+
+      <div class="rec-summary-box">
+        <div class="rec-sum-cell"><span>إجمالي الفاتورة</span><strong id="recSumTotal" class="ltr-iso">—</strong></div>
+        <div class="rec-sum-cell"><span>المسدد سابقاً</span><strong id="recSumPaid" class="ltr-iso">—</strong></div>
+        <div class="rec-sum-cell"><span>المتبقي الحالي</span><strong id="recSumRem" class="ltr-iso" style="color:var(--accent);">—</strong></div>
+      </div>
+
+      <div class="field" style="margin-bottom:9px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+          <label for="inpRecAmount" style="margin:0;">مبلغ التسديد الحالي</label>
+          <button type="button" class="btn btn-light" id="btnRecFillFull" style="min-height:26px; padding:2px 9px; font-size:11.5px; border-radius:8px;">تسديد كامل المتبقي</button>
+        </div>
+        <input type="text" inputmode="decimal" id="inpRecAmount" class="inp ltr-iso" placeholder="أدخل المبلغ المسدد..." autocomplete="off" />
+      </div>
+
+      <div class="grid-2" style="gap:8px; margin-bottom:9px;">
+        <div class="field">
+          <label for="inpRecDate">تاريخ التسديد</label>
+          <input type="date" id="inpRecDate" class="inp ltr-iso" />
+        </div>
+        <div class="field">
+          <label for="selRecMethod">طريقة الدفع</label>
+          <select id="selRecMethod" class="inp">
+            <option value="نقداً">نقداً</option>
+            <option value="تحويل مصرفي">تحويل مصرفي</option>
+            <option value="زين كاش">زين كاش</option>
+            <option value="ماستر كارد">ماستر كارد</option>
+            <option value="صك">صك</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:8px; margin-bottom:6px;">
+        <div class="field">
+          <label for="inpRecReceiver">المستلم (اختياري)</label>
+          <input type="text" id="inpRecReceiver" class="inp" placeholder="اسم المستلم أو المحاسب" />
+        </div>
+        <div class="field">
+          <label for="inpRecNote">ملاحظات (اختياري)</label>
+          <input type="text" id="inpRecNote" class="inp" placeholder="مثال: الدفعة الثانية" />
+        </div>
+      </div>
+
+      <div class="rec-after-bar" id="recAfterBar">
+        <span>المتبقي بعد هذا الوصل:</span>
+        <strong id="recAfterVal" class="ltr-iso">—</strong>
+      </div>
+
+      <div class="btn-grid">
+        <button type="button" class="btn btn-ok" id="btnConfirmIssueReceipt">إصدار ومعاينة الوصل</button>
+        <button type="button" class="btn btn-light" id="btnCancelIssueReceipt">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PAYMENT RECEIPT PREVIEW & SHARE [MOD-90] ==================== -->
+  <div class="modal-bg" id="receiptPreviewModal">
+    <div class="sheet-modal" style="max-height:92vh; overflow-y:auto;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="recPreviewTitle">معاينة وصل التسديد</h3>
+        <button type="button" class="btn btn-light" id="btnCloseRecPreview" style="min-height:34px; padding:0 10px;">✕</button>
+      </div>
+      <div class="rec-preview-img-wrap">
+        <img id="recPreviewImg" alt="معاينة وصل التسديد" />
+      </div>
+      <div class="btn-grid cols-3" style="gap:7px;">
+        <button type="button" class="btn btn-ok" id="btnRecSharePdf" style="min-height:42px; font-size:13px; padding:6px;">مشاركة PDF</button>
+        <button type="button" class="btn btn-orange" id="btnRecShareImg" style="min-height:42px; font-size:13px; padding:6px;">مشاركة صورة</button>
+        <button type="button" class="btn btn-light" id="btnRecPrint" style="min-height:42px; font-size:13px; padding:6px;">طباعة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden print mount for Payment Receipt [MOD-90] -->
+  <div id="receiptPrintMount" style="display:none;"><img id="receiptPrintImg" alt="وصل تسديد" /></div>
 
   <!-- ==================== MODAL 1: CALENDAR DATE PICKER [MOD-1] ==================== -->
   <div class="modal-bg" id="dateModal">
@@ -3455,12 +3825,13 @@
 
       let db = {
         updatedAt: Date.now(),
-        settings: { theme: 'dark', themeStyle: 'classic', currency: '$', nextSerial: 1 },
+        settings: { theme: 'dark', themeStyle: 'classic', currency: '$', nextSerial: 1, nextReceiptSerial: 1, lastBackupAt: null, backupTrackStart: Date.now(), lastBackupRemindAt: 0 },
         draft: newDraft(1, '$'),
         completed: [],
         suspended: [],
         deleted: [],
-        catalog: []
+        catalog: [],
+        receipts: []
       };
 
       let editingCompletedUid = null;
@@ -3574,6 +3945,9 @@
           if (!Array.isArray(db.suspended)) db.suspended = [];
           if (!Array.isArray(db.deleted)) db.deleted = [];
           if (!Array.isArray(db.catalog)) db.catalog = [];
+          if (!Array.isArray(db.receipts)) db.receipts = [];
+          if (!db.settings.nextReceiptSerial) db.settings.nextReceiptSerial = (db.receipts.reduce((m, r) => Math.max(m, Number(r.receiptSerial) || 0), 0) + 1);
+          if (!db.settings.backupTrackStart) db.settings.backupTrackStart = Date.now();
           if (db.settings.theme === 'glass') { db.settings.theme = 'dark'; db.settings.themeStyle = 'glass'; }
           if (!db.settings.themeStyle) db.settings.themeStyle = 'classic';
           // [MOD-60] Always start with a clean empty form (no draft persistence)
@@ -3692,7 +4066,8 @@
       /* === [MOD-11 & MOD-72] INDEPENDENT MODE (DARK/LIGHT) + THEME STYLE (CLASSIC/GLASS) === */
       function applyTheme(t, s) {
         const mode = t === 'light' ? 'light' : 'dark';
-        const style = (s || db.settings.themeStyle) === 'glass' ? 'glass' : 'classic';
+        const rawStyle = s || db.settings.themeStyle;
+        const style = (rawStyle === 'glass' || rawStyle === 'gold') ? rawStyle : 'classic';
         db.settings.theme = mode;
         db.settings.themeStyle = style;
         document.documentElement.setAttribute('data-theme', mode);
@@ -3701,7 +4076,9 @@
         if (mc) {
           mc.content = style === 'glass'
             ? (mode === 'dark' ? '#040D18' : '#0B2545')
-            : (mode === 'dark' ? '#060A13' : '#0F172A');
+            : style === 'gold'
+              ? (mode === 'dark' ? '#0A0804' : '#1A1408')
+              : (mode === 'dark' ? '#060A13' : '#0F172A');
         }
         document.querySelectorAll('#settingsThemeSwitch button').forEach(b => {
           b.classList.toggle('active', b.dataset.themeVal === mode);
@@ -4897,7 +5274,9 @@
       /* ===== [MOD-3, MOD-4, MOD-17 & MOD-18] LEDGER (COMPLETED, SUSPENDED & DELETED) ===== */
       function renderLedger() {
         purgeExpiredDeleted(true);
+        if (!Array.isArray(db.receipts)) db.receipts = [];
         document.getElementById('cntCompTab').textContent = String(db.completed.length);
+        document.getElementById('cntRecTab').textContent = String(db.receipts.length);
         document.getElementById('cntHoldTab').textContent = String(db.suspended.length);
         document.getElementById('cntDelTab').textContent = String(db.deleted.length);
 
@@ -4910,12 +5289,17 @@
         cEl.innerHTML = filtered.length ? '' : '<p style="text-align:center; color:var(--muted); padding:26px 0; font-weight:700;">لا توجد فواتير مكتملة بعد.</p>';
 
         filtered.forEach(inv => {
-          const fin = calcTotals(inv);
+          const pay = calcInvoicePaymentState(inv);
+          const fin = pay.fin;
           const remMs = getEditRemainingMs(inv);
           const canEdit = remMs > 0;
           const notesHtml = (inv.editHistory && inv.editHistory.length)
             ? `<div class="edit-notes-log">${inv.editHistory.map(h => `<div>• <strong>ملاحظة تعديل</strong> (<span class="ltr-iso">${fmtDate((h.at||'').slice(0,10))}</span>): ${esc(h.note)}</div>`).join('')}</div>`
             : '';
+          const payBadges = [
+            pay.isFullyPaid ? `<span class="paid-pill">مسددة بالكامل ✓</span>` : '',
+            pay.linkedReceipts.length ? `<span class="rec-count-pill">وصولات: ${pay.linkedReceipts.length}</span>` : ''
+          ].filter(Boolean).join(' ');
 
           const card = document.createElement('div');
           card.className = 'record-card';
@@ -4923,16 +5307,22 @@
             <div class="record-top">
               <div>
                 <h4>${esc(inv.customer || 'زبون غير محدد')} <span class="ltr-iso" style="color:var(--accent); font-size:14px;">${fmtSerial(inv.serial)}</span></h4>
-                <div class="record-meta">التاريخ: <span class="ltr-iso">${fmtDate(inv.date) || '—'}</span> • المتبقي: <strong class="ltr-iso">${fin.hasPrices ? fmtMoney(fin.remaining, inv.currency) : '—'}</strong></div>
+                <div class="record-meta">التاريخ: <span class="ltr-iso">${fmtDate(inv.date) || '—'}</span> • المتبقي: <strong class="ltr-iso" style="${pay.isFullyPaid ? 'color:var(--ok);' : ''}">${fin.hasPrices ? fmtMoney(pay.currentRemaining, inv.currency) : '—'}</strong></div>
+                ${payBadges ? `<div style="margin-top:4px; display:flex; gap:5px; flex-wrap:wrap;">${payBadges}</div>` : ''}
               </div>
               <span class="status-tag ${canEdit ? 'done' : 'lock'}">${canEdit ? ('تعديل: ' + fmtRemTimeAr(remMs)) : 'مقفلة (48س)'}</span>
             </div>
             ${notesHtml}
             <div class="btn-grid cols-3">
-              <button type="button" class="btn btn-orange" data-view="1" style="min-height:38px; font-size:13.5px;">معاينة A4</button>
-              <button type="button" class="btn btn-light"  data-edit="1" style="min-height:38px; font-size:13.5px;" ${canEdit ? '' : 'disabled'}>${canEdit ? 'تعديل' : 'انتهت المهلة'}</button>
-              <button type="button" class="btn btn-danger" data-del="1"  style="min-height:38px; font-size:13.5px;">حذف</button>
+              <button type="button" class="btn btn-orange" data-view="1" style="min-height:38px; font-size:13px;">معاينة A4</button>
+              <button type="button" class="btn btn-light"  data-edit="1" style="min-height:38px; font-size:13px;" ${canEdit ? '' : 'disabled'}>${canEdit ? 'تعديل' : 'انتهت المهلة'}</button>
+              <button type="button" class="btn btn-danger" data-del="1"  style="min-height:38px; font-size:13px;">حذف</button>
             </div>
+            ${(!pay.isFullyPaid && fin.hasPrices && pay.currentRemaining > 0) || pay.linkedReceipts.length ? `
+            <div class="btn-grid" style="margin-top:2px;">
+              ${(!pay.isFullyPaid && fin.hasPrices && pay.currentRemaining > 0) ? `<button type="button" class="btn btn-ok" data-pay-rec="1" style="min-height:36px; font-size:13px;">+ إصدار وصل تسديد</button>` : ''}
+              ${pay.linkedReceipts.length ? `<button type="button" class="btn btn-light" data-show-recs="1" style="min-height:36px; font-size:13px;">عرض الوصولات (${pay.linkedReceipts.length})</button>` : ''}
+            </div>` : ''}
           `;
           card.querySelector('[data-view]').addEventListener('click', () => {
             editingCompletedUid = null;
@@ -4973,6 +5363,14 @@
               renderHomeStats();
               toast('تم نقل الفاتورة إلى المحذوفات (تُحفظ 30 يوماً)');
             });
+          });
+          const payBtn = card.querySelector('[data-pay-rec]');
+          if (payBtn) payBtn.addEventListener('click', () => openIssueReceiptModal(inv.uid));
+          const showRecBtn = card.querySelector('[data-show-recs]');
+          if (showRecBtn) showRecBtn.addEventListener('click', () => {
+            document.getElementById('inpLedgerSearch').value = fmtSerial(inv.serial).replace('#', '');
+            switchLedgerTab('receipts');
+            renderLedger();
           });
           cEl.appendChild(card);
         });
@@ -5069,6 +5467,7 @@
           });
           dEl.appendChild(card);
         });
+        renderReceiptsList(q);
       }
 
       /* ===== PNG RENDERER (ZAIN FONT + EXACT OFFICIAL TEMPLATE) ===== */
@@ -5336,7 +5735,8 @@
             const file = new File([blob], fname, { type: 'application/json' });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
               await navigator.share({ title: 'نسخة احتياطية — البياتي للمسابح', files: [file] });
-              toast('اختر «حفظ في الملفات» لحفظ النسخة على الآيفون');
+              recordBackupCompleted();
+              toast('تم حفظ النسخة الاحتياطية وتحديث التاريخ');
               return;
             }
           } catch (e) {
@@ -5351,6 +5751,7 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1500);
+        recordBackupCompleted();
         toast('تم تصدير النسخة الاحتياطية بنجاح');
       }
 
@@ -5360,6 +5761,7 @@
           const file = new File([blob], `Albayati_Backup_${new Date().toISOString().slice(0,10)}.json`, { type: 'application/json' });
           if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({ title: 'نسخة احتياطية — البياتي للمسابح', files: [file] });
+            recordBackupCompleted();
             return;
           }
           exportBackupJson();
@@ -5556,6 +5958,559 @@
 
         // [MOD-79] Smooth Radial Light-Spread Wave transition between Dark & Light mode
         
+        
+        /* === [MOD-88 & MOD-89] BACKUP DATE BADGE + 3-DAY BACKUP REMINDER === */
+        const BACKUP_REMIND_MS = 3 * 24 * 60 * 60 * 1000;
+        const BACKUP_SNOOZE_MS = 24 * 60 * 60 * 1000;
+
+        function fmtBackupDateShort(ts) {
+          if (!ts) return '';
+          const d = new Date(ts);
+          if (isNaN(d.getTime())) return '';
+          const y = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, '0');
+          const day = String(d.getDate()).padStart(2, '0');
+          return `${y}/${m}/${day}`;
+        }
+
+        function updateHomeBackupBadge() {
+          const el = document.getElementById('homeBackupBadge');
+          if (!el) return;
+          const ts = db.settings && db.settings.lastBackupAt;
+          if (!ts) {
+            el.textContent = 'آخر نسخ: لا يوجد';
+            const started = (db.settings && db.settings.backupTrackStart) || Date.now();
+            el.classList.toggle('overdue', (Date.now() - started) >= BACKUP_REMIND_MS && db.completed.length > 0);
+            return;
+          }
+          const isOverdue = (Date.now() - ts) >= BACKUP_REMIND_MS;
+          el.textContent = `آخر نسخ: ${fmtBackupDateShort(ts)}`;
+          el.classList.toggle('overdue', isOverdue);
+        }
+
+        function recordBackupCompleted() {
+          db.settings.lastBackupAt = Date.now();
+          db.settings.lastBackupRemindAt = Date.now();
+          persistAllLayers();
+          updateHomeBackupBadge();
+        }
+
+        function checkThreeDayBackupReminder() {
+          const now = Date.now();
+          const lastRem = db.settings.lastBackupRemindAt || 0;
+          if (now - lastRem < BACKUP_SNOOZE_MS) return;
+          const lastBk = db.settings.lastBackupAt;
+          let shouldRemind = false;
+          let msg = '';
+          if (lastBk && (now - lastBk) >= BACKUP_REMIND_MS) {
+            const days = Math.floor((now - lastBk) / (24 * 60 * 60 * 1000));
+            shouldRemind = true;
+            msg = `مرّ ${days} أيام على آخر نسخة احتياطية (${fmtBackupDateShort(lastBk)}). يُنصح بحفظ نسخة احتياطية جديدة الآن لحماية فواتيرك ووصولاتك.`;
+          } else if (!lastBk && db.completed.length > 0 && db.settings.backupTrackStart && (now - db.settings.backupTrackStart) >= BACKUP_REMIND_MS) {
+            shouldRemind = true;
+            msg = 'مضى أكثر من 3 أيام دون أخذ نسخة احتياطية لبياناتك. يُنصح بحفظ نسخة احتياطية الآن.';
+          }
+          if (!shouldRemind) return;
+          const txt = document.getElementById('backupRemindText');
+          if (txt) txt.textContent = msg;
+          const m = document.getElementById('backupRemindModal');
+          if (m) m.classList.add('open');
+        }
+
+        document.getElementById('btnCloseBackupRemind').addEventListener('click', () => {
+          document.getElementById('backupRemindModal').classList.remove('open');
+        });
+        document.getElementById('btnBackupRemindLater').addEventListener('click', () => {
+          db.settings.lastBackupRemindAt = Date.now();
+          persistAllLayers();
+          document.getElementById('backupRemindModal').classList.remove('open');
+        });
+        document.getElementById('btnBackupRemindNow').addEventListener('click', () => {
+          document.getElementById('backupRemindModal').classList.remove('open');
+          exportBackupJson();
+        });
+
+        /* === [MOD-90] PAYMENT RECEIPTS (وصولات التسديد المرتبطة بالفواتير) === */
+        let activeReceiptInvoiceUid = null;
+        let activePreviewReceipt = null;
+        let cachedRecEmblemImg = null;
+        let cachedRecWordmarkImg = null;
+
+        function fmtReceiptSerial(n) {
+          return 'REC-' + String(Math.max(1, Number(n) || 1)).padStart(4, '0');
+        }
+
+        function switchLedgerTab(tabName) {
+          document.querySelectorAll('[data-led-tab]').forEach(x => x.classList.toggle('active', x.dataset.ledTab === tabName));
+          document.getElementById('ledgerCompletedPanel').classList.toggle('active', tabName === 'completed');
+          document.getElementById('ledgerReceiptsPanel').classList.toggle('active', tabName === 'receipts');
+          document.getElementById('ledgerSuspendedPanel').classList.toggle('active', tabName === 'suspended');
+          document.getElementById('ledgerDeletedPanel').classList.toggle('active', tabName === 'deleted');
+        }
+
+        function calcInvoicePaymentState(inv) {
+          const fin = calcTotals(inv);
+          const linkedReceipts = (db.receipts || [])
+            .filter(r => r.invoiceUid === inv.uid)
+            .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          const receiptsPaid = round2(linkedReceipts.reduce((acc, r) => acc + (Number(r.amount) || 0), 0));
+          const totalPaid = round2((fin.adv || 0) + receiptsPaid);
+          const currentRemaining = fin.hasPrices ? round2(Math.max(0, fin.net - totalPaid)) : NaN;
+          const isFullyPaid = fin.hasPrices && currentRemaining <= 0.005;
+          return { fin, linkedReceipts, receiptsPaid, totalPaid, currentRemaining, isFullyPaid };
+        }
+
+        function getUnpaidCompletedInvoices() {
+          return (db.completed || []).filter(inv => {
+            const p = calcInvoicePaymentState(inv);
+            return p.fin.hasPrices && !p.isFullyPaid && p.currentRemaining > 0.005;
+          });
+        }
+
+        function updateReceiptModalSummary() {
+          const inv = db.completed.find(x => x.uid === activeReceiptInvoiceUid);
+          if (!inv) return;
+          const pay = calcInvoicePaymentState(inv);
+          document.getElementById('recInvoiceHeaderInfo').textContent =
+            `الفاتورة ${fmtSerial(inv.serial)} — ${inv.customer || 'زبون غير محدد'}`;
+          document.getElementById('recSumTotal').textContent = fmtMoney(pay.fin.net, inv.currency);
+          document.getElementById('recSumPaid').textContent = fmtMoney(pay.totalPaid, inv.currency);
+          document.getElementById('recSumRem').textContent = fmtMoney(pay.currentRemaining, inv.currency);
+          updateReceiptAfterBar();
+        }
+
+        function updateReceiptAfterBar() {
+          const inv = db.completed.find(x => x.uid === activeReceiptInvoiceUid);
+          if (!inv) return;
+          const pay = calcInvoicePaymentState(inv);
+          const amt = parseNum(document.getElementById('inpRecAmount').value);
+          const validAmt = Number.isFinite(amt) && amt > 0 ? round2(amt) : 0;
+          const after = round2(Math.max(0, pay.currentRemaining - validAmt));
+          const bar = document.getElementById('recAfterBar');
+          const valEl = document.getElementById('recAfterVal');
+          if (validAmt > pay.currentRemaining + 0.005) {
+            bar.classList.remove('full');
+            valEl.textContent = 'المبلغ أكبر من المتبقي!';
+            valEl.style.color = 'var(--danger)';
+          } else if (after <= 0.005 && validAmt > 0) {
+            bar.classList.add('full');
+            valEl.textContent = '0 (مسددة بالكامل ✓)';
+            valEl.style.color = '';
+          } else {
+            bar.classList.remove('full');
+            valEl.textContent = fmtMoney(after, inv.currency);
+            valEl.style.color = '';
+          }
+        }
+
+        function openIssueReceiptModal(invoiceUid) {
+          const selWrap = document.getElementById('recInvoiceSelectWrap');
+          const selEl = document.getElementById('selRecInvoice');
+          if (invoiceUid) {
+            activeReceiptInvoiceUid = invoiceUid;
+            selWrap.style.display = 'none';
+          } else {
+            const unpaid = getUnpaidCompletedInvoices();
+            if (!unpaid.length) {
+              toast('لا توجد فواتير مكتملة متبقٍ عليها رصيد للتسديد');
+              return;
+            }
+            selEl.innerHTML = unpaid.map(inv => {
+              const p = calcInvoicePaymentState(inv);
+              return `<option value="${esc(inv.uid)}">${esc(inv.customer || 'بدون اسم')} — ${fmtSerial(inv.serial)} (المتبقي: ${fmtMoney(p.currentRemaining, inv.currency)})</option>`;
+            }).join('');
+            activeReceiptInvoiceUid = unpaid[0].uid;
+            selWrap.style.display = 'block';
+          }
+          document.getElementById('inpRecAmount').value = '';
+          document.getElementById('inpRecDate').value = new Date().toISOString().slice(0, 10);
+          document.getElementById('selRecMethod').value = 'نقداً';
+          document.getElementById('inpRecReceiver').value = '';
+          document.getElementById('inpRecNote').value = '';
+          updateReceiptModalSummary();
+          document.getElementById('receiptModal').classList.add('open');
+        }
+
+        document.getElementById('btnNewReceiptFromTab').addEventListener('click', () => openIssueReceiptModal(null));
+        document.getElementById('selRecInvoice').addEventListener('change', e => {
+          activeReceiptInvoiceUid = e.target.value;
+          updateReceiptModalSummary();
+        });
+        document.getElementById('inpRecAmount').addEventListener('input', updateReceiptAfterBar);
+        document.getElementById('btnRecFillFull').addEventListener('click', () => {
+          const inv = db.completed.find(x => x.uid === activeReceiptInvoiceUid);
+          if (!inv) return;
+          const pay = calcInvoicePaymentState(inv);
+          document.getElementById('inpRecAmount').value = String(pay.currentRemaining);
+          updateReceiptAfterBar();
+        });
+        document.getElementById('btnCloseReceiptModal').addEventListener('click', () => {
+          document.getElementById('receiptModal').classList.remove('open');
+        });
+        document.getElementById('btnCancelIssueReceipt').addEventListener('click', () => {
+          document.getElementById('receiptModal').classList.remove('open');
+        });
+
+        document.getElementById('btnConfirmIssueReceipt').addEventListener('click', async () => {
+          const inv = db.completed.find(x => x.uid === activeReceiptInvoiceUid);
+          if (!inv) { toast('يرجى اختيار فاتورة صالحة'); return; }
+          const pay = calcInvoicePaymentState(inv);
+          const amt = parseNum(document.getElementById('inpRecAmount').value);
+          if (!Number.isFinite(amt) || amt <= 0) {
+            toast('يرجى إدخال مبلغ تسديد صحيح');
+            return;
+          }
+          const cleanAmt = round2(amt);
+          if (cleanAmt > pay.currentRemaining + 0.005) {
+            toast('مبلغ التسديد يتجاوز الرصيد المتبقي على الفاتورة');
+            return;
+          }
+          const serial = db.settings.nextReceiptSerial || 1;
+          const rec = {
+            id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            receiptSerial: serial,
+            invoiceUid: inv.uid,
+            invoiceSerial: inv.serial,
+            customer: inv.customer || 'زبون غير محدد',
+            phone: inv.phone || '',
+            currency: inv.currency || '$',
+            date: document.getElementById('inpRecDate').value || new Date().toISOString().slice(0, 10),
+            amount: cleanAmt,
+            method: document.getElementById('selRecMethod').value || 'نقداً',
+            receiver: (document.getElementById('inpRecReceiver').value || '').trim(),
+            note: (document.getElementById('inpRecNote').value || '').trim(),
+            prevRemaining: pay.currentRemaining,
+            afterRemaining: round2(Math.max(0, pay.currentRemaining - cleanAmt)),
+            invoiceTotal: pay.fin.net,
+            createdAt: Date.now()
+          };
+          if (!Array.isArray(db.receipts)) db.receipts = [];
+          db.receipts.unshift(rec);
+          db.settings.nextReceiptSerial = serial + 1;
+          persistAllLayers();
+          document.getElementById('receiptModal').classList.remove('open');
+          renderLedger();
+          toast(`تم إصدار وصل التسديد ${fmtReceiptSerial(rec.receiptSerial)} بنجاح`);
+          await openReceiptPreviewModal(rec);
+        });
+
+        function renderReceiptsList(q) {
+          const el = document.getElementById('receiptsListEl');
+          if (!el) return;
+          const nq = normalizeAr(q || '');
+          const list = (db.receipts || []).filter(r => {
+            if (!nq) return true;
+            const hay = normalizeAr(`${r.customer || ''} ${fmtReceiptSerial(r.receiptSerial)} ${fmtSerial(r.invoiceSerial)} ${r.note || ''} ${r.method || ''}`);
+            return hay.includes(nq);
+          });
+          if (!list.length) {
+            el.innerHTML = '<p style="text-align:center; color:var(--muted); padding:26px 0; font-weight:700;">لا توجد وصولات تسديد مسجلة بعد.</p>';
+            return;
+          }
+          el.innerHTML = '';
+          list.forEach(rec => {
+            const card = document.createElement('div');
+            card.className = 'record-card';
+            const fullPaid = (Number(rec.afterRemaining) || 0) <= 0.005;
+            card.innerHTML = `
+              <div class="record-top">
+                <div>
+                  <h4>${esc(rec.customer)} <span class="ltr-iso" style="color:var(--accent); font-size:13.5px;">${fmtReceiptSerial(rec.receiptSerial)}</span></h4>
+                  <div class="record-meta">مرتبط بالفاتورة <strong class="ltr-iso">${fmtSerial(rec.invoiceSerial)}</strong> • التاريخ: <span class="ltr-iso">${fmtDate(rec.date)}</span></div>
+                  <div class="record-meta" style="margin-top:2px;">المبلغ المسدد: <strong class="ltr-iso" style="color:var(--ok);">${fmtMoney(rec.amount, rec.currency)}</strong> • المتبقي بعده: <strong class="ltr-iso">${fmtMoney(rec.afterRemaining, rec.currency)}</strong></div>
+                  ${rec.note ? `<div class="record-meta" style="margin-top:2px;">ملاحظة: ${esc(rec.note)}</div>` : ''}
+                </div>
+                <span class="status-tag ${fullPaid ? 'done' : 'hold'}">${fullPaid ? 'تسديد نهائي' : esc(rec.method || 'نقداً')}</span>
+              </div>
+              <div class="btn-grid">
+                <button type="button" class="btn btn-orange" data-rec-view="1" style="min-height:36px; font-size:13px;">معاينة ومشاركة الوصل</button>
+                <button type="button" class="btn btn-danger" data-rec-del="1" style="min-height:36px; font-size:13px;">حذف الوصل</button>
+              </div>
+            `;
+            card.querySelector('[data-rec-view]').addEventListener('click', () => openReceiptPreviewModal(rec));
+            card.querySelector('[data-rec-del]').addEventListener('click', () => {
+              openConfirm('حذف وصل التسديد', `حذف الوصل ${fmtReceiptSerial(rec.receiptSerial)}؟ سيُعاد المبلغ (${fmtMoney(rec.amount, rec.currency)}) تلقائياً إلى الرصيد المتبقي على الفاتورة ${fmtSerial(rec.invoiceSerial)}.`, () => {
+                db.receipts = db.receipts.filter(x => x.id !== rec.id);
+                persistAllLayers();
+                renderLedger();
+                toast('تم حذف الوصل وتحديث رصيد الفاتورة');
+              });
+            });
+            el.appendChild(card);
+          });
+        }
+
+        function loadImgCached(src, key) {
+          return new Promise(resolve => {
+            if (key === 'emblem' && cachedRecEmblemImg) return resolve(cachedRecEmblemImg);
+            if (key === 'wordmark' && cachedRecWordmarkImg) return resolve(cachedRecWordmarkImg);
+            const img = new Image();
+            img.onload = () => {
+              if (key === 'emblem') cachedRecEmblemImg = img;
+              if (key === 'wordmark') cachedRecWordmarkImg = img;
+              resolve(img);
+            };
+            img.onerror = () => resolve(null);
+            img.src = src;
+          });
+        }
+
+        async function renderReceiptCanvasHD(rec) {
+          const W = 1240, H = 1754;
+          const cv = document.createElement('canvas');
+          cv.width = W; cv.height = H;
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, W, H);
+
+          // Outer formal double border
+          ctx.strokeStyle = '#0F172A';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(36, 36, W - 72, H - 72);
+          ctx.strokeStyle = '#F37021';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(48, 48, W - 96, H - 96);
+
+          // Header dark navy banner
+          ctx.fillStyle = '#0F172A';
+          ctx.fillRect(50, 50, W - 100, 210);
+          ctx.fillStyle = '#F37021';
+          ctx.fillRect(50, 260, W - 100, 10);
+
+          const embSrc = document.querySelector('.brand-logo img')?.src || '';
+          const wmSrc = document.querySelector('.brand-wordmark')?.src || '';
+          const [embImg, wmImg] = await Promise.all([
+            embSrc ? loadImgCached(embSrc, 'emblem') : null,
+            wmSrc ? loadImgCached(wmSrc, 'wordmark') : null
+          ]);
+          if (embImg) ctx.drawImage(embImg, W - 210, 82, 130, 130);
+          if (wmImg) {
+            const wh = 64, ww = (wmImg.width / wmImg.height) * wh;
+            ctx.drawImage(wmImg, W - 230 - ww, 94, ww, wh);
+          }
+
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#E2E8F0';
+          ctx.font = '700 26px "Zain", sans-serif';
+          ctx.fillText('شركة البياتي لتجارة واستيراد المسابح المحدودة', W - 235, 198);
+          ctx.fillStyle = '#FDBA74';
+          ctx.font = '700 21px "Zain", sans-serif';
+          ctx.fillText('الوكيل الحصري لشركة SANPOL — فرع العراق', W - 235, 232);
+
+          // Receipt Title Pill
+          ctx.fillStyle = '#FFF3EB';
+          ctx.strokeStyle = '#F37021';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(W / 2 - 220, 305, 440, 74, 18);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#0F172A';
+          ctx.textAlign = 'center';
+          ctx.font = '800 38px "Zain", sans-serif';
+          ctx.fillText('وصل تسديد دفعة', W / 2, 355);
+
+          // Metadata row (Receipt Serial, Linked Invoice, Date)
+          const metaY = 415;
+          const boxW = (W - 180) / 3;
+          const metas = [
+            { lbl: 'رقم الوصل', val: fmtReceiptSerial(rec.receiptSerial), accent: true },
+            { lbl: 'مرتبط بالفاتورة رقم', val: fmtSerial(rec.invoiceSerial), accent: true },
+            { lbl: 'تاريخ التسديد', val: fmtDate(rec.date), accent: false }
+          ];
+          metas.forEach((m, idx) => {
+            const x = W - 80 - (idx + 1) * boxW - idx * 10;
+            ctx.fillStyle = '#F8FAFC';
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(x, metaY, boxW, 92, 14); ctx.fill(); ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#64748B';
+            ctx.font = '700 22px "Zain", sans-serif';
+            ctx.fillText(m.lbl, x + boxW / 2, metaY + 34);
+            ctx.fillStyle = m.accent ? '#D65A10' : '#0F172A';
+            ctx.font = '800 30px "Zain", sans-serif';
+            ctx.fillText(m.val, x + boxW / 2, metaY + 74);
+          });
+
+          // Customer & Payment Info Card
+          const infoY = 540;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#94A3B8';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(80, infoY, W - 160, 260, 18); ctx.fill(); ctx.stroke();
+
+          const rows = [
+            ['استلمنا من السيد / السادة:', rec.customer || '—'],
+            ['رقم الهاتف:', rec.phone || '—'],
+            ['طريقة الدفع:', rec.method || 'نقداً'],
+            ['المستلم / المحاسب:', rec.receiver || 'إدارة شركة البياتي']
+          ];
+          ctx.textAlign = 'right';
+          rows.forEach((r, i) => {
+            const ry = infoY + 54 + i * 56;
+            if (i > 0) {
+              ctx.strokeStyle = '#E2E8F0';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath(); ctx.moveTo(110, ry - 36); ctx.lineTo(W - 110, ry - 36); ctx.stroke();
+            }
+            ctx.fillStyle = '#475569';
+            ctx.font = '700 26px "Zain", sans-serif';
+            ctx.fillText(r[0], W - 115, ry);
+            ctx.fillStyle = '#0F172A';
+            ctx.font = '800 28px "Zain", sans-serif';
+            ctx.fillText(r[1], W - 430, ry);
+          });
+
+          // Highlighted Amount Paid Box
+          const amtY = 840;
+          ctx.fillStyle = '#ECFDF5';
+          ctx.strokeStyle = '#059669';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(80, amtY, W - 160, 155, 20); ctx.fill(); ctx.stroke();
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#047857';
+          ctx.font = '700 28px "Zain", sans-serif';
+          ctx.fillText('المبلغ المستلم بموجب هذا الوصل', W / 2, amtY + 48);
+          ctx.fillStyle = '#065F46';
+          ctx.font = '800 58px "Zain", sans-serif';
+          ctx.fillText(fmtMoney(rec.amount, rec.currency), W / 2, amtY + 122);
+
+          // 3-Column Financial Reconciliation Summary
+          const finY = 1035;
+          const fins = [
+            { lbl: 'صافي إجمالي الفاتورة', val: fmtMoney(rec.invoiceTotal, rec.currency), col: '#0F172A' },
+            { lbl: 'المتبقي قبل الوصل', val: fmtMoney(rec.prevRemaining, rec.currency), col: '#B45309' },
+            { lbl: 'المتبقي بعد الوصل', val: fmtMoney(rec.afterRemaining, rec.currency), col: rec.afterRemaining <= 0.005 ? '#059669' : '#DC2626' }
+          ];
+          fins.forEach((f, idx) => {
+            const x = W - 80 - (idx + 1) * boxW - idx * 10;
+            ctx.fillStyle = '#F8FAFC';
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(x, finY, boxW, 120, 16); ctx.fill(); ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#475569';
+            ctx.font = '700 22px "Zain", sans-serif';
+            ctx.fillText(f.lbl, x + boxW / 2, finY + 42);
+            ctx.fillStyle = f.col;
+            ctx.font = '800 34px "Zain", sans-serif';
+            ctx.fillText(f.val, x + boxW / 2, finY + 94);
+          });
+
+          // Full-paid badge if balance hit 0
+          if ((Number(rec.afterRemaining) || 0) <= 0.005) {
+            ctx.fillStyle = '#059669';
+            ctx.beginPath(); ctx.roundRect(W / 2 - 210, 1185, 420, 58, 29); ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.font = '800 28px "Zain", sans-serif';
+            ctx.fillText('✓ تم تسديد كامل مبلغ الفاتورة بالكامل', W / 2, 1223);
+          }
+
+          // Notes box
+          if (rec.note) {
+            const ny = 1272;
+            ctx.fillStyle = '#FFFBEB';
+            ctx.strokeStyle = '#F59E0B';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(80, ny, W - 160, 88, 14); ctx.fill(); ctx.stroke();
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#92400E';
+            ctx.font = '700 25px "Zain", sans-serif';
+            ctx.fillText('ملاحظات: ' + rec.note, W - 110, ny + 54);
+          }
+
+          // Signatures Footer
+          const sigY = 1480;
+          ctx.strokeStyle = '#94A3B8';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(140, sigY + 60); ctx.lineTo(480, sigY + 60);
+          ctx.moveTo(W - 480, sigY + 60); ctx.lineTo(W - 140, sigY + 60);
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#334155';
+          ctx.font = '800 26px "Zain", sans-serif';
+          ctx.fillText('توقيع المستلم / الشركة', W - 310, sigY);
+          ctx.fillText('توقيع الزبون', 310, sigY);
+
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '700 20px "Zain", sans-serif';
+          ctx.fillText('تم إصدار هذا الوصل إلكترونياً عبر نظام فواتير شركة البياتي للمسابح — SANPOL', W / 2, H - 82);
+
+          return cv;
+        }
+
+        async function openReceiptPreviewModal(rec) {
+          activePreviewReceipt = rec;
+          document.getElementById('recPreviewTitle').textContent = `وصل تسديد ${fmtReceiptSerial(rec.receiptSerial)}`;
+          const cv = await renderReceiptCanvasHD(rec);
+          document.getElementById('recPreviewImg').src = cv.toDataURL('image/png');
+          document.getElementById('receiptPreviewModal').classList.add('open');
+        }
+
+        document.getElementById('btnCloseRecPreview').addEventListener('click', () => {
+          document.getElementById('receiptPreviewModal').classList.remove('open');
+        });
+
+        document.getElementById('btnRecSharePdf').addEventListener('click', async () => {
+          if (!activePreviewReceipt) return;
+          try {
+            toast('جارٍ تجهيز وصل التسديد بصيغة PDF...');
+            const cv = await renderReceiptCanvasHD(activePreviewReceipt);
+            const dataUrl = cv.toDataURL('image/jpeg', 0.94);
+            const bin = atob(dataUrl.split(',')[1]);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const pdfBlob = buildA4PdfFromJpegBytes(bytes, cv.width, cv.height);
+            const fname = `Albayati_${fmtReceiptSerial(activePreviewReceipt.receiptSerial)}.pdf`;
+            const file = new File([pdfBlob], fname, { type: 'application/pdf' });
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: `وصل تسديد ${fmtReceiptSerial(activePreviewReceipt.receiptSerial)}`, files: [file] });
+              return;
+            }
+            const url = URL.createObjectURL(pdfBlob);
+            const a = document.createElement('a'); a.href = url; a.download = fname;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+          } catch (e) {
+            if (!e || e.name !== 'AbortError') toast('تعذر مشاركة ملف PDF');
+          }
+        });
+
+        document.getElementById('btnRecShareImg').addEventListener('click', async () => {
+          if (!activePreviewReceipt) return;
+          try {
+            const cv = await renderReceiptCanvasHD(activePreviewReceipt);
+            const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+            const fname = `Albayati_${fmtReceiptSerial(activePreviewReceipt.receiptSerial)}.png`;
+            const file = new File([blob], fname, { type: 'image/png' });
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: `وصل تسديد ${fmtReceiptSerial(activePreviewReceipt.receiptSerial)}`, files: [file] });
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = fname;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+          } catch (e) {
+            if (!e || e.name !== 'AbortError') toast('تعذر مشاركة صورة الوصل');
+          }
+        });
+
+        document.getElementById('btnRecPrint').addEventListener('click', async () => {
+          if (!activePreviewReceipt) return;
+          const cv = await renderReceiptCanvasHD(activePreviewReceipt);
+          document.getElementById('receiptPrintImg').src = cv.toDataURL('image/png');
+          document.body.classList.add('printing-receipt');
+          setTimeout(() => {
+            window.print();
+            setTimeout(() => document.body.classList.remove('printing-receipt'), 500);
+          }, 120);
+        });
+
         // [MOD-81] Prevent double-tap zoom & iOS Safari page pinch zoom everywhere outside .preview-stage
         (function initNoDoubleTapZoom() {
           const inPreview = el => el && el.closest && !!el.closest('.preview-stage');
@@ -5777,11 +6732,7 @@
         // Ledger tabs & search
         document.querySelectorAll('[data-led-tab]').forEach(b => {
           b.addEventListener('click', () => {
-            const t = b.dataset.ledTab;
-            document.querySelectorAll('[data-led-tab]').forEach(x => x.classList.toggle('active', x === b));
-            document.getElementById('ledgerCompletedPanel').classList.toggle('active', t === 'completed');
-            document.getElementById('ledgerSuspendedPanel').classList.toggle('active', t === 'suspended');
-            document.getElementById('ledgerDeletedPanel').classList.toggle('active', t === 'deleted');
+            switchLedgerTab(b.dataset.ledTab);
           });
         });
         document.getElementById('inpLedgerSearch').addEventListener('input', renderLedger);
@@ -5912,13 +6863,17 @@
         updateHomeClock();
         setInterval(updateHomeClock, 250);
         renderHomeStats();
+        updateHomeBackupBadge();
         syncDraftToUI();
         // [MOD-42] Smoothly dismiss slower Splash Screen after entrance animation settles
         setTimeout(() => {
           const sp = document.getElementById('appSplash');
           if (sp) {
             sp.classList.add('hide');
-            setTimeout(() => { sp.style.display = 'none'; }, 660);
+            setTimeout(() => {
+              sp.style.display = 'none';
+              checkThreeDayBackupReminder();
+            }, 660);
           }
         }, 2150);
 
