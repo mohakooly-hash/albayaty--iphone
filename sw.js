@@ -1,4 +1,4 @@
-const CACHE_NAME = 'albayati-ios-v9-0-cache';
+const CACHE_NAME = 'albayati-ios-v9-1-cache';
 const ASSETS = [
   './',
   './index.html',
