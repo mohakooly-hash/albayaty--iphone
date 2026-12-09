@@ -6841,32 +6841,38 @@
         window.addEventListener('beforeunload', persistAllLayers);
       }
 
-      /* ===== BOOT ===== */
-      (async function boot() {
-        await hydrateFromTripleVault();
-        bindEvents();
-        applyTheme(db.settings.theme);
-        updateHomeClock();
-        setInterval(updateHomeClock, 250);
-        renderHomeStats();
-        updateHomeBackupBadge();
-        syncDraftToUI();
-        // [MOD-42] Smoothly dismiss slower Splash Screen after entrance animation settles
-        setTimeout(() => {
-          const sp = document.getElementById('appSplash');
-          if (sp) {
-            sp.classList.add('hide');
-            setTimeout(() => {
-              sp.style.display = 'none';
-              checkThreeDayBackupReminder();
-            }, 660);
-          }
-        }, 2150);
-
-        // [MOD-26] Register iPhone PWA Offline Service Worker (GitHub Pages)
+      /* ===== BOOT (FAILSAFE SPLASH + EARLY SW UPDATE) ===== */
+      // Register Service Worker immediately & independently so updates always apply
+      try {
         if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js').then(reg => {
+            try { reg.update(); } catch (e) {}
+          }).catch(() => {});
         }
+      } catch (e) {}
+
+      function dismissAppSplash() {
+        const sp = document.getElementById('appSplash');
+        if (!sp || sp.dataset.dismissed === '1') return;
+        sp.dataset.dismissed = '1';
+        sp.style.opacity = '0';
+        sp.classList.add('hide');
+        setTimeout(() => {
+          sp.style.display = 'none';
+          try { checkThreeDayBackupReminder(); } catch (e) {}
+        }, 620);
+      }
+      // Failsafe: Splash screen can NEVER stay stuck even if any async storage call stalls
+      setTimeout(dismissAppSplash, 2150);
+
+      (async function boot() {
+        try { await hydrateFromTripleVault(); } catch (e) {}
+        try { bindEvents(); } catch (e) {}
+        try { applyTheme(db.settings.theme); } catch (e) {}
+        try { updateHomeClock(); setInterval(updateHomeClock, 250); } catch (e) {}
+        try { renderHomeStats(); } catch (e) {}
+        try { updateHomeBackupBadge(); } catch (e) {}
+        try { syncDraftToUI(); } catch (e) {}
         setTimeout(pushNavGuard, 300);
       })();
     })();

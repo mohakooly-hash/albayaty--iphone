@@ -1,4 +1,4 @@
-const CACHE_NAME = 'albayati-ios-v9-6-1-cache';
+const CACHE_NAME = 'albayati-ios-v9-6-2-cache';
 const ASSETS = [
   './',
   './index.html',
@@ -24,6 +24,17 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  const isNav = event.request.mode === 'navigate' || (event.request.url && event.request.url.endsWith('.html'));
+  if (isNav) {
+    event.respondWith(
+      fetch(event.request).then(resp => {
+        const copy = resp.clone();
+        caches.open(CACHE_NAME).then(c => c.put(event.request, copy)).catch(() => {});
+        return resp;
+      }).catch(() => caches.match(event.request).then(c => c || caches.match('./index.html')))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then(cached => cached || fetch(event.request).then(resp => {
       const copy = resp.clone();
