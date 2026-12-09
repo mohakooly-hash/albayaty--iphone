@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark" style="background-color:#0B1120;">
+<html lang="ar" dir="rtl" data-theme="dark" data-style="classic">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
@@ -67,7 +67,7 @@
       --accent-dark: #D65A10;
       --accent-rgb: 243, 112, 33;
       --accent-soft: #FFF3EB;
-      --bg: #F2F5F9;
+      --bg: #FFFFFF;
       --surface: #FFFFFF;
       --surface-2: #F8FAFC;
       --ink: #0F172A;
@@ -2205,9 +2205,136 @@
       box-shadow: 0 2px 6px rgba(16, 185, 129, 0.28);
     }
     /* === [MOD-66, MOD-67, MOD-70, MOD-71 END] === */
+
+    /* === [MOD-76, MOD-77, MOD-78, MOD-79 START] Non-Overlapping Home Header, Zero Scrollbars, White Light BG & Light-Spread Transition === */
+    /* [MOD-77] Completely hide scrollbars everywhere while keeping silky smooth iOS momentum scrolling */
+    *, *::before, *::after, html, body, .home-wrap, .subwin-body, .ac-dropdown, .wheel-scroll {
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    *::-webkit-scrollbar,
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    .home-wrap::-webkit-scrollbar,
+    .subwin-body::-webkit-scrollbar,
+    .ac-dropdown::-webkit-scrollbar,
+    .wheel-scroll::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      background: transparent !important;
+    }
+
+    html {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* [MOD-76] Fixed Flex Shell: Home Header NEVER gets overlapped by Clock Strip on pull/scroll up */
+    body {
+      height: 100dvh;
+      max-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: 0;
+    }
+
+    .home-header {
+      position: relative !important;
+      top: auto !important;
+      flex-shrink: 0;
+      z-index: 35;
+    }
+
+    .home-wrap {
+      flex: 1 1 auto;
+      min-height: 0 !important;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      padding: 12px 12px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* [MOD-77] Silky GPU-composited transitions & smooth scrolling across sub-windows */
+    .subwin {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.30s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .subwin-body {
+      scroll-behavior: smooth;
+      overscroll-behavior-y: contain;
+    }
+    .hub-card, .btn, .mode-btn, .item-box, .record-card, .cat-card, .sheet-modal {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, opacity 0.24s ease;
+    }
+
+    /* [MOD-78] Ensure Light Mode classic background is pure white */
+    html[data-theme="light"][data-style="classic"] body,
+    html[data-theme="light"][data-style="classic"] .subwin {
+      background-color: #FFFFFF !important;
+    }
+
+    /* [MOD-79] Smooth Radial Light-Spread Wave on Dark <-> Light Mode Switch */
+    .theme-light-wave {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 120vmax;
+      height: 120vmax;
+      margin-left: -60vmax;
+      margin-top: -60vmax;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99990;
+      opacity: 0;
+      transform: translate3d(var(--wx, 50vw), var(--wy, 40px), 0) scale(0.02);
+      will-change: transform, opacity;
+    }
+    .theme-light-wave.to-light {
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(255, 248, 236, 0.88) 42%,
+        rgba(255, 198, 130, 0.36) 72%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: lightSpreadWave 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .theme-light-wave.to-dark {
+      background: radial-gradient(
+        circle,
+        rgba(8, 13, 25, 0.96) 0%,
+        rgba(14, 23, 42, 0.88) 44%,
+        rgba(56, 189, 248, 0.22) 74%,
+        rgba(8, 13, 25, 0) 100%
+      );
+      animation: lightSpreadWave 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes lightSpreadWave {
+      0% {
+        opacity: 0.95;
+        transform: translate3d(var(--wx, 50vw), var(--wy, 40px), 0) scale(0.02);
+      }
+      55% {
+        opacity: 0.92;
+        transform: translate3d(var(--wx, 50vw), var(--wy, 40px), 0) scale(1.45);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--wx, 50vw), var(--wy, 40px), 0) scale(2.45);
+      }
+    }
+    /* === [MOD-76, MOD-77, MOD-78, MOD-79 END] === */
   </style>
 </head>
-<body style="background-color:#0B1120;">
+<body>
   <!-- [MOD-42 & MOD-43] Zero-Flash Smooth Slow Splash Screen -->
   <div class="app-splash" id="appSplash" aria-hidden="true" style="background-color:#0B1120;opacity:1;">
     <div class="splash-stack">
@@ -2216,6 +2343,8 @@
     </div>
   </div>
   <div class="ios-top-shield" aria-hidden="true"></div>
+  <!-- [MOD-79] Radial Light-Spread Overlay -->
+  <div class="theme-light-wave" id="themeLightWave" aria-hidden="true"></div>
   <!-- ==================== HOME HEADER ==================== -->
   <header class="home-header">
     <div class="home-header-inner">
@@ -2780,7 +2909,7 @@
         <div class="block">
           <div class="block-head">
             <h3 class="block-title"><span class="accent-bar"></span>نسخة احتياطية سريعة</h3>
-            <span class="chip-pill ltr-iso">Albayati iOS v9.3</span>
+            <span class="chip-pill ltr-iso">Albayati iOS v9.4</span>
           </div>
           <div class="btn-grid">
             <button type="button" class="btn btn-ok" id="btnSupExport">تصدير نسخة</button>
@@ -3387,7 +3516,8 @@
       function openSubWindow(winId, opts = {}) {
         // [MOD-29] Save current scroll position before navigating
         if (!activeWinId) {
-          scrollMap.home = window.scrollY || document.documentElement.scrollTop || 0;
+          const hv = document.getElementById('homeView');
+          scrollMap.home = hv ? hv.scrollTop : 0;
         } else {
           const curSc = getWinScroller(activeWinId);
           if (curSc) scrollMap[activeWinId] = curSc.scrollTop;
@@ -3439,7 +3569,7 @@
         activeWinId = null;
         document.body.classList.remove('has-subwin');
         renderHomeStats();
-        requestAnimationFrame(() => { window.scrollTo({ top: scrollMap.home || 0, behavior: 'instant' }); });
+        requestAnimationFrame(() => { const hv = document.getElementById('homeView'); if (hv) hv.scrollTop = scrollMap.home || 0; });
       }
 
       function saveEditedCompletedInvoice(onSuccess) {
@@ -5112,11 +5242,43 @@
           }
         } catch (e) {}
 
-        // [MOD-72] Top-bar button toggles strictly between Dark and Light mode (keeps current themeStyle)
-        document.getElementById('btnQuickTheme').addEventListener('click', () => {
+        // [MOD-79] Smooth Radial Light-Spread Wave transition between Dark & Light mode
+        let waveTimer1 = null, waveTimer2 = null;
+        function switchThemeWithLightWave(nextMode, originEl) {
+          if (nextMode === db.settings.theme) return;
+          const wave = document.getElementById('themeLightWave');
+          if (!wave) {
+            applyTheme(nextMode, db.settings.themeStyle);
+            persistAllLayers();
+            return;
+          }
+          clearTimeout(waveTimer1);
+          clearTimeout(waveTimer2);
+          let wx = window.innerWidth / 2;
+          let wy = 44;
+          if (originEl && originEl.getBoundingClientRect) {
+            const r = originEl.getBoundingClientRect();
+            wx = r.left + r.width / 2;
+            wy = r.top + r.height / 2;
+          }
+          wave.classList.remove('to-light', 'to-dark');
+          wave.style.setProperty('--wx', wx.toFixed(1) + 'px');
+          wave.style.setProperty('--wy', wy.toFixed(1) + 'px');
+          void wave.offsetWidth;
+          wave.classList.add(nextMode === 'light' ? 'to-light' : 'to-dark');
+          waveTimer1 = setTimeout(() => {
+            applyTheme(nextMode, db.settings.themeStyle);
+            persistAllLayers();
+          }, 170);
+          waveTimer2 = setTimeout(() => {
+            wave.classList.remove('to-light', 'to-dark');
+          }, 640);
+        }
+
+        // [MOD-72 & MOD-79] Top-bar button toggles strictly between Dark and Light mode with radial light spread
+        document.getElementById('btnQuickTheme').addEventListener('click', e => {
           const next = db.settings.theme === 'dark' ? 'light' : 'dark';
-          applyTheme(next, db.settings.themeStyle);
-          persistAllLayers();
+          switchThemeWithLightWave(next, e.currentTarget);
         });
 
         // Invoice tabs
@@ -5289,7 +5451,7 @@
 
         // Settings controls [MOD-72]
         document.querySelectorAll('#settingsThemeSwitch button').forEach(b => {
-          b.addEventListener('click', () => { applyTheme(b.dataset.themeVal, db.settings.themeStyle); persistAllLayers(); });
+          b.addEventListener('click', e => { switchThemeWithLightWave(b.dataset.themeVal, e.currentTarget); });
         });
         document.querySelectorAll('#settingsStyleSwitch button').forEach(b => {
           b.addEventListener('click', () => { applyTheme(db.settings.theme, b.dataset.styleVal); persistAllLayers(); });
