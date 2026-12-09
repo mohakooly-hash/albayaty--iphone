@@ -1,15 +1,15 @@
 {
-  "name": "البياتي للمسابح — نظام الفواتير الذكي",
+  "name": "البياتي للمسابح — ALBAYATI FIBER POOLS",
   "short_name": "البياتي للمسابح",
-  "description": "نظام فواتير شركة البياتي لتجارة واستيراد المسابح المحدودة (إصدار الآيفون)",
+  "description": "نظام فواتير شركة البياتي لتجارة واستيراد المسابح المحدودة — إصدار الآيفون",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0F172A",
-  "theme_color": "#0F172A",
-  "lang": "ar",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
   "dir": "rtl",
+  "lang": "ar",
   "icons": [
     {
       "src": "./apple-touch-icon.png",
