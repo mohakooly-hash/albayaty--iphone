@@ -1613,74 +1613,143 @@
     }
     /* === [MOD-42 & MOD-43 END] === */
 
-    /* === [MOD-41 START] Translucent Glass Theme (Al-Bayati Identity) === */
+    /* === [MOD-41 & MOD-65 START] Pure Colorless Transparent Glass Theme (Border-Only Glow) === */
     html[data-theme="glass"] {
       --accent: #FF8230;
       --accent-dark: #EA580C;
       --accent-rgb: 255, 130, 48;
-      --accent-soft: rgba(255, 130, 48, 0.18);
-      --bg: #0B1222;
-      --surface: rgba(24, 37, 62, 0.52);
-      --surface-2: rgba(15, 24, 43, 0.48);
+      --accent-soft: rgba(255, 255, 255, 0.05);
+      --bg: #07090E;
+      --surface: rgba(255, 255, 255, 0.035);
+      --surface-2: rgba(255, 255, 255, 0.025);
       --ink: #F8FAFC;
       --ink-2: #E2E8F0;
-      --muted: #A3B5CC;
+      --muted: #94A3B8;
       --border: rgba(255, 255, 255, 0.16);
-      --border-strong: rgba(255, 255, 255, 0.26);
-      --topbar-bg: #09101E;
-      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
-      --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.54);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --topbar-bg: #07090E;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.34);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.6);
       --ok: #34D399;
-      --ok-soft: rgba(16, 185, 129, 0.2);
+      --ok-soft: rgba(16, 185, 129, 0.12);
       --warn: #FBBF24;
-      --warn-soft: rgba(245, 158, 11, 0.2);
+      --warn-soft: rgba(245, 158, 11, 0.12);
       --danger: #F87171;
-      --danger-soft: rgba(239, 68, 68, 0.2);
+      --danger-soft: rgba(239, 68, 68, 0.12);
     }
 
     html[data-theme="glass"] body,
     html[data-theme="glass"] .subwin {
-      background:
-        radial-gradient(circle at 14% 12%, rgba(255, 130, 48, 0.24) 0%, transparent 44%),
-        radial-gradient(circle at 86% 26%, rgba(56, 189, 248, 0.18) 0%, transparent 46%),
-        radial-gradient(circle at 50% 92%, rgba(255, 130, 48, 0.14) 0%, transparent 50%),
-        linear-gradient(165deg, #09101E 0%, #101C33 52%, #0A1120 100%) !important;
+      background: linear-gradient(180deg, #07090E 0%, #0D111A 55%, #07090E 100%) !important;
       background-attachment: fixed;
     }
 
     html[data-theme="glass"] .hero-strip,
-    html[data-theme="glass"] .hub-card:not(.primary-card),
     html[data-theme="glass"] .block,
     html[data-theme="glass"] .item-box,
     html[data-theme="glass"] .record-card,
+    html[data-theme="glass"] .cat-card,
     html[data-theme="glass"] .mode-switcher,
     html[data-theme="glass"] .sheet-modal,
     html[data-theme="glass"] .ic-contact-tile,
-    html[data-theme="glass"] .ac-dropdown {
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), var(--shadow-sm);
-    }
-
-    html[data-theme="glass"] .hub-card.primary-card {
-      background: linear-gradient(145deg, rgba(255, 130, 48, 0.88) 0%, rgba(214, 90, 16, 0.84) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(16px) saturate(150%);
-      -webkit-backdrop-filter: blur(16px) saturate(150%);
-    }
-
+    html[data-theme="glass"] .ac-dropdown,
     html[data-theme="glass"] .summary-card {
-      background: linear-gradient(155deg, rgba(15, 23, 42, 0.72) 0%, rgba(30, 41, 59, 0.62) 100%);
+      background: rgba(255, 255, 255, 0.035) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 20px rgba(0, 0, 0, 0.32);
+    }
+
+    html[data-theme="glass"] .inp,
+    html[data-theme="glass"] .date-btn-trigger {
+      background: rgba(255, 255, 255, 0.03) !important;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
+    }
+
+    /* Colorless transparent buttons & hub cards glowing from borders in their own semantic color */
+    html[data-theme="glass"] .hub-card {
+      background: rgba(255, 255, 255, 0.03) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: #F8FAFC !important;
+    }
+    html[data-theme="glass"] .hub-card p { color: #CBD5E1 !important; }
+    html[data-theme="glass"] .hub-card .hub-icon {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    html[data-theme="glass"] .hub-card.primary-card {
+      border: 1.5px solid rgba(249, 115, 22, 0.85) !important;
+      box-shadow: 0 0 16px rgba(249, 115, 22, 0.32), inset 0 0 12px rgba(249, 115, 22, 0.10) !important;
+    }
+    html[data-theme="glass"] .hub-card.primary-card .hub-icon {
+      color: #FB923C !important;
+      border-color: rgba(249, 115, 22, 0.65);
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.28);
+    }
+    html[data-theme="glass"] .hub-card.ledger-card {
+      border: 1.5px solid rgba(16, 185, 129, 0.82) !important;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.28), inset 0 0 12px rgba(16, 185, 129, 0.09) !important;
+    }
+    html[data-theme="glass"] .hub-card.items-card {
+      border: 1.5px solid rgba(168, 85, 247, 0.82) !important;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.28), inset 0 0 12px rgba(168, 85, 247, 0.09) !important;
+    }
+    html[data-theme="glass"] .hub-card.settings-card {
+      border: 1.5px solid rgba(59, 130, 246, 0.82) !important;
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.28), inset 0 0 12px rgba(59, 130, 246, 0.09) !important;
+    }
+    html[data-theme="glass"] .hub-card.support-card {
+      border: 1.5px solid rgba(245, 158, 11, 0.82) !important;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.28), inset 0 0 12px rgba(245, 158, 11, 0.09) !important;
+    }
+
+    html[data-theme="glass"] .btn,
+    html[data-theme="glass"] .btn-add-row,
+    html[data-theme="glass"] .btn-del-sm,
+    html[data-theme="glass"] .btn-wheel-inline,
+    html[data-theme="glass"] .mode-btn.active {
+      background: rgba(255, 255, 255, 0.03) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    html[data-theme="glass"] .btn-orange,
+    html[data-theme="glass"] .btn-add-row,
+    html[data-theme="glass"] .btn-wheel-inline,
+    html[data-theme="glass"] .mode-btn.active {
+      color: #FDBA74 !important;
+      border: 1.5px solid rgba(249, 115, 22, 0.88) !important;
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.34), inset 0 0 9px rgba(249, 115, 22, 0.12) !important;
+    }
+    html[data-theme="glass"] .btn-ok {
+      color: #6EE7B7 !important;
+      border: 1.5px solid rgba(16, 185, 129, 0.88) !important;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.34), inset 0 0 9px rgba(16, 185, 129, 0.12) !important;
+    }
+    html[data-theme="glass"] .btn-warn {
+      color: #FDE68A !important;
+      border: 1.5px solid rgba(245, 158, 11, 0.88) !important;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.34), inset 0 0 9px rgba(245, 158, 11, 0.12) !important;
+    }
+    html[data-theme="glass"] .btn-danger,
+    html[data-theme="glass"] .btn-del-sm {
+      color: #FCA5A5 !important;
+      border: 1.5px solid rgba(239, 68, 68, 0.88) !important;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.34), inset 0 0 9px rgba(239, 68, 68, 0.12) !important;
+    }
+    html[data-theme="glass"] .btn-dark,
+    html[data-theme="glass"] .btn-light {
+      color: #F8FAFC !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.14), inset 0 0 8px rgba(255, 255, 255, 0.06) !important;
     }
 
     html[data-theme="glass"] .dev-wm {
-      opacity: 0.22;
+      opacity: 0.18;
     }
-    /* === [MOD-41 END] === */
+    /* === [MOD-41 & MOD-65 END] === */
 
     /* === [MOD-45 START] Developer Watermark Across ALL Windows === */
     .dev-wm-wrap {
@@ -2093,6 +2162,62 @@
       gap: 6px;
     }
     /* === [MOD-53, MOD-61, MOD-63, MOD-64 END] === */
+
+    /* === [MOD-66, MOD-67, MOD-70, MOD-71 START] v9.2 Preview Row, Pinch/Pan Stage & Green Completed Item === */
+    #previewTools {
+      padding: 8px 9px;
+      margin-bottom: 8px;
+    }
+    #previewTools .btn-grid.cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 0;
+    }
+    #previewTools .btn-grid.cols-3 .btn {
+      min-height: 36px;
+      padding: 4px 5px;
+      font-size: 12.8px;
+      white-space: nowrap;
+    }
+
+    /* [MOD-67 & MOD-71] Pinch-to-Zoom & Smart Pan Preview Stage */
+    .preview-stage {
+      overflow: hidden !important;
+      touch-action: none;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 6px 0 10px;
+      min-height: 360px;
+    }
+    .sheet-scaler {
+      transform-origin: top center !important;
+      will-change: transform;
+    }
+    .sheet-scaler.pv-snap {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* [MOD-70] Completed & Collapsed Item Card Highlighted in Green */
+    .item-box.collapsed.item-done {
+      background: var(--ok-soft) !important;
+      border-color: var(--ok) !important;
+    }
+    .item-box.collapsed.item-done .item-num {
+      background: var(--ok) !important;
+      color: #fff !important;
+    }
+    .item-box.collapsed.item-done .item-summary-name {
+      color: var(--ok) !important;
+    }
+    html[data-theme="glass"] .item-box.collapsed.item-done {
+      background: rgba(16, 185, 129, 0.06) !important;
+      border: 1.5px solid rgba(16, 185, 129, 0.88) !important;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.32), inset 0 0 10px rgba(16, 185, 129, 0.12) !important;
+    }
+    /* === [MOD-66, MOD-67, MOD-70, MOD-71 END] === */
   </style>
 </head>
 <body style="background-color:#0B1120;">
@@ -2203,7 +2328,7 @@
             <span>رجوع</span>
           </button>
           <div>
-            <h2 class="subwin-title">إنشاء ومعاينة الفاتورة</h2>
+            <h2 class="subwin-title" id="winInvoiceTitle">إنشاء ومعاينة الفاتورة</h2>
             <div class="subwin-sub">التسلسل التلقائي: <span class="ltr-iso" id="barSerial">#0001</span></div>
           </div>
         </div>
@@ -2213,7 +2338,7 @@
 
     <div class="subwin-body">
       <div class="subwin-inner">
-        <div class="mode-switcher">
+        <div class="mode-switcher" id="invoiceModeSwitcher">
           <button type="button" class="mode-btn active" data-inv-tab="editor">تعبئة الحقول</button>
           <button type="button" class="mode-btn" data-inv-tab="preview">معاينة وطباعة A4</button>
         </div>
@@ -2326,20 +2451,10 @@
         <!-- PREVIEW PANEL -->
         <div id="previewPanel" class="panel">
           <div class="block" id="previewTools">
-            <div class="btn-grid" style="margin-bottom: 7px;">
+            <div class="btn-grid cols-3">
               <button type="button" class="btn btn-orange" id="btnSharePdf">مشاركة PDF</button>
               <button type="button" class="btn btn-ok" id="btnShareInvoice">مشاركة صورة</button>
               <button type="button" class="btn btn-dark" id="btnPrintPdf">طباعة / PDF</button>
-              <button type="button" class="btn btn-light" id="btnExportPng">حفظ PNG</button>
-            </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:8px; border-top:1px solid var(--border);">
-              <span style="font-size:13.5px; font-weight:700; color:var(--muted);">معاينة الفاتورة</span>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <button type="button" class="btn btn-light" id="btnZoomOut" style="min-height:32px; padding:0 10px;">−</button>
-                <span class="ltr-iso" id="zoomTxt" style="font-weight:800; min-width:44px; text-align:center;">100%</span>
-                <button type="button" class="btn btn-light" id="btnZoomIn" style="min-height:32px; padding:0 10px;">+</button>
-                <button type="button" class="btn btn-light" id="btnZoomFit" style="min-height:32px; padding:0 10px; font-size:13px;">ملائمة</button>
-              </div>
             </div>
           </div>
 
@@ -2669,7 +2784,7 @@
         <div class="block">
           <div class="block-head">
             <h3 class="block-title"><span class="accent-bar"></span>نسخة احتياطية سريعة</h3>
-            <span class="chip-pill ltr-iso">Albayati iOS v9.1</span>
+            <span class="chip-pill ltr-iso">Albayati iOS v9.2</span>
           </div>
           <div class="btn-grid">
             <button type="button" class="btn btn-ok" id="btnSupExport">تصدير نسخة</button>
@@ -2869,8 +2984,13 @@
       };
 
       let editingCompletedUid = null;
+      let editInitialSnapshot = null;  // [MOD-69] Snapshot to detect if any actual edit occurred
       let viewingCompletedUid = null;  // [MOD-30] Tracks read-only A4 preview from Ledger
       let resumedSuspendedUid = null;  // [MOD-56] Tracks suspended invoice being edited (stays in suspended on back)
+      let pvFitScale = 1;              // [MOD-67/71] Base fit scale for A4 preview
+      let pvUserZoom = 1;              // [MOD-67/71] User pinch zoom multiplier (1..3.2)
+      let pvPanX = 0;                  // [MOD-71] Current horizontal pan offset
+      let pvPanY = 0;                  // [MOD-71] Current vertical pan offset
       let expandedItemId = null;       // [MOD-63] Tracks currently expanded item accordion row
       let pendingExitOpt1 = null;      // [MOD-57/59] Exit choice modal handler 1
       let pendingExitOpt2 = null;      // [MOD-57/59] Exit choice modal handler 2
@@ -3205,6 +3325,7 @@
 
       function resetEditorClean() {
         editingCompletedUid = null;
+        editInitialSnapshot = null;
         viewingCompletedUid = null;
         resumedSuspendedUid = null;
         db.draft = newDraft(db.settings.nextSerial, db.settings.currency);
@@ -3316,8 +3437,15 @@
             performActualCloseSubWindow(closingId);
             return;
           }
-          // 2. [MOD-59] Editing an approved invoice -> prompt: Save Edit or Discard Edit
+          // 2. [MOD-59 & MOD-69] Editing an approved invoice -> prompt ONLY if an actual change was made
           if (editingCompletedUid) {
+            const noteVal = (document.getElementById('inpEditNote')?.value || '').trim();
+            const hasChanged = (editInitialSnapshot !== null && JSON.stringify(db.draft) !== editInitialSnapshot) || Boolean(noteVal);
+            if (!hasChanged) {
+              resetEditorClean();
+              performActualCloseSubWindow(closingId);
+              return;
+            }
             askExitChoice(
               'تعديل الفاتورة غير محفوظ',
               'هل تريد حفظ التعديل على الفاتورة المعتمدة أم التراجع عن التعديل؟',
@@ -3670,8 +3798,14 @@
           const showDim = itemUsesDims(it);
           const showColor = itemHasColor(it);
           const isCollapsed = db.draft.items.length > 1 && it.id !== expandedItemId;
+          const isComplete = Boolean(
+            (it.poolName || '').trim() &&
+            Number.isFinite(parseNum(it.unit)) && parseNum(it.unit) > 0 &&
+            (it.unitPrice !== '' && Number.isFinite(parseNum(it.unitPrice)) && parseNum(it.unitPrice) >= 0) &&
+            (!showDim || ((it.lengthCm || '').trim() && (it.widthCm || '').trim()))
+          );
           const box = document.createElement('div');
-          box.className = 'item-box' + (isCollapsed ? ' collapsed' : '');
+          box.className = 'item-box' + (isCollapsed ? ' collapsed' : '') + (isCollapsed && isComplete ? ' item-done' : '');
 
           const titleText = (it.poolName || '').trim() || `صنف ${idx + 1}`;
 
@@ -4016,18 +4150,159 @@
         renderCalcAndPreview();
       }
 
-      function updateScale() {
+      /* === [MOD-67 & MOD-71 START] Pinch-to-Zoom, Pan & Smart Center Snap-Back === */
+      function clampPreviewPan() {
         const stage = document.getElementById('previewStage');
+        if (!stage) return;
+        const totalScale = pvFitScale * pvUserZoom;
+        const scaledW = 794 * totalScale;
+        const scaledH = 1123 * totalScale;
+        const baseH = 1123 * pvFitScale;
+        const maxX = Math.max(0, (scaledW - stage.clientWidth) / 2 + 12);
+        const maxYUp = Math.max(0, scaledH - baseH + 12);
+        pvPanX = Math.max(-maxX, Math.min(maxX, pvPanX));
+        pvPanY = Math.max(-maxYUp, Math.min(12, pvPanY));
+      }
+
+      function applyPreviewTransform(animate = false) {
         const scaler = document.getElementById('sheetScaler');
-        if (!stage || !scaler) return;
-        const availW = Math.max(280, stage.clientWidth - 10);
-        if (autoFit) zoomScale = Math.min(1, availW / 794);
-        scaler.style.transform = `scale(${zoomScale})`;
+        if (!scaler) return;
+        scaler.classList.toggle('pv-snap', Boolean(animate));
+        const totalScale = pvFitScale * pvUserZoom;
         scaler.style.width = '794px';
         scaler.style.height = '1123px';
-        scaler.style.marginBottom = `${Math.round(1123 * (zoomScale - 1))}px`;
-        document.getElementById('zoomTxt').textContent = Math.round(zoomScale * 100) + '%';
+        scaler.style.marginBottom = `${Math.round(1123 * (pvFitScale - 1))}px`;
+        scaler.style.transform = `translate3d(${pvPanX.toFixed(1)}px, ${pvPanY.toFixed(1)}px, 0) scale(${totalScale.toFixed(4)})`;
       }
+
+      function resetPreviewView(animate = false) {
+        pvUserZoom = 1;
+        pvPanX = 0;
+        pvPanY = 0;
+        applyPreviewTransform(animate);
+      }
+
+      function updateScale() {
+        const stage = document.getElementById('previewStage');
+        if (!stage) return;
+        const availW = Math.max(280, stage.clientWidth - 8);
+        pvFitScale = Math.min(1, availW / 794);
+        if (pvUserZoom <= 1.02) {
+          pvUserZoom = 1;
+          pvPanX = 0;
+          pvPanY = 0;
+        } else {
+          clampPreviewPan();
+        }
+        applyPreviewTransform(false);
+      }
+
+      function initPreviewGestures() {
+        const stage = document.getElementById('previewStage');
+        if (!stage || stage.dataset.gesturesBound) return;
+        stage.dataset.gesturesBound = '1';
+
+        let mode = null; // 'pan' | 'pinch'
+        let startX = 0, startY = 0, basePanX = 0, basePanY = 0;
+        let startDist = 0, startZoom = 1;
+        let lastTapTime = 0;
+
+        function touchDist(t1, t2) {
+          const dx = t1.clientX - t2.clientX;
+          const dy = t1.clientY - t2.clientY;
+          return Math.hypot(dx, dy);
+        }
+
+        stage.addEventListener('touchstart', e => {
+          if (e.touches.length === 2) {
+            mode = 'pinch';
+            startDist = touchDist(e.touches[0], e.touches[1]) || 1;
+            startZoom = pvUserZoom;
+            basePanX = pvPanX;
+            basePanY = pvPanY;
+            startX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+            startY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+            applyPreviewTransform(false);
+          } else if (e.touches.length === 1) {
+            const now = Date.now();
+            if (now - lastTapTime < 280) {
+              // Double-tap toggles 1x <-> 2x smoothly
+              if (pvUserZoom > 1.05) {
+                resetPreviewView(true);
+              } else {
+                pvUserZoom = 2.0;
+                pvPanX = 0;
+                pvPanY = 0;
+                clampPreviewPan();
+                applyPreviewTransform(true);
+              }
+              lastTapTime = 0;
+              mode = null;
+              return;
+            }
+            lastTapTime = now;
+            mode = 'pan';
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            basePanX = pvPanX;
+            basePanY = pvPanY;
+            applyPreviewTransform(false);
+          }
+        }, { passive: true });
+
+        stage.addEventListener('touchmove', e => {
+          if (!mode) return;
+          if (e.cancelable) e.preventDefault();
+          if (mode === 'pinch' && e.touches.length === 2) {
+            const dist = touchDist(e.touches[0], e.touches[1]);
+            const nextZoom = Math.max(0.92, Math.min(3.2, startZoom * (dist / startDist)));
+            pvUserZoom = nextZoom;
+            const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+            const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+            pvPanX = basePanX + (cx - startX);
+            pvPanY = basePanY + (cy - startY);
+            if (pvUserZoom > 1.02) clampPreviewPan();
+            applyPreviewTransform(false);
+          } else if (mode === 'pan' && e.touches.length === 1) {
+            const dx = e.touches[0].clientX - startX;
+            const dy = e.touches[0].clientY - startY;
+            if (pvUserZoom <= 1.02) {
+              // Gentle damped drag when full invoice is visible (will snap back to center on release)
+              pvPanX = basePanX + dx * 0.45;
+              pvPanY = basePanY + dy * 0.45;
+            } else {
+              pvPanX = basePanX + dx;
+              pvPanY = basePanY + dy;
+              clampPreviewPan();
+            }
+            applyPreviewTransform(false);
+          }
+        }, { passive: false });
+
+        function onTouchEnd(e) {
+          if (e.touches.length === 1 && mode === 'pinch') {
+            mode = 'pan';
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            basePanX = pvPanX;
+            basePanY = pvPanY;
+            return;
+          }
+          if (e.touches.length === 0) {
+            mode = null;
+            // [MOD-71] If fully visible (<= 1.02x), snap smoothly back to center; if zoomed in, stay in exact spot!
+            if (pvUserZoom <= 1.02) {
+              resetPreviewView(true);
+            } else {
+              clampPreviewPan();
+              applyPreviewTransform(true);
+            }
+          }
+        }
+        stage.addEventListener('touchend', onTouchEnd, { passive: true });
+        stage.addEventListener('touchcancel', onTouchEnd, { passive: true });
+      }
+      /* === [MOD-67 & MOD-71 END] === */
 
       function setInvoiceTab(tab, opts = {}) {
         const sc = getWinScroller('winInvoice');
@@ -4038,6 +4313,7 @@
         document.getElementById('previewPanel').classList.toggle('active', tab === 'preview');
         if (tab === 'preview') {
           autoFit = true;
+          pvUserZoom = 1; pvPanX = 0; pvPanY = 0;
           renderCalcAndPreview();
           requestAnimationFrame(() => { updateScale(); fitAllOverlayText(); });
         }
@@ -4076,7 +4352,22 @@
         const btnComp = document.getElementById('btnCompleteInvoice');
         const btnHold = document.getElementById('btnHoldInvoice');
         const btnHoldTop = document.getElementById('btnHoldTop');
+        const switcher = document.getElementById('invoiceModeSwitcher');
+        const winTitle = document.getElementById('winInvoiceTitle');
         if (!banner || !btnComp) return;
+
+        // [MOD-68] Read-only preview from Ledger: hide Editor tab & Hold button completely
+        if (viewingCompletedUid) {
+          banner.classList.remove('active');
+          if (switcher) switcher.style.display = 'none';
+          if (btnHoldTop) btnHoldTop.style.display = 'none';
+          if (winTitle) winTitle.textContent = 'معاينة الفاتورة';
+          return;
+        }
+
+        if (switcher) switcher.style.display = '';
+        if (winTitle) winTitle.textContent = editingCompletedUid ? 'تعديل الفاتورة' : 'إنشاء ومعاينة الفاتورة';
+
         if (editingCompletedUid) {
           const orig = db.completed.find(x => x.uid === editingCompletedUid);
           const rem = orig ? getEditRemainingMs(orig) : 0;
@@ -4163,6 +4454,7 @@
             editingCompletedUid = inv.uid;
             returnToWin = 'winLedger';
             db.draft = JSON.parse(JSON.stringify(inv));
+            editInitialSnapshot = JSON.stringify(db.draft);
             expandedItemId = db.draft.items[0]?.id || null;
             syncEditModeBanner();
             openSubWindow('winInvoice', { resetScroll: true });
@@ -4896,16 +5188,13 @@
           });
         });
 
-        // Preview actions
+        // Preview actions [MOD-66, MOD-67, MOD-71]
+        initPreviewGestures();
         document.getElementById('btnPrintPdf').addEventListener('click', () => { fitAllOverlayText(); window.print(); });
         window.addEventListener('beforeprint', fitAllOverlayText);
-        document.getElementById('btnExportPng').addEventListener('click', exportPng);
         document.getElementById('btnSharePdf').addEventListener('click', shareInvoicePdf);
         document.getElementById('btnShareInvoice').addEventListener('click', shareInvoice);
-        document.getElementById('btnZoomIn').addEventListener('click', () => { autoFit = false; zoomScale = Math.min(1.5, +(zoomScale + 0.1).toFixed(2)); updateScale(); });
-        document.getElementById('btnZoomOut').addEventListener('click', () => { autoFit = false; zoomScale = Math.max(0.3, +(zoomScale - 0.1).toFixed(2)); updateScale(); });
-        document.getElementById('btnZoomFit').addEventListener('click', () => { autoFit = true; updateScale(); });
-        window.addEventListener('resize', () => { if (activeWinId === 'winInvoice' && activeInvTab === 'preview' && autoFit) updateScale(); });
+        window.addEventListener('resize', () => { if (activeWinId === 'winInvoice' && activeInvTab === 'preview') updateScale(); });
 
         // Ledger tabs & search
         document.querySelectorAll('[data-led-tab]').forEach(b => {
