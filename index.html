@@ -13,21 +13,26 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="./icon-512.png" />
   <title>البياتي للمسابح — إصدار الآيفون | ALBAYATI FIBER POOLS</title>
-  <!-- [MOD-39 & MOD-41 & MOD-43] Pre-paint theme resolver: Dark by default on first launch, supports dark/light/glass with zero flash -->
+  <!-- [MOD-39, MOD-43 & MOD-72] Pre-paint Mode (dark/light) + Style (classic/glass) resolver with zero flash -->
   <script>
     (function(){
       try {
         var raw = localStorage.getItem('albayati_vault_primary_v5') || localStorage.getItem('albayati_vault_mirror_v5');
         var t = 'dark';
+        var s = 'classic';
         if (raw) {
           var parsed = JSON.parse(raw);
-          if (parsed && parsed.settings && (parsed.settings.theme === 'light' || parsed.settings.theme === 'dark' || parsed.settings.theme === 'glass')) {
-            t = parsed.settings.theme;
+          if (parsed && parsed.settings) {
+            if (parsed.settings.theme === 'light' || parsed.settings.theme === 'dark') t = parsed.settings.theme;
+            else if (parsed.settings.theme === 'glass') { t = 'dark'; s = 'glass'; }
+            if (parsed.settings.themeStyle === 'glass' || parsed.settings.themeStyle === 'classic') s = parsed.settings.themeStyle;
           }
         }
         document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-style', s);
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-style', 'classic');
       }
     })();
   </script>
@@ -1613,143 +1618,109 @@
     }
     /* === [MOD-42 & MOD-43 END] === */
 
-    /* === [MOD-41 & MOD-65 START] Pure Colorless Transparent Glass Theme (Border-Only Glow) === */
-    html[data-theme="glass"] {
-      --accent: #FF8230;
-      --accent-dark: #EA580C;
-      --accent-rgb: 255, 130, 48;
-      --accent-soft: rgba(255, 255, 255, 0.05);
-      --bg: #07090E;
-      --surface: rgba(255, 255, 255, 0.035);
-      --surface-2: rgba(255, 255, 255, 0.025);
-      --ink: #F8FAFC;
-      --ink-2: #E2E8F0;
-      --muted: #94A3B8;
-      --border: rgba(255, 255, 255, 0.16);
-      --border-strong: rgba(255, 255, 255, 0.24);
-      --topbar-bg: #07090E;
-      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.34);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.6);
-      --ok: #34D399;
-      --ok-soft: rgba(16, 185, 129, 0.12);
-      --warn: #FBBF24;
-      --warn-soft: rgba(245, 158, 11, 0.12);
-      --danger: #F87171;
-      --danger-soft: rgba(239, 68, 68, 0.12);
+    /* === [MOD-72 & MOD-73 START] Distinct Frosted Glass Theme (Sapphire/Aqua Palette) for BOTH Light & Dark Modes === */
+    html[data-style="glass"][data-theme="light"] {
+      --accent: #0284C7;
+      --accent-dark: #0369A1;
+      --accent-rgb: 2, 132, 199;
+      --accent-soft: rgba(2, 132, 199, 0.14);
+      --bg: #DCEBF7;
+      --surface: rgba(255, 255, 255, 0.62);
+      --surface-2: rgba(241, 248, 255, 0.68);
+      --ink: #0C1B2E;
+      --ink-2: #1E3A5F;
+      --muted: #4A688A;
+      --border: rgba(255, 255, 255, 0.72);
+      --border-strong: rgba(2, 132, 199, 0.28);
+      --topbar-bg: #0B2545;
+      --shadow-sm: 0 4px 16px rgba(11, 37, 69, 0.08);
+      --shadow-md: 0 10px 28px rgba(11, 37, 69, 0.13);
+      --shadow-lg: 0 18px 46px rgba(11, 37, 69, 0.2);
+      --ok: #0D9488;
+      --ok-soft: rgba(13, 148, 136, 0.16);
+      --warn: #D97706;
+      --warn-soft: rgba(217, 119, 6, 0.16);
+      --danger: #E11D48;
+      --danger-soft: rgba(225, 29, 72, 0.14);
     }
 
-    html[data-theme="glass"] body,
-    html[data-theme="glass"] .subwin {
-      background: linear-gradient(180deg, #07090E 0%, #0D111A 55%, #07090E 100%) !important;
+    html[data-style="glass"][data-theme="dark"] {
+      --accent: #38BDF8;
+      --accent-dark: #0284C7;
+      --accent-rgb: 56, 189, 248;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --bg: #061322;
+      --surface: rgba(14, 34, 58, 0.56);
+      --surface-2: rgba(10, 24, 42, 0.54);
+      --ink: #F0F9FF;
+      --ink-2: #BAE6FD;
+      --muted: #7DA2C2;
+      --border: rgba(186, 230, 253, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.34);
+      --topbar-bg: #040D18;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.34);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.44);
+      --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.58);
+      --ok: #2DD4BF;
+      --ok-soft: rgba(45, 212, 191, 0.18);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.18);
+      --danger: #FB7185;
+      --danger-soft: rgba(251, 113, 133, 0.18);
+    }
+
+    html[data-style="glass"][data-theme="light"] body,
+    html[data-style="glass"][data-theme="light"] .subwin {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(45, 212, 191, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.14) 0%, transparent 50%),
+        linear-gradient(165deg, #E2F1FC 0%, #CEE5F8 55%, #DFEEFA 100%) !important;
       background-attachment: fixed;
     }
 
-    html[data-theme="glass"] .hero-strip,
-    html[data-theme="glass"] .block,
-    html[data-theme="glass"] .item-box,
-    html[data-theme="glass"] .record-card,
-    html[data-theme="glass"] .cat-card,
-    html[data-theme="glass"] .mode-switcher,
-    html[data-theme="glass"] .sheet-modal,
-    html[data-theme="glass"] .ic-contact-tile,
-    html[data-theme="glass"] .ac-dropdown,
-    html[data-theme="glass"] .summary-card {
-      background: rgba(255, 255, 255, 0.035) !important;
-      border: 1px solid rgba(255, 255, 255, 0.16) !important;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 20px rgba(0, 0, 0, 0.32);
+    html[data-style="glass"][data-theme="dark"] body,
+    html[data-style="glass"][data-theme="dark"] .subwin {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(14, 165, 233, 0.25) 0%, transparent 44%),
+        radial-gradient(circle at 86% 28%, rgba(20, 184, 166, 0.20) 0%, transparent 46%),
+        radial-gradient(circle at 50% 92%, rgba(99, 102, 241, 0.16) 0%, transparent 50%),
+        linear-gradient(165deg, #050F1C 0%, #0A1D33 52%, #061221 100%) !important;
+      background-attachment: fixed;
     }
 
-    html[data-theme="glass"] .inp,
-    html[data-theme="glass"] .date-btn-trigger {
-      background: rgba(255, 255, 255, 0.03) !important;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+    html[data-style="glass"] .hero-strip,
+    html[data-style="glass"] .hub-card:not(.primary-card),
+    html[data-style="glass"] .block,
+    html[data-style="glass"] .item-box,
+    html[data-style="glass"] .record-card,
+    html[data-style="glass"] .cat-card,
+    html[data-style="glass"] .mode-switcher,
+    html[data-style="glass"] .sheet-modal,
+    html[data-style="glass"] .ic-contact-tile,
+    html[data-style="glass"] .ac-dropdown {
+      backdrop-filter: blur(18px) saturate(155%);
+      -webkit-backdrop-filter: blur(18px) saturate(155%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), var(--shadow-sm);
     }
 
-    /* Colorless transparent buttons & hub cards glowing from borders in their own semantic color */
-    html[data-theme="glass"] .hub-card {
-      background: rgba(255, 255, 255, 0.03) !important;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      color: #F8FAFC !important;
-    }
-    html[data-theme="glass"] .hub-card p { color: #CBD5E1 !important; }
-    html[data-theme="glass"] .hub-card .hub-icon {
-      background: rgba(255, 255, 255, 0.04) !important;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    html[data-theme="glass"] .hub-card.primary-card {
-      border: 1.5px solid rgba(249, 115, 22, 0.85) !important;
-      box-shadow: 0 0 16px rgba(249, 115, 22, 0.32), inset 0 0 12px rgba(249, 115, 22, 0.10) !important;
-    }
-    html[data-theme="glass"] .hub-card.primary-card .hub-icon {
-      color: #FB923C !important;
-      border-color: rgba(249, 115, 22, 0.65);
-      box-shadow: 0 0 10px rgba(249, 115, 22, 0.28);
-    }
-    html[data-theme="glass"] .hub-card.ledger-card {
-      border: 1.5px solid rgba(16, 185, 129, 0.82) !important;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.28), inset 0 0 12px rgba(16, 185, 129, 0.09) !important;
-    }
-    html[data-theme="glass"] .hub-card.items-card {
-      border: 1.5px solid rgba(168, 85, 247, 0.82) !important;
-      box-shadow: 0 0 16px rgba(168, 85, 247, 0.28), inset 0 0 12px rgba(168, 85, 247, 0.09) !important;
-    }
-    html[data-theme="glass"] .hub-card.settings-card {
-      border: 1.5px solid rgba(59, 130, 246, 0.82) !important;
-      box-shadow: 0 0 16px rgba(59, 130, 246, 0.28), inset 0 0 12px rgba(59, 130, 246, 0.09) !important;
-    }
-    html[data-theme="glass"] .hub-card.support-card {
-      border: 1.5px solid rgba(245, 158, 11, 0.82) !important;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.28), inset 0 0 12px rgba(245, 158, 11, 0.09) !important;
+    html[data-style="glass"] .hub-card.primary-card {
+      background: linear-gradient(145deg, rgba(2, 132, 199, 0.90) 0%, rgba(13, 148, 136, 0.86) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.32);
     }
 
-    html[data-theme="glass"] .btn,
-    html[data-theme="glass"] .btn-add-row,
-    html[data-theme="glass"] .btn-del-sm,
-    html[data-theme="glass"] .btn-wheel-inline,
-    html[data-theme="glass"] .mode-btn.active {
-      background: rgba(255, 255, 255, 0.03) !important;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    html[data-theme="glass"] .btn-orange,
-    html[data-theme="glass"] .btn-add-row,
-    html[data-theme="glass"] .btn-wheel-inline,
-    html[data-theme="glass"] .mode-btn.active {
-      color: #FDBA74 !important;
-      border: 1.5px solid rgba(249, 115, 22, 0.88) !important;
-      box-shadow: 0 0 14px rgba(249, 115, 22, 0.34), inset 0 0 9px rgba(249, 115, 22, 0.12) !important;
-    }
-    html[data-theme="glass"] .btn-ok {
-      color: #6EE7B7 !important;
-      border: 1.5px solid rgba(16, 185, 129, 0.88) !important;
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.34), inset 0 0 9px rgba(16, 185, 129, 0.12) !important;
-    }
-    html[data-theme="glass"] .btn-warn {
-      color: #FDE68A !important;
-      border: 1.5px solid rgba(245, 158, 11, 0.88) !important;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.34), inset 0 0 9px rgba(245, 158, 11, 0.12) !important;
-    }
-    html[data-theme="glass"] .btn-danger,
-    html[data-theme="glass"] .btn-del-sm {
-      color: #FCA5A5 !important;
-      border: 1.5px solid rgba(239, 68, 68, 0.88) !important;
-      box-shadow: 0 0 14px rgba(239, 68, 68, 0.34), inset 0 0 9px rgba(239, 68, 68, 0.12) !important;
-    }
-    html[data-theme="glass"] .btn-dark,
-    html[data-theme="glass"] .btn-light {
-      color: #F8FAFC !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.14), inset 0 0 8px rgba(255, 255, 255, 0.06) !important;
+    html[data-style="glass"] .summary-card {
+      background: linear-gradient(155deg, rgba(11, 37, 69, 0.78) 0%, rgba(14, 58, 92, 0.72) 100%);
+      border: 1px solid rgba(186, 230, 253, 0.28);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
     }
 
-    html[data-theme="glass"] .dev-wm {
-      opacity: 0.18;
-    }
-    /* === [MOD-41 & MOD-65 END] === */
+    html[data-style="glass"] .dev-wm { opacity: 0.18; }
+    /* === [MOD-72 & MOD-73 END] === */
 
     /* === [MOD-45 START] Developer Watermark Across ALL Windows === */
     .dev-wm-wrap {
@@ -2017,7 +1988,7 @@
       opacity: 0.13;
     }
     html[data-theme="dark"] .dev-wm { opacity: 0.16; }
-    html[data-theme="glass"] .dev-wm { opacity: 0.19; }
+    
 
     /* [MOD-63] Accordion collapsible item rows */
     .item-top {
@@ -2212,10 +2183,26 @@
     .item-box.collapsed.item-done .item-summary-name {
       color: var(--ok) !important;
     }
-    html[data-theme="glass"] .item-box.collapsed.item-done {
-      background: rgba(16, 185, 129, 0.06) !important;
-      border: 1.5px solid rgba(16, 185, 129, 0.88) !important;
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.32), inset 0 0 10px rgba(16, 185, 129, 0.12) !important;
+    /* [MOD-75] High-contrast prominent expand/collapse button on invoice item rows */
+    .item-chev {
+      width: 28px !important;
+      height: 28px !important;
+      border-radius: 8px !important;
+      background: rgba(var(--accent-rgb), 0.2) !important;
+      border: 1.5px solid var(--accent) !important;
+      color: var(--accent) !important;
+      box-shadow: 0 2px 6px rgba(var(--accent-rgb), 0.22);
+    }
+    .item-box:not(.collapsed) .item-chev {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #FFFFFF !important;
+    }
+    .item-box.collapsed.item-done .item-chev {
+      background: var(--ok) !important;
+      border-color: var(--ok) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.28);
     }
     /* === [MOD-66, MOD-67, MOD-70, MOD-71 END] === */
   </style>
@@ -2567,8 +2554,7 @@
         <div id="itemsAddPanel" class="panel active">
           <div class="block">
             <div class="block-head">
-              <h3 class="block-title" id="catFormHeading"><span class="accent-bar"></span>إضافة صنف</h3>
-              <button type="button" class="btn btn-light" id="btnCancelCatEdit" style="display:none; min-height:30px; padding:0 9px; font-size:12.5px;">إلغاء التعديل</button>
+              <h3 class="block-title"><span class="accent-bar"></span>إضافة صنف</h3>
             </div>
 
             <div class="field" style="margin-bottom:9px;">
@@ -2640,13 +2626,23 @@
 
           <div class="setting-item">
             <div class="setting-info">
-              <h4>ثيم التطبيق</h4>
-              <p>مظلم، فاتح، أو زجاجي شفاف</p>
+              <h4>وضع الإضاءة</h4>
+              <p>التبديل بين الوضع المظلم والفاتح</p>
             </div>
             <div class="pill-switch" id="settingsThemeSwitch" style="background:var(--surface-2); border:1px solid var(--border);">
               <button type="button" data-theme-val="dark" style="color:var(--ink);">مظلم</button>
               <button type="button" data-theme-val="light" style="color:var(--ink);">فاتح</button>
-              <button type="button" data-theme-val="glass" style="color:var(--ink);">زجاجي</button>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>نمط الثيم</h4>
+              <p>كلاسيكي أو زجاجي (يعمل في المظلم والفاتح)</p>
+            </div>
+            <div class="pill-switch" id="settingsStyleSwitch" style="background:var(--surface-2); border:1px solid var(--border);">
+              <button type="button" data-style-val="classic" style="color:var(--ink);">كلاسيكي</button>
+              <button type="button" data-style-val="glass" style="color:var(--ink);">زجاجي</button>
             </div>
           </div>
 
@@ -2784,7 +2780,7 @@
         <div class="block">
           <div class="block-head">
             <h3 class="block-title"><span class="accent-bar"></span>نسخة احتياطية سريعة</h3>
-            <span class="chip-pill ltr-iso">Albayati iOS v9.2</span>
+            <span class="chip-pill ltr-iso">Albayati iOS v9.3</span>
           </div>
           <div class="btn-grid">
             <button type="button" class="btn btn-ok" id="btnSupExport">تصدير نسخة</button>
@@ -2884,6 +2880,49 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL 5: FLOATING EDIT CATALOG ITEM [MOD-74] ==================== -->
+  <div class="modal-bg" id="editCatModal">
+    <div class="sheet-modal" style="max-width: 400px;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>تعديل الصنف</h3>
+        <button type="button" class="btn btn-light" id="btnCloseEditCat" style="min-height:30px; padding:0 9px; font-size:13px;">✕</button>
+      </div>
+
+      <div class="field" style="margin-bottom:8px;">
+        <label for="editCatName">اسم الصنف</label>
+        <input type="text" id="editCatName" class="inp" placeholder="اسم الصنف" autocomplete="off" />
+      </div>
+
+      <div class="setting-item" style="border-bottom:1px solid var(--border); margin-bottom:8px; padding-top:2px;">
+        <div class="setting-info">
+          <h4>يُباع على أساس الأبعاد؟</h4>
+          <p>إظهار حقول الأبعاد في الفاتورة</p>
+        </div>
+        <div class="pill-switch" id="editCatDimSwitch" style="background:var(--surface-2); border:1px solid var(--border);">
+          <button type="button" data-edim-val="yes" style="color:var(--ink);">نعم</button>
+          <button type="button" class="active" data-edim-val="no" style="color:var(--ink);">لا</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:11px;">
+        <div class="field">
+          <label for="editCatColor">اللون الافتراضي (اختياري)</label>
+          <input type="text" id="editCatColor" class="inp" placeholder="بدون لون" />
+        </div>
+        <div class="field">
+          <label for="editCatPrice">السعر الافتراضي (اختياري)</label>
+          <input type="text" id="editCatPrice" class="inp" placeholder="0" inputmode="decimal" dir="ltr" />
+        </div>
+      </div>
+
+      <div class="btn-grid">
+        <button type="button" class="btn btn-ok" id="btnSaveEditCat">حفظ التعديل</button>
+        <button type="button" class="btn btn-light" id="btnCancelEditCatModal">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-wrap" id="toastWrap"></div>
 
   <script>
@@ -2975,7 +3014,7 @@
 
       let db = {
         updatedAt: Date.now(),
-        settings: { theme: 'dark', currency: '$', nextSerial: 1 },
+        settings: { theme: 'dark', themeStyle: 'classic', currency: '$', nextSerial: 1 },
         draft: newDraft(1, '$'),
         completed: [],
         suspended: [],
@@ -2997,6 +3036,7 @@
       let returnToWin = null;          // [MOD-29] Remembers parent window (e.g. winLedger) on back
       let editingCatalogId = null;     // [MOD-47] Tracks editing an item in Catalog
       let catFormUsesDim = false;      // [MOD-47] Toggle state for Add Item form
+      let editModalUsesDim = false;    // [MOD-74] Independent toggle state for floating Edit Item modal
       const scrollMap = { home: 0, winInvoice: 0, winLedger: 0, winItems: 0, winSettings: 0, winSupport: 0, editor: 0, preview: 0 };
       let activeWinId = null;
       let activeInvTab = 'editor';
@@ -3093,6 +3133,8 @@
           if (!Array.isArray(db.suspended)) db.suspended = [];
           if (!Array.isArray(db.deleted)) db.deleted = [];
           if (!Array.isArray(db.catalog)) db.catalog = [];
+          if (db.settings.theme === 'glass') { db.settings.theme = 'dark'; db.settings.themeStyle = 'glass'; }
+          if (!db.settings.themeStyle) db.settings.themeStyle = 'classic';
           // [MOD-60] Always start with a clean empty form (no draft persistence)
           db.draft = newDraft(db.settings.nextSerial, db.settings.currency);
           purgeExpiredDeleted(false);
@@ -3206,24 +3248,32 @@
         document.getElementById('confirmModal').classList.add('open');
       }
 
-      /* === [MOD-11 & MOD-41] 3-THEME HANDLER (DARK / LIGHT / GLASS) === */
-      function applyTheme(t) {
-        const theme = (t === 'light' || t === 'glass') ? t : 'dark';
-        db.settings.theme = theme;
-        document.documentElement.setAttribute('data-theme', theme);
+      /* === [MOD-11 & MOD-72] INDEPENDENT MODE (DARK/LIGHT) + THEME STYLE (CLASSIC/GLASS) === */
+      function applyTheme(t, s) {
+        const mode = t === 'light' ? 'light' : 'dark';
+        const style = (s || db.settings.themeStyle) === 'glass' ? 'glass' : 'classic';
+        db.settings.theme = mode;
+        db.settings.themeStyle = style;
+        document.documentElement.setAttribute('data-theme', mode);
+        document.documentElement.setAttribute('data-style', style);
         const mc = document.getElementById('metaThemeColor');
-        if (mc) mc.content = theme === 'dark' ? '#060A13' : (theme === 'glass' ? '#09101E' : '#0F172A');
+        if (mc) {
+          mc.content = style === 'glass'
+            ? (mode === 'dark' ? '#040D18' : '#0B2545')
+            : (mode === 'dark' ? '#060A13' : '#0F172A');
+        }
         document.querySelectorAll('#settingsThemeSwitch button').forEach(b => {
-          b.classList.toggle('active', b.dataset.themeVal === theme);
+          b.classList.toggle('active', b.dataset.themeVal === mode);
+        });
+        document.querySelectorAll('#settingsStyleSwitch button').forEach(b => {
+          b.classList.toggle('active', b.dataset.styleVal === style);
         });
         const ic = document.getElementById('themeIconSvg');
         if (ic) {
-          if (theme === 'dark') {
+          if (mode === 'dark') {
             ic.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-          } else if (theme === 'light') {
-            ic.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
           } else {
-            ic.innerHTML = '<polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="12"/><polyline points="22 8.5 12 12 2 8.5"/>';
+            ic.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
           }
         }
       }
@@ -3308,7 +3358,7 @@
 
       function closeAllModals() {
         let closed = false;
-        ['dateModal', 'wheelModal', 'confirmModal', 'exitChoiceModal'].forEach(id => {
+        ['dateModal', 'wheelModal', 'confirmModal', 'exitChoiceModal', 'editCatModal'].forEach(id => {
           const el = document.getElementById(id);
           if (el && el.classList.contains('open')) {
             el.classList.remove('open');
@@ -3702,15 +3752,34 @@
       }
 
       function resetCatForm() {
-        editingCatalogId = null;
         catFormUsesDim = false;
         syncCatDimSwitch();
         document.getElementById('inpCatName').value = '';
         document.getElementById('inpCatColor').value = '';
         document.getElementById('inpCatPrice').value = '';
-        document.getElementById('catFormHeading').innerHTML = '<span class="accent-bar"></span>إضافة صنف';
-        document.getElementById('btnSaveCatItem').textContent = 'حفظ الصنف';
-        document.getElementById('btnCancelCatEdit').style.display = 'none';
+      }
+
+      /* [MOD-74] Independent Floating Edit Item Modal */
+      function syncEditModalDimSwitch() {
+        document.querySelectorAll('#editCatDimSwitch button').forEach(b => {
+          b.classList.toggle('active', (b.dataset.edimVal === 'yes') === editModalUsesDim);
+        });
+      }
+
+      function openEditCatModal(cat) {
+        editingCatalogId = cat.id;
+        editModalUsesDim = Boolean(cat.usesDimensions);
+        syncEditModalDimSwitch();
+        document.getElementById('editCatName').value = cat.name || '';
+        document.getElementById('editCatColor').value = cat.defaultColor || '';
+        document.getElementById('editCatPrice').value = cat.defaultPrice || '';
+        document.getElementById('editCatModal').classList.add('open');
+        pushNavGuard();
+      }
+
+      function closeEditCatModal() {
+        editingCatalogId = null;
+        document.getElementById('editCatModal').classList.remove('open');
       }
 
       function renderCatalogList() {
@@ -3749,21 +3818,12 @@
             </div>
           `;
           card.querySelector('[data-cat-edit]').addEventListener('click', () => {
-            editingCatalogId = cat.id;
-            catFormUsesDim = Boolean(cat.usesDimensions);
-            syncCatDimSwitch();
-            document.getElementById('inpCatName').value = cat.name || '';
-            document.getElementById('inpCatColor').value = cat.defaultColor || '';
-            document.getElementById('inpCatPrice').value = cat.defaultPrice || '';
-            document.getElementById('catFormHeading').innerHTML = '<span class="accent-bar"></span>تعديل صنف';
-            document.getElementById('btnSaveCatItem').textContent = 'حفظ التعديل';
-            document.getElementById('btnCancelCatEdit').style.display = 'inline-flex';
-            setItemsTab('add');
+            openEditCatModal(cat);
           });
           card.querySelector('[data-cat-del]').addEventListener('click', () => {
             askConfirm('حذف الصنف', `سيتم حذف «${cat.name}» من قائمة الأصناف.`, () => {
               db.catalog = db.catalog.filter(x => x.id !== cat.id);
-              if (editingCatalogId === cat.id) resetCatForm();
+              if (editingCatalogId === cat.id) closeEditCatModal();
               persistAllLayers();
               renderCatalogList();
               toast('تم حذف الصنف بنجاح');
@@ -3844,7 +3904,7 @@
                 ${Number.isFinite(rt) ? `<span class="chip-pill ltr-iso">${fmtMoney(rt)}</span>` : ''}
               </div>
               <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-                ${db.draft.items.length > 1 ? `<span class="item-chev" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg></span>` : ''}
+                ${db.draft.items.length > 1 ? `<span class="item-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg></span>` : ''}
                 <button type="button" class="btn-del-sm" data-del="1">${db.draft.items.length === 1 ? 'تفريغ' : 'حذف'}</button>
               </div>
             </div>
@@ -4910,7 +4970,7 @@
         function tick() {
           if (!win.classList.contains('open')) { stopSupportParticles(); return; }
           ctx.clearRect(0, 0, w, h);
-          const isDark = db.settings.theme === 'dark' || db.settings.theme === 'glass';
+          const isDark = db.settings.theme === 'dark';
           for (const p of supParticles) {
             p.phase += p.spd;
             p.x += p.vx + Math.sin(p.phase * 0.7) * 0.16;
@@ -4970,7 +5030,6 @@
             syncCatDimSwitch();
           });
         });
-        document.getElementById('btnCancelCatEdit').addEventListener('click', resetCatForm);
         document.getElementById('btnSaveCatItem').addEventListener('click', () => {
           const name = (document.getElementById('inpCatName').value || '').trim();
           if (!name) {
@@ -4981,25 +5040,47 @@
           const defaultColor = (document.getElementById('inpCatColor').value || '').trim();
           const defaultPrice = (document.getElementById('inpCatPrice').value || '').trim();
           if (!Array.isArray(db.catalog)) db.catalog = [];
-          if (editingCatalogId) {
-            const idx = db.catalog.findIndex(x => x.id === editingCatalogId);
-            if (idx >= 0) {
-              db.catalog[idx] = { ...db.catalog[idx], name, usesDimensions: catFormUsesDim, defaultColor, defaultPrice };
-            }
-            toast('تم تحديث الصنف بنجاح');
-          } else {
-            db.catalog.unshift({
-              id: 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-              name,
-              usesDimensions: catFormUsesDim,
-              defaultColor,
-              defaultPrice
-            });
-            toast('تمت إضافة الصنف بنجاح');
-          }
+          db.catalog.unshift({
+            id: 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            name,
+            usesDimensions: catFormUsesDim,
+            defaultColor,
+            defaultPrice
+          });
           resetCatForm();
           persistAllLayers();
           renderCatalogList();
+          toast('تمت إضافة الصنف بنجاح');
+        });
+
+        // [MOD-74] Floating Edit Catalog Item Modal bindings
+        document.querySelectorAll('#editCatDimSwitch button').forEach(b => {
+          b.addEventListener('click', () => {
+            editModalUsesDim = b.dataset.edimVal === 'yes';
+            syncEditModalDimSwitch();
+          });
+        });
+        document.getElementById('btnCloseEditCat').addEventListener('click', closeEditCatModal);
+        document.getElementById('btnCancelEditCatModal').addEventListener('click', closeEditCatModal);
+        document.getElementById('editCatModal').addEventListener('click', e => { if (e.target.id === 'editCatModal') closeEditCatModal(); });
+        document.getElementById('btnSaveEditCat').addEventListener('click', () => {
+          if (!editingCatalogId) return;
+          const name = (document.getElementById('editCatName').value || '').trim();
+          if (!name) {
+            toast('يرجى إدخال اسم الصنف');
+            document.getElementById('editCatName').focus();
+            return;
+          }
+          const defaultColor = (document.getElementById('editCatColor').value || '').trim();
+          const defaultPrice = (document.getElementById('editCatPrice').value || '').trim();
+          const idx = (db.catalog || []).findIndex(x => x.id === editingCatalogId);
+          if (idx >= 0) {
+            db.catalog[idx] = { ...db.catalog[idx], name, usesDimensions: editModalUsesDim, defaultColor, defaultPrice };
+          }
+          closeEditCatModal();
+          persistAllLayers();
+          renderCatalogList();
+          toast('تم حفظ تعديل الصنف بنجاح');
         });
         document.getElementById('inpCatSearch').addEventListener('input', renderCatalogList);
         document.getElementById('cardOpenSettings').addEventListener('click', () => {
@@ -5031,13 +5112,11 @@
           }
         } catch (e) {}
 
-        // [MOD-41] Quick theme cycle: dark -> light -> glass
+        // [MOD-72] Top-bar button toggles strictly between Dark and Light mode (keeps current themeStyle)
         document.getElementById('btnQuickTheme').addEventListener('click', () => {
-          const next = db.settings.theme === 'dark' ? 'light' : (db.settings.theme === 'light' ? 'glass' : 'dark');
-          applyTheme(next);
+          const next = db.settings.theme === 'dark' ? 'light' : 'dark';
+          applyTheme(next, db.settings.themeStyle);
           persistAllLayers();
-          const lbl = next === 'dark' ? 'المظلم' : (next === 'light' ? 'الفاتح' : 'الزجاجي الشفاف');
-          toast(`تم التبديل إلى الثيم ${lbl}`);
         });
 
         // Invoice tabs
@@ -5208,9 +5287,12 @@
         });
         document.getElementById('inpLedgerSearch').addEventListener('input', renderLedger);
 
-        // Settings controls
+        // Settings controls [MOD-72]
         document.querySelectorAll('#settingsThemeSwitch button').forEach(b => {
-          b.addEventListener('click', () => { applyTheme(b.dataset.themeVal); persistAllLayers(); });
+          b.addEventListener('click', () => { applyTheme(b.dataset.themeVal, db.settings.themeStyle); persistAllLayers(); });
+        });
+        document.querySelectorAll('#settingsStyleSwitch button').forEach(b => {
+          b.addEventListener('click', () => { applyTheme(db.settings.theme, b.dataset.styleVal); persistAllLayers(); });
         });
         document.querySelectorAll('#settingsCurrencySwitch button').forEach(b => {
           b.addEventListener('click', () => {
