@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="./icon-512.png" />
-  <title>البياتي للمسابح — إصدار الآيفون | ALBAYATI FIBER POOLS</title>
+  <!-- [MOD-111] --><title>البياتي للمسابح — نظام الفواتير | ALBAYATI FIBER POOLS</title>
   <!-- [MOD-39, MOD-43 & MOD-72] Pre-paint Mode (dark/light) + Style (classic/glass) resolver with zero flash -->
   <script>
     (function(){
@@ -3125,7 +3125,7 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         </div>
         <h2>الدعم والتواصل</h2>
-        <p>الدعم والمطور</p>
+        <p>الدعم الفني</p>
       </button>
     </div>
 
@@ -3134,9 +3134,9 @@
       <div class="dev-wm"></div>
     </div>
     <!-- [MOD-89] Tiny Orange Last Backup Date Tag (Bottom-Right) -->
-    <div class="home-backup-badge" id="homeBackupBadge" dir="rtl" aria-hidden="true">آخر نسخ: لا يوجد</div>
+    <div class="home-backup-badge" id="homeBackupBadge" dir="rtl" aria-hidden="true">آخر نسخة: لا يوجد</div>
     <!-- [MOD-85] Tiny Orange Version & Copyright Tag (Bottom-Left) -->
-    <div class="home-ver-badge" dir="ltr" aria-hidden="true">© v10.0</div>
+    <div class="home-ver-badge" dir="ltr" aria-hidden="true">v10.1</div>
   </main>
 
   <!-- ==================== SUB-WINDOW 1: INVOICE EDITOR & A4 PREVIEW ==================== -->
@@ -3255,7 +3255,7 @@
               <div class="sum-line"><span>المجموع</span><strong class="ltr-iso" id="edSubtotal">—</strong></div>
               <div class="sum-line"><span>الخصم</span><strong class="ltr-iso" id="edDiscount">0</strong></div>
               <div class="sum-line"><span>الصافي بعد الخصم</span><strong class="ltr-iso" id="edNet">—</strong></div>
-              <div class="sum-line grand"><span>المتبقي على القائمة</span><strong class="ltr-iso" id="edRemaining">—</strong></div>
+              <div class="sum-line grand"><span>المتبقي على الفاتورة</span><strong class="ltr-iso" id="edRemaining">—</strong></div>
             </div>
           </div>
 
@@ -3322,7 +3322,7 @@
           </button>
           <div>
             <h2 class="subwin-title">سجل الفواتير</h2>
-            <div class="subwin-sub">المكتملة، المعلقة، وسلة المحذوفات (30 يوماً)</div>
+            <div class="subwin-sub">المكتملة، الوصولات، المعلقة، وسلة المحذوفات (30 يوماً)</div>
           </div>
         </div>
       </div>
@@ -3339,7 +3339,7 @@
 
         <!-- [MOD-44] Smart Search across Ledger tabs (first letters, keywords, serial) -->
         <div class="field" style="margin-bottom:9px;">
-          <input type="search" id="inpLedgerSearch" class="inp" placeholder="ابحث هنا" autocomplete="off" />
+          <input type="search" id="inpLedgerSearch" class="inp" placeholder="ابحث باسم الزبون أو رقم الفاتورة..." autocomplete="off" />
         </div>
 
         <div id="ledgerCompletedPanel" class="panel active">
@@ -3364,7 +3364,7 @@
 
         <!-- [MOD-18] Deleted Invoices (30-Day Auto-Purge) -->
         <div id="ledgerDeletedPanel" class="panel">
-          <div class="del-notice">تبقى الفواتير المحذوفة هنا لمدة 30 يوماً (شهر واحد) ثم تُحذف نهائياً تلقائياً.</div>
+          <div class="del-notice">تبقى الفواتير والوصولات المحذوفة هنا لمدة 30 يوماً، ثم تُحذف تلقائياً وبشكل نهائي.</div>
           <div id="deletedListEl"></div>
         </div>
 
@@ -3438,7 +3438,7 @@
         <!-- Card 2: Items List -->
         <div id="itemsListPanel" class="panel">
           <div class="field" style="margin-bottom:9px;">
-            <input type="search" id="inpCatSearch" class="inp" placeholder="بحث ذكي في قائمة الأصناف..." autocomplete="off" />
+            <input type="search" id="inpCatSearch" class="inp" placeholder="ابحث في قائمة الأصناف..." autocomplete="off" />
           </div>
           <div id="catalogListEl"></div>
         </div>
@@ -3490,7 +3490,7 @@
           <div class="setting-item">
             <div class="setting-info">
               <h4>نمط الثيم</h4>
-              <p>كلاسيكي أو زجاجي (يعمل في المظلم والفاتح)</p>
+              <p>التبديل بين التصميم الكلاسيكي والزجاجي</p>
             </div>
             <div class="pill-switch" id="settingsStyleSwitch" style="background:var(--surface-2); border:1px solid var(--border);">
               <button type="button" data-style-val="classic" style="color:var(--ink);">كلاسيكي</button>
@@ -3547,16 +3547,16 @@
           <div class="set-sec-head set-sec-backup">
             <h3 class="set-sec-title">
               <span class="set-sec-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span>
-              النسخ الاحتياطي والحماية الثلاثية
+              النسخ الاحتياطي وحماية البيانات
             </h3>
-            <span class="perm-badge ok" id="vaultStatusBadge">3 طبقات نشطة</span>
+            <span class="perm-badge ok" id="vaultStatusBadge">حماية نشطة</span>
           </div>
 
           <div class="backup-folder-box" id="androidBackupFolderBox">
             <div class="backup-folder-top">
               <div>
-                <div style="font-size:14px; font-weight:800; color:var(--ink);">مجلد الحفظ المباشر (أندرويد)</div>
-                <div style="font-size:12px; color:var(--muted); margin-top:2px;">عند اختياره، يُحفظ النسخ الاحتياطي داخله مباشرة بضغطة واحدة دون نافذة حفظ</div>
+                <div style="font-size:14px; font-weight:800; color:var(--ink);">مجلد الحفظ المباشر</div>
+                <div style="font-size:12px; color:var(--muted); margin-top:2px;">عند اختياره، تُحفظ النسخة الاحتياطية داخله مباشرة بضغطة واحدة دون نافذة حفظ.</div>
               </div>
               <span class="backup-folder-status" id="backupFolderStatusBadge">غير محدد</span>
             </div>
@@ -3610,7 +3610,7 @@
           <div class="setting-item">
             <div class="setting-info">
               <h4>المشاركة والطباعة المباشرة</h4>
-              <p>فحص جاهزية نافذة المشاركة والطباعة في الهاتف</p>
+              <p>التحقق من جاهزية المشاركة والطباعة</p>
             </div>
             <button type="button" class="btn btn-light" id="btnPermSharePrint" style="min-height:34px; padding:0 10px; font-size:13px;">فحص وتفعيل</button>
           </div>
@@ -3632,7 +3632,7 @@
           </button>
           <div>
             <h2 class="subwin-title">الدعم والتواصل</h2>
-            <div class="subwin-sub">معلومات المطور والدعم المباشر</div>
+            <div class="subwin-sub">معلومات الدعم الفني والتواصل المباشر</div>
           </div>
         </div>
       </div>
@@ -3676,7 +3676,7 @@
         <div class="block">
           <div class="block-head">
             <h3 class="block-title"><span class="accent-bar"></span>نسخة احتياطية سريعة</h3>
-            <span class="chip-pill ltr-iso">Albayati iOS v9.9</span>
+            <span class="chip-pill ltr-iso" id="supportVerChip">Albayati Pools v10.1</span>
           </div>
           <div class="btn-grid">
             <button type="button" class="btn btn-ok" id="btnSupExport">تصدير نسخة</button>
@@ -3843,7 +3843,7 @@
         <button type="button" class="btn btn-light" id="calNextMonth" style="min-height:36px; padding:0 12px;">›</button>
       </div>
       <div class="cal-weekdays">
-        <span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span>
+        <span>أحد</span><span>اثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span>
       </div>
       <div class="cal-days" id="calDaysGrid"></div>
       <div class="btn-grid" style="margin-top:12px;">
@@ -3858,7 +3858,7 @@
     <div class="sheet-modal">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <h3>عجلة اختيار الأبعاد</h3>
+        <h3>تحديد الأبعاد</h3>
         <button type="button" class="btn btn-light" id="btnCloseWheel" style="min-height:34px; padding:0 10px;">✕</button>
       </div>
       <div class="wheel-banner">
@@ -3912,7 +3912,7 @@
       <p id="exMsg" style="margin:0 0 12px; font-size:14.5px; color:var(--ink-2); line-height:1.45;"></p>
       <div class="btn-grid">
         <button type="button" class="btn btn-warn" id="exOpt1">تعليق الفاتورة</button>
-        <button type="button" class="btn btn-danger" id="exOpt2">تصفير الحقول والخروج</button>
+        <button type="button" class="btn btn-danger" id="exOpt2">مسح الحقول والخروج</button>
       </div>
     </div>
   </div>
@@ -4631,7 +4631,7 @@
           if (hasMeaningfulInvoiceData(db.draft)) {
             askExitChoice(
               'الفاتورة غير مكتملة',
-              'لم يتم اعتماد الفاتورة بعد. اختر إما تعليقها في السجل أو تصفير الحقول والخروج:',
+              'لم يتم اعتماد الفاتورة بعد. اختر إما تعليقها في السجل أو مسح الحقول والخروج:',
               'تعليق الفاتورة', 'btn-warn',
               () => {
                 const snap = JSON.parse(JSON.stringify(db.draft));
@@ -4644,7 +4644,7 @@
                 toast('تم تعليق الفاتورة في سجل الفواتير');
                 performActualCloseSubWindow('winInvoice');
               },
-              'تصفير الحقول والخروج', 'btn-danger',
+              'مسح الحقول والخروج', 'btn-danger',
               () => {
                 resetEditorClean();
                 persistAllLayers();
@@ -4695,7 +4695,7 @@
       }
 
       /* ===== [MOD-22] HOME LIVE CLOCK & STATS ===== */
-      const AR_DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      const AR_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
       let lastClockStamp = '';
       function updateHomeClock(force = false) {
         if (!force && (document.hidden || activeWinId)) return;
@@ -5043,7 +5043,7 @@
               <div>
                 <div class="dim-head-row">
                   <span style="font-size:12px; font-weight:800; color:var(--ink-2);">الأبعاد</span>
-                  <button type="button" class="btn-wheel-inline" data-wheel="1">عجلة الاختيار</button>
+                  <button type="button" class="btn-wheel-inline" data-wheel="1">اختيار الأبعاد</button>
                 </div>
                 <div class="dim-3-grid">
                   <input type="text" class="inp" data-f="lengthCm" value="${esc(it.lengthCm)}" placeholder="طول" inputmode="decimal" />
@@ -5513,10 +5513,29 @@
         return Math.max(0, EDIT_WINDOW_MS - (Date.now() - t));
       }
 
+      /* [MOD-112] Accurate Arabic pluralization helpers for days, hours, and minutes */
+      function fmtArDays(n, nominative = false) {
+        if (n <= 1) return 'يوم واحد';
+        if (n === 2) return nominative ? 'يومان' : 'يومين';
+        if (n <= 10) return `${n} أيام`;
+        return `${n} يوماً`;
+      }
+      function fmtArHours(n) {
+        if (n <= 1) return 'ساعة واحدة';
+        if (n === 2) return 'ساعتان';
+        if (n <= 10) return `${n} ساعات`;
+        return `${n} ساعة`;
+      }
+      function fmtArMins(n) {
+        if (n <= 1) return 'دقيقة واحدة';
+        if (n === 2) return 'دقيقتان';
+        if (n <= 10) return `${n} دقائق`;
+        return `${n} دقيقة`;
+      }
       function fmtRemTimeAr(ms) {
         const hrs = Math.floor(ms / 3600000);
         const mins = Math.max(1, Math.floor((ms % 3600000) / 60000));
-        return hrs > 0 ? `${hrs} ساعة` : `${mins} دقيقة`;
+        return hrs > 0 ? fmtArHours(hrs) : fmtArMins(mins);
       }
 
       function purgeExpiredDeleted(shouldPersist = true) {
@@ -5683,7 +5702,7 @@
             syncEditModeBanner();
             openSubWindow('winInvoice', { resetScroll: true });
             setInvoiceTab('editor');
-            toast('وضع التعديل مفعل — اكتب ملاحظة التعديل قبل الحفظ');
+            toast('وضع التعديل مفعّل — اكتب ملاحظة التعديل قبل الحفظ');
           });
           card.querySelector('[data-del]').addEventListener('click', () => {
             askConfirm('نقل إلى المحذوفات', 'سيتم نقل الفاتورة إلى سجل المحذوفات لمدة 30 يوماً قبل حذفها نهائياً.', () => {
@@ -5776,7 +5795,7 @@
                   <h4>${esc(item.customer || 'زبون غير محدد')}</h4>
                   <div class="record-meta">مرتبط بالفاتورة <strong class="ltr-iso">${fmtSerial(item.invoiceSerial)}</strong> • المبلغ: <strong class="ltr-iso" style="color:var(--ok);">${fmtMoney(item.amount, item.currency)}</strong> • التاريخ: <span class="ltr-iso">${fmtDate(item.date)}</span></div>
                 </div>
-                <span class="status-tag del">تُحذف خلال ${daysLeft} يوم</span>
+                <span class="status-tag del">يُحذف خلال ${fmtArDays(daysLeft, false)}</span>
               </div>
               <div class="btn-grid">
                 <button type="button" class="btn btn-ok" data-restore="1" style="min-height:38px; font-size:13.5px;">استعادة الوصل</button>
@@ -5819,7 +5838,7 @@
                   <h4>${esc(item.customer || 'فاتورة محذوفة')} <span class="ltr-iso" style="color:var(--danger); font-size:14px;">${fmtSerial(item.serial)}</span></h4>
                   <div class="record-meta">${item.sourceType === 'suspended' ? 'فاتورة كانت معلقة' : 'فاتورة كانت مكتملة'} • المتبقي: <strong class="ltr-iso">${fin.hasPrices ? fmtMoney(fin.remaining, item.currency) : '—'}</strong></div>
                 </div>
-                <span class="status-tag del">تُحذف خلال ${daysLeft} يوم</span>
+                <span class="status-tag del">تُحذف خلال ${fmtArDays(daysLeft, false)}</span>
               </div>
               <div class="btn-grid">
                 <button type="button" class="btn btn-ok" data-restore="1" style="min-height:38px; font-size:13.5px;">استعادة</button>
@@ -6156,9 +6175,9 @@
         if (!badge) return;
         const supported = typeof window.showDirectoryPicker === 'function';
         if (!supported) {
-          badge.textContent = isIOSDevice ? 'تصدير مباشر عبر ملفات آيفون' : 'غير مدعوم في هذا المتصفح';
+          badge.textContent = isIOSDevice ? 'حفظ مباشر عبر الجهاز' : 'غير متوفر على هذا الجهاز';
           badge.classList.remove('saved');
-          if (btnPick) btnPick.textContent = 'تحديد مجلد (أندرويد / كروم)';
+          if (btnPick) btnPick.textContent = 'اختيار مجلد النسخ';
           if (btnClear) btnClear.style.display = 'none';
           return;
         }
@@ -6178,7 +6197,7 @@
 
       async function pickAndroidBackupFolder() {
         if (typeof window.showDirectoryPicker !== 'function') {
-          toast('ميزة اختيار المجلد المباشر متوفرة على أندرويد (Chrome / Edge)');
+          toast('اختيار مجلد الحفظ المباشر غير مدعوم على هذا الجهاز؛ يمكنك استخدام خيار «تصدير نسخة».');
           return false;
         }
         try {
@@ -6354,13 +6373,13 @@
         if (!el) return;
         const ts = db.settings && db.settings.lastBackupAt;
         if (!ts) {
-          el.textContent = 'آخر نسخ: لا يوجد';
+          el.textContent = 'آخر نسخة: لا يوجد';
           const started = (db.settings && db.settings.backupTrackStart) || Date.now();
           el.classList.toggle('overdue', (Date.now() - started) >= BACKUP_REMIND_MS && db.completed.length > 0);
           return;
         }
         const isOverdue = (Date.now() - ts) >= BACKUP_REMIND_MS;
-        el.textContent = `آخر نسخ: ${fmtBackupDateShort(ts)}`;
+        el.textContent = `آخر نسخة: ${fmtBackupDateShort(ts)}`;
         el.classList.toggle('overdue', isOverdue);
       }
 
@@ -6381,10 +6400,10 @@
         if (lastBk && (now - lastBk) >= BACKUP_REMIND_MS) {
           const days = Math.floor((now - lastBk) / (24 * 60 * 60 * 1000));
           shouldRemind = true;
-          msg = `مرّ ${days} أيام على آخر نسخة احتياطية (${fmtBackupDateShort(lastBk)}). يُنصح بحفظ نسخة احتياطية جديدة الآن لحماية فواتيرك ووصولاتك.`;
+          msg = `مرّ ${fmtArDays(days, true)} على آخر نسخة احتياطية (${fmtBackupDateShort(lastBk)}). يُنصح بحفظ نسخة احتياطية جديدة الآن لحماية فواتيرك ووصولاتك.`;
         } else if (!lastBk && db.completed.length > 0 && db.settings.backupTrackStart && (now - db.settings.backupTrackStart) >= BACKUP_REMIND_MS) {
           shouldRemind = true;
-          msg = 'مضى أكثر من 3 أيام دون أخذ نسخة احتياطية لبياناتك. يُنصح بحفظ نسخة احتياطية الآن.';
+          msg = 'مضى أكثر من 3 أيام دون حفظ نسخة احتياطية لبياناتك. يُنصح بحفظ نسخة احتياطية الآن.';
         }
         if (!shouldRemind) return;
         const txt = document.getElementById('backupRemindText');
@@ -6482,7 +6501,7 @@
         } else {
           const unpaid = getUnpaidCompletedInvoices();
           if (!unpaid.length) {
-            toast('لا توجد فواتير مكتملة متبقٍ عليها رصيد للتسديد');
+            toast('لا توجد فواتير مكتملة عليها رصيد متبقٍ للتسديد');
             return;
           }
           selEl.innerHTML = unpaid.map(inv => {
@@ -6544,7 +6563,7 @@
           `;
           card.querySelector('[data-rec-view]').addEventListener('click', () => openReceiptPreviewModal(rec));
           card.querySelector('[data-rec-del]').addEventListener('click', () => {
-            askConfirm('نقل الوصل إلى المحذوفات', `حذف الوصل ${fmtReceiptSerial(rec.receiptSerial)}؟ سيُعاد المبلغ (${fmtMoney(rec.amount, rec.currency)}) إلى الرصيد المتبقي على الفاتورة ${fmtSerial(rec.invoiceSerial)}، ويُحفظ الوصل في خانة المحذوفة لمدة 30 يوماً مع إمكانية استعادته.`, () => {
+            askConfirm('نقل الوصل إلى المحذوفات', `حذف الوصل ${fmtReceiptSerial(rec.receiptSerial)}؟ سيُعاد المبلغ (${fmtMoney(rec.amount, rec.currency)}) إلى الرصيد المتبقي على الفاتورة ${fmtSerial(rec.invoiceSerial)}، ويُحفظ الوصل في سجل المحذوفات لمدة 30 يوماً مع إمكانية استعادته.`, () => {
               db.receipts = db.receipts.filter(x => x.id !== rec.id);
               if (!Array.isArray(db.deleted)) db.deleted = [];
               db.deleted.unshift({
@@ -6805,7 +6824,7 @@
           ctx.textAlign = 'center';
           ctx.fillStyle = '#64748B';
           ctx.font = '700 20px "Zain", sans-serif';
-          ctx.fillText('يُعد هذا السند إثباتاً رسمياً باستلام الدفعة المذكورة أعلاه لصالح شركة البياتي للمسابح', mainX + mainW / 2, H - 58);
+          ctx.fillText('يُعد هذا السند إثباتاً رسمياً لاستلام الدفعة المذكورة أعلاه لصالح شركة البياتي للمسابح', mainX + mainW / 2, H - 58);
 
           return cv;
         }
@@ -7014,7 +7033,7 @@
           ctx.fillStyle = '#FFFFFF';
           ctx.textAlign = 'center';
           ctx.font = '800 26px "Zain", sans-serif';
-          ctx.fillText('✓ تم تسديد كامل مبلغ الفاتورة بالكامل', leftX + leftW / 2, recFinY + 286);
+          ctx.fillText('✓ تم تسديد مبلغ الفاتورة بالكامل', leftX + leftW / 2, recFinY + 286); // [MOD-112]
         }
 
         // Signatures Strip
@@ -7675,7 +7694,7 @@
 
         // Phone Permissions [MOD-12]
         document.getElementById('btnPermNotif').addEventListener('click', async () => {
-          if (!('Notification' in window)) { toast('الإشعارات غير مدعومة في هذا المتصفح'); return; }
+          if (!('Notification' in window)) { toast('الإشعارات غير متوفرة على هذا الجهاز'); return; }
           try {
             const res = await Notification.requestPermission();
             toast(res === 'granted' ? 'تم تفعيل الإشعارات بنجاح' : 'لم يتم منح إذن الإشعارات');
@@ -7701,14 +7720,14 @@
           try {
             if (navigator.storage && navigator.storage.persist) {
               const ok = await navigator.storage.persist();
-              toast(ok ? 'تم تفعيل التخزين الدائم المحمي' : 'التخزين الثلاثي يعمل بشكل نشط');
-            } else toast('التخزين الثلاثي يعمل بشكل نشط');
-          } catch (e) { toast('التخزين الثلاثي يعمل بشكل نشط'); }
+              toast(ok ? 'تم تفعيل التخزين الدائم المحمي' : 'حماية البيانات المحلية نشطة وتعمل بكفاءة');
+            } else toast('حماية البيانات المحلية نشطة وتعمل بكفاءة');
+          } catch (e) { toast('حماية البيانات المحلية نشطة وتعمل بكفاءة'); }
         });
 
         document.getElementById('btnPermSharePrint').addEventListener('click', () => {
           const hasShare = typeof navigator.share === 'function';
-          toast(hasShare ? 'المشاركة الأصلية والطباعة جاهزتان على هذا الهاتف' : 'الطباعة وحفظ PNG جاهزان بالكامل');
+          toast(hasShare ? 'المشاركة والطباعة جاهزتان على هذا الجهاز' : 'الطباعة وحفظ الصور جاهزان');
         });
 
         // Confirm modal
