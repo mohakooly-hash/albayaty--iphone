@@ -1,5 +1,5 @@
-const CACHE_NAME = 'albayati-ios-v9-9-cache';
-const ASSETS = [
+const CACHE_NAME = 'albayati-ios-v10-0-cache';
+const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
@@ -10,7 +10,7 @@ const ASSETS = [
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).catch(() => {})
   );
 });
 
@@ -24,22 +24,15 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-  const isNav = event.request.mode === 'navigate' || (event.request.url && event.request.url.endsWith('.html'));
-  if (isNav) {
-    event.respondWith(
-      fetch(event.request).then(resp => {
-        const copy = resp.clone();
-        caches.open(CACHE_NAME).then(c => c.put(event.request, copy)).catch(() => {});
-        return resp;
-      }).catch(() => caches.match(event.request).then(c => c || caches.match('./index.html')))
-    );
-    return;
-  }
   event.respondWith(
-    caches.match(event.request).then(cached => cached || fetch(event.request).then(resp => {
-      const copy = resp.clone();
-      caches.open(CACHE_NAME).then(c => c.put(event.request, copy)).catch(() => {});
-      return resp;
-    }).catch(() => cached))
+    fetch(event.request)
+      .then(resp => {
+        if (resp && resp.status === 200) {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then(c => c.put(event.request, clone)).catch(() => {});
+        }
+        return resp;
+      })
+      .catch(() => caches.match(event.request).then(r => r || caches.match('./index.html')))
   );
 });

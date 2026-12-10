@@ -1,17 +1,17 @@
 {
-  "name": "شركة البياتي للمسابح — نظام الفواتير",
+  "name": "البياتي للمسابح — نظام الفواتير",
   "short_name": "البياتي للمسابح",
-  "description": "نظام فواتير شركة البياتي لتجارة واستيراد المسابح المحدودة (SANPOL)",
+  "description": "نظام فواتير ووصولات تسديد شركة البياتي لتجارة واستيراد المسابح المحدودة (الوكيل الحصري لـ SANPOL - فرع العراق)",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0B1120",
   "theme_color": "#060A13",
-  "dir": "rtl",
   "lang": "ar",
+  "dir": "rtl",
   "icons": [
-    { "src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "./apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
     { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }

@@ -26,7 +26,7 @@
           if (parsed && parsed.settings) {
             if (parsed.settings.theme === 'light' || parsed.settings.theme === 'dark') t = parsed.settings.theme;
             else if (parsed.settings.theme === 'glass') { t = 'dark'; s = 'glass'; }
-            if (parsed.settings.themeStyle === 'glass' || parsed.settings.themeStyle === 'classic' || parsed.settings.themeStyle === 'gold') s = parsed.settings.themeStyle;
+            if (parsed.settings.themeStyle === 'glass' || parsed.settings.themeStyle === 'classic') s = parsed.settings.themeStyle;
           }
         }
         document.documentElement.setAttribute('data-theme', t);
@@ -482,25 +482,42 @@
       box-shadow: 0 10px 26px rgba(var(--accent-rgb), 0.34);
     }
 
+    /* [MOD-108] Borderless, larger, theme-colored Home card icons (no colored square boxes) */
     .hub-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--accent-soft);
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: var(--accent);
+      filter: drop-shadow(0 4px 10px rgba(var(--accent-rgb), 0.28));
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .hub-icon svg {
+      width: 36px;
+      height: 36px;
+      stroke-width: 1.85;
+    }
+    .hub-card.primary-card .hub-icon {
+      background: transparent !important;
+      color: #FFFFFF;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.24));
+    }
+    .hub-card.primary-card .hub-icon svg {
+      width: 38px;
+      height: 38px;
+    }
+    .hub-card.ledger-card .hub-icon,
+    .hub-card.items-card .hub-icon,
+    .hub-card.settings-card .hub-icon,
+    .hub-card.support-card .hub-icon {
+      background: transparent !important;
       color: var(--accent);
     }
-
-    .hub-card.primary-card .hub-icon {
-      background: rgba(255, 255, 255, 0.2);
-      color: #fff;
-    }
-
-    .hub-card.ledger-card .hub-icon { background: rgba(16, 185, 129, 0.14); color: var(--ok); }
-    .hub-card.settings-card .hub-icon { background: rgba(59, 130, 246, 0.14); color: #3B82F6; }
-    .hub-card.support-card .hub-icon { background: rgba(234, 179, 8, 0.16); color: #D97706; }
 
     .hub-card h2 {
       margin: 0;
@@ -1751,7 +1768,7 @@
     /* === [MOD-45 END] === */
 
     /* === [MOD-47 & MOD-48 START] Items Catalog Card, Autocomplete & Conditional Dimensions === */
-    .hub-card.items-card .hub-icon { background: rgba(168, 85, 247, 0.16); color: #A855F7; }
+    .hub-card.items-card .hub-icon { background: transparent !important; color: #A855F7; }
 
     .ac-wrap { position: relative; }
 
@@ -2667,91 +2684,7 @@
       }
     }
 
-    /* [MOD-87] 3rd Theme Style: Royal Gold (works in both Dark & Light modes, same app identity) */
-    html[data-style="gold"][data-theme="dark"] {
-      --accent: #E5B94C;
-      --accent-dark: #B68A1E;
-      --accent-rgb: 229, 185, 76;
-      --accent-soft: rgba(229, 185, 76, 0.16);
-      --bg: #0D0B07;
-      --surface: #17130B;
-      --surface-2: #221C10;
-      --ink: #FDF9EE;
-      --ink-2: #E6DAC0;
-      --muted: #B8A57E;
-      --border: rgba(229, 185, 76, 0.28);
-      --border-strong: rgba(229, 185, 76, 0.50);
-      --topbar-bg: #0A0804;
-      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.36);
-      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.44);
-    }
-    html[data-style="gold"][data-theme="dark"] body,
-    html[data-style="gold"][data-theme="dark"] .subwin {
-      background-color: #0D0B07 !important;
-    }
-    html[data-style="gold"][data-theme="dark"] .hub-card.primary-card {
-      background: linear-gradient(145deg, #D9AE3E 0%, #9E7316 100%);
-      color: #FFFDF7;
-      box-shadow: 0 10px 26px rgba(217, 174, 62, 0.34);
-    }
-    html[data-style="gold"][data-theme="dark"] .btn-orange,
-    html[data-style="gold"][data-theme="dark"] .btn-primary {
-      background: linear-gradient(135deg, #E5B94C 0%, #B68A1E 100%);
-      color: #161106;
-    }
-
-    html[data-style="gold"][data-theme="light"] {
-      --accent: #B8860B;
-      --accent-dark: #8E6506;
-      --accent-rgb: 184, 134, 11;
-      --accent-soft: #FEF9E7;
-      --bg: #FFFFFF;
-      --surface: #FFFFFF;
-      --surface-2: #FBF7EC;
-      --ink: #1C160A;
-      --ink-2: #4A3B1C;
-      --muted: #7C683E;
-      --border: #C9A959;
-      --border-strong: #9A7420;
-      --topbar-bg: #1A1408;
-      --shadow-sm: 0 3px 10px rgba(138, 101, 6, 0.10);
-    }
-    html[data-style="gold"][data-theme="light"] body,
-    html[data-style="gold"][data-theme="light"] .subwin {
-      background-color: #FFFFFF !important;
-    }
-    html[data-style="gold"][data-theme="light"] .hub-card.primary-card {
-      background: linear-gradient(145deg, #C79619 0%, #8E6506 100%);
-      color: #FFFFFF;
-      box-shadow: 0 10px 26px rgba(184, 134, 11, 0.30);
-    }
-    html[data-style="gold"][data-theme="light"] .hero-strip,
-    html[data-style="gold"][data-theme="light"] .hub-card:not(.primary-card),
-    html[data-style="gold"][data-theme="light"] .block,
-    html[data-style="gold"][data-theme="light"] .record-card,
-    html[data-style="gold"][data-theme="light"] .cat-card,
-    html[data-style="gold"][data-theme="light"] .ic-contact-tile,
-    html[data-style="gold"][data-theme="light"] .mode-switcher,
-    html[data-style="gold"][data-theme="light"] .sheet-modal,
-    html[data-style="gold"][data-theme="light"] .ac-dropdown {
-      border: 1.5px solid #C9A959 !important;
-    }
-    html[data-style="gold"][data-theme="light"] .item-box {
-      border: 1.5px solid #9A7420 !important;
-      background: #FBF7EC !important;
-    }
-    html[data-style="gold"][data-theme="light"] input,
-    html[data-style="gold"][data-theme="light"] select,
-    html[data-style="gold"][data-theme="light"] textarea {
-      border: 1.5px solid #B5923C !important;
-    }
-    html[data-style="gold"][data-theme="light"] .btn:not(.btn-primary):not(.btn-danger):not(.btn-ok),
-    html[data-style="gold"][data-theme="light"] .tab-btn,
-    html[data-style="gold"][data-theme="light"] .mode-btn:not(.active),
-    html[data-style="gold"][data-theme="light"] .rec-btn,
-    html[data-style="gold"][data-theme="light"] .cat-btn {
-      border: 1.5px solid #C09E48 !important;
-    }
+    /* [MOD-104] Royal Gold theme removed — Classic & Glass active in Dark & Light modes */
 
     /* [MOD-89] Tiny orange Last Backup Date tag at bottom-right of Home screen */
     .home-backup-badge {
@@ -2999,6 +2932,107 @@
       pointer-events: none !important;
     }
     /* === [MOD-99, MOD-100, MOD-101, MOD-102, MOD-103 END] === */
+
+    /* [MOD-107] Categorized & Theme-Colored Settings Section Headings */
+    .set-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin: -4px -4px 12px -4px;
+      border-radius: 13px;
+      border: 1px solid var(--sec-bd, rgba(var(--accent-rgb), 0.28));
+      background: var(--sec-bg, rgba(var(--accent-rgb), 0.11));
+    }
+    .set-sec-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--sec-fg, var(--accent));
+      letter-spacing: 0.1px;
+    }
+    .set-sec-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--sec-fg, var(--accent));
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+    .set-sec-appearance {
+      --sec-fg: var(--accent);
+      --sec-bg: rgba(var(--accent-rgb), 0.12);
+      --sec-bd: rgba(var(--accent-rgb), 0.30);
+    }
+    .set-sec-invoices {
+      --sec-fg: #10B981;
+      --sec-bg: rgba(16, 185, 129, 0.12);
+      --sec-bd: rgba(16, 185, 129, 0.30);
+    }
+    .set-sec-backup {
+      --sec-fg: #3B82F6;
+      --sec-bg: rgba(59, 130, 246, 0.12);
+      --sec-bd: rgba(59, 130, 246, 0.30);
+    }
+    .set-sec-perms {
+      --sec-fg: #F59E0B;
+      --sec-bg: rgba(245, 158, 11, 0.12);
+      --sec-bd: rgba(245, 158, 11, 0.30);
+    }
+    html[data-theme="light"] .set-sec-invoices { --sec-fg: #047857; --sec-bg: rgba(16, 185, 129, 0.11); --sec-bd: rgba(16, 185, 129, 0.34); }
+    html[data-theme="light"] .set-sec-backup { --sec-fg: #1D4ED8; --sec-bg: rgba(59, 130, 246, 0.11); --sec-bd: rgba(59, 130, 246, 0.34); }
+    html[data-theme="light"] .set-sec-perms { --sec-fg: #B45309; --sec-bg: rgba(245, 158, 11, 0.13); --sec-bd: rgba(245, 158, 11, 0.36); }
+
+    /* [MOD-106] Android Direct Backup Folder Box */
+    .backup-folder-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .backup-folder-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .backup-folder-status {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.16);
+      color: var(--muted);
+    }
+    .backup-folder-status.saved {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--ok);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    /* [MOD-110] Deleted Receipt Visual Distinction in Trash */
+    .record-card.deleted-receipt-card {
+      border-right: 4px solid var(--accent) !important;
+    }
+    .status-tag.del-rec {
+      background: rgba(var(--accent-rgb), 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(var(--accent-rgb), 0.36);
+    }
+
   </style>
 </head>
 <body>
@@ -3053,7 +3087,7 @@
         </div>
         <div class="hub-text-col">
           <h2>إنشاء فاتورة</h2>
-          <p>ملء الفورمة، المعاينة، الطباعة والتصدير</p>
+          <p>فاتورة جديدة ومعاينة</p>
         </div>
       </button>
 
@@ -3064,7 +3098,7 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
         </div>
         <h2>سجل الفواتير</h2>
-        <p>المكتملة، المعلقة والمحذوفة</p>
+        <p>الفواتير والوصولات</p>
       </button>
 
       <!-- Card 3: Items Catalog [MOD-47] -->
@@ -3073,7 +3107,7 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
         </div>
         <h2>الأصناف</h2>
-        <p>إضافة وإدارة أصناف الفواتير</p>
+        <p>إدارة الأصناف</p>
       </button>
 
       <!-- Card 4: Settings -->
@@ -3082,7 +3116,7 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
         </div>
         <h2>الإعدادات</h2>
-        <p>الثيم والنسخ الاحتياطي</p>
+        <p>المظهر والنسخ</p>
       </button>
 
       <!-- Card 5: Support & Developer -->
@@ -3091,7 +3125,7 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         </div>
         <h2>الدعم والتواصل</h2>
-        <p>معلومات المطور والدعم</p>
+        <p>الدعم والمطور</p>
       </button>
     </div>
 
@@ -3102,7 +3136,7 @@
     <!-- [MOD-89] Tiny Orange Last Backup Date Tag (Bottom-Right) -->
     <div class="home-backup-badge" id="homeBackupBadge" dir="rtl" aria-hidden="true">آخر نسخ: لا يوجد</div>
     <!-- [MOD-85] Tiny Orange Version & Copyright Tag (Bottom-Left) -->
-    <div class="home-ver-badge" dir="ltr" aria-hidden="true">© v9.9</div>
+    <div class="home-ver-badge" dir="ltr" aria-hidden="true">© v10.0</div>
   </main>
 
   <!-- ==================== SUB-WINDOW 1: INVOICE EDITOR & A4 PREVIEW ==================== -->
@@ -3433,9 +3467,14 @@
 
     <div class="subwin-body">
       <div class="subwin-inner">
-        <!-- Appearance & Invoice Defaults -->
+        <!-- [MOD-107] 1. Appearance & Theme -->
         <div class="block">
-          <div class="block-head"><h3 class="block-title"><span class="accent-bar"></span>المظهر وإعدادات الفاتورة</h3></div>
+          <div class="set-sec-head set-sec-appearance">
+            <h3 class="set-sec-title">
+              <span class="set-sec-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span>
+              المظهر والثيم
+            </h3>
+          </div>
 
           <div class="setting-item">
             <div class="setting-info">
@@ -3451,23 +3490,32 @@
           <div class="setting-item">
             <div class="setting-info">
               <h4>نمط الثيم</h4>
-              <p>كلاسيكي، زجاجي أو ذهبي (يعمل في المظلم والفاتح)</p>
+              <p>كلاسيكي أو زجاجي (يعمل في المظلم والفاتح)</p>
             </div>
             <div class="pill-switch" id="settingsStyleSwitch" style="background:var(--surface-2); border:1px solid var(--border);">
               <button type="button" data-style-val="classic" style="color:var(--ink);">كلاسيكي</button>
               <button type="button" data-style-val="glass" style="color:var(--ink);">زجاجي</button>
-              <button type="button" data-style-val="gold" style="color:var(--ink);">ذهبي</button>
             </div>
+          </div>
+        </div>
+
+        <!-- [MOD-107] 2. Invoice & Receipt Defaults -->
+        <div class="block">
+          <div class="set-sec-head set-sec-invoices">
+            <h3 class="set-sec-title">
+              <span class="set-sec-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+              إعدادات الفواتير والوصولات
+            </h3>
           </div>
 
           <div class="setting-item">
             <div class="setting-info">
               <h4>نموذج وصل التسديد</h4>
-              <p>اختيار تصميم ترويسة وذيل وصل التسديد</p>
+              <p>اختيار تصميم وصل التسديد المعتمد للطباعة والمشاركة</p>
             </div>
             <div class="pill-switch" id="settingsReceiptTplSwitch" style="background:var(--surface-2); border:1px solid var(--border);">
               <button type="button" data-rec-tpl="classic" style="color:var(--ink);">أبيض رسمي</button>
-              <button type="button" data-rec-tpl="modern" style="color:var(--ink);">داكن عصري</button>
+              <button type="button" data-rec-tpl="modern" style="color:var(--ink);">سند تنفيذي</button>
             </div>
           </div>
 
@@ -3494,12 +3542,30 @@
           </div>
         </div>
 
-        <!-- Backup & Restore -->
+        <!-- [MOD-107 & MOD-106] 3. Backup, Direct Android Folder & Triple Vault -->
         <div class="block">
-          <div class="block-head">
-            <h3 class="block-title"><span class="accent-bar"></span>النسخ الاحتياطي والحماية الثلاثية</h3>
+          <div class="set-sec-head set-sec-backup">
+            <h3 class="set-sec-title">
+              <span class="set-sec-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span>
+              النسخ الاحتياطي والحماية الثلاثية
+            </h3>
             <span class="perm-badge ok" id="vaultStatusBadge">3 طبقات نشطة</span>
           </div>
+
+          <div class="backup-folder-box" id="androidBackupFolderBox">
+            <div class="backup-folder-top">
+              <div>
+                <div style="font-size:14px; font-weight:800; color:var(--ink);">مجلد الحفظ المباشر (أندرويد)</div>
+                <div style="font-size:12px; color:var(--muted); margin-top:2px;">عند اختياره، يُحفظ النسخ الاحتياطي داخله مباشرة بضغطة واحدة دون نافذة حفظ</div>
+              </div>
+              <span class="backup-folder-status" id="backupFolderStatusBadge">غير محدد</span>
+            </div>
+            <div class="btn-grid" style="margin-top:2px;">
+              <button type="button" class="btn btn-orange" id="btnPickBackupFolder" style="min-height:36px; font-size:13px;">اختيار مجلد النسخ</button>
+              <button type="button" class="btn btn-light" id="btnClearBackupFolder" style="min-height:36px; font-size:13px; display:none;">إلغاء المجلد</button>
+            </div>
+          </div>
+
           <div class="btn-grid cols-3">
             <button type="button" class="btn btn-ok" id="btnSetExport">تصدير نسخة</button>
             <button type="button" class="btn btn-light" id="btnSetImport">استيراد نسخة</button>
@@ -3508,9 +3574,14 @@
           <input type="file" id="inpBackupFile" accept=".json,application/json" style="display:none;" />
         </div>
 
-        <!-- Phone Permissions & Capabilities -->
+        <!-- [MOD-107] 4. Phone Permissions & Capabilities -->
         <div class="block">
-          <div class="block-head"><h3 class="block-title"><span class="accent-bar"></span>صلاحيات وميزات الهاتف</h3></div>
+          <div class="set-sec-head set-sec-perms">
+            <h3 class="set-sec-title">
+              <span class="set-sec-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              صلاحيات وميزات الهاتف
+            </h3>
+          </div>
 
           <div class="setting-item">
             <div class="setting-info">
@@ -4022,40 +4093,70 @@
       let wheelVal = { L: 600, W: 300, H: 150 };
       const wheelTimers = { L: null, W: null, H: null };
 
-      /* === [MOD-8 START] Triple-Layer Strict Persistence (LS + IndexedDB + CacheStorage) === */
+      /* === [MOD-8 & MOD-106] Triple-Layer Strict Persistence + Cached IDB + Android Backup Dir Handle === */
+      let cachedVaultIDBPromise = null;
+      let asyncVaultWriteTimer = null;
+      let pendingVaultJson = null;
+
       function openVaultIDB() {
-        return new Promise((resolve, reject) => {
-          if (!('indexedDB' in window)) return reject(new Error('no idb'));
+        if (cachedVaultIDBPromise) return cachedVaultIDBPromise;
+        cachedVaultIDBPromise = new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) { cachedVaultIDBPromise = null; return reject(new Error('no idb')); }
           const req = indexedDB.open(IDB_NAME, 1);
           req.onupgradeneeded = () => {
             if (!req.result.objectStoreNames.contains(IDB_STORE)) {
               req.result.createObjectStore(IDB_STORE);
             }
           };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
+          req.onsuccess = () => {
+            const conn = req.result;
+            conn.onclose = () => { cachedVaultIDBPromise = null; };
+            resolve(conn);
+          };
+          req.onerror = () => { cachedVaultIDBPromise = null; reject(req.error); };
         });
+        return cachedVaultIDBPromise;
       }
 
-      async function writeIDB(payloadStr) {
+      async function writeIDBKey(key, val) {
         try {
           const idb = await openVaultIDB();
-          const tx = idb.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).put(payloadStr, 'snapshot');
-        } catch (e) {}
+          await new Promise((res, rej) => {
+            const tx = idb.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(val, key);
+            tx.oncomplete = () => res(true);
+            tx.onerror = () => rej(tx.error);
+          });
+          return true;
+        } catch (e) { return false; }
       }
 
-      async function readIDB() {
+      async function readIDBKey(key) {
         try {
           const idb = await openVaultIDB();
           return await new Promise(res => {
             const tx = idb.transaction(IDB_STORE, 'readonly');
-            const r = tx.objectStore(IDB_STORE).get('snapshot');
-            r.onsuccess = () => res(r.result || null);
+            const r = tx.objectStore(IDB_STORE).get(key);
+            r.onsuccess = () => res(r.result ?? null);
             r.onerror = () => res(null);
           });
         } catch (e) { return null; }
       }
+
+      async function deleteIDBKey(key) {
+        try {
+          const idb = await openVaultIDB();
+          await new Promise(res => {
+            const tx = idb.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).delete(key);
+            tx.oncomplete = () => res(true);
+            tx.onerror = () => res(false);
+          });
+        } catch (e) {}
+      }
+
+      async function writeIDB(payloadStr) { return writeIDBKey('snapshot', payloadStr); }
+      async function readIDB() { return readIDBKey('snapshot'); }
 
       async function writeCacheLayer(payloadStr) {
         try {
@@ -4074,15 +4175,31 @@
         } catch (e) { return null; }
       }
 
-      function persistAllLayers() {
+      function persistAllLayers(immediate = false) {
         db.updatedAt = Date.now();
         // [MOD-60] No draft feature: invoices are strictly Completed or Suspended; never persist draft on disk
         const toSave = Object.assign({}, db, { draft: newDraft(db.settings.nextSerial, db.settings.currency) });
         const json = JSON.stringify(toSave);
         try { localStorage.setItem(LS_PRIMARY, json); } catch (e) {}
         try { localStorage.setItem(LS_MIRROR, json); } catch (e) {}
-        writeIDB(json);
-        writeCacheLayer(json);
+        if (immediate) {
+          if (asyncVaultWriteTimer) { clearTimeout(asyncVaultWriteTimer); asyncVaultWriteTimer = null; }
+          writeIDB(json);
+          writeCacheLayer(json);
+          return;
+        }
+        pendingVaultJson = json;
+        if (!asyncVaultWriteTimer) {
+          asyncVaultWriteTimer = setTimeout(() => {
+            asyncVaultWriteTimer = null;
+            if (pendingVaultJson) {
+              const snap = pendingVaultJson;
+              pendingVaultJson = null;
+              writeIDB(snap);
+              writeCacheLayer(snap);
+            }
+          }, 220);
+        }
       }
 
       async function hydrateFromTripleVault() {
@@ -4104,7 +4221,7 @@
           if (!db.settings.nextReceiptSerial) db.settings.nextReceiptSerial = (db.receipts.reduce((m, r) => Math.max(m, Number(r.receiptSerial) || 0), 0) + 1);
           if (!db.settings.backupTrackStart) db.settings.backupTrackStart = Date.now();
           if (db.settings.theme === 'glass') { db.settings.theme = 'dark'; db.settings.themeStyle = 'glass'; }
-          if (!db.settings.themeStyle) db.settings.themeStyle = 'classic';
+          if (!db.settings.themeStyle || db.settings.themeStyle === 'gold') db.settings.themeStyle = 'classic';
           if (!db.settings.receiptTemplate) db.settings.receiptTemplate = 'classic';
           // [MOD-60] Always start with a clean empty form (no draft persistence)
           db.draft = newDraft(db.settings.nextSerial, db.settings.currency);
@@ -4114,11 +4231,15 @@
       }
       /* === [MOD-8 END] === */
 
-      /* ===== MATH & FORMAT HELPERS ===== */
-      const AR_MAP = { '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','٬':'','،':'.',',':'' };
+      /* ===== MATH & FORMAT HELPERS (Audit Round 1 Verified) ===== */
+      const AR_MAP = {
+        '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
+        '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9',
+        '٬':'','،':'.','٫':'.',',':''
+      };
 
       function normNum(val) {
-        return val == null ? '' : String(val).trim().replace(/[٠-٩٬،,]/g, ch => AR_MAP[ch] ?? ch);
+        return val == null ? '' : String(val).trim().replace(/[٠-٩۰-۹٬،٫,]/g, ch => AR_MAP[ch] ?? ch);
       }
 
       function parseNum(val) {
@@ -4128,7 +4249,10 @@
         return Number.isFinite(n) ? n : NaN;
       }
 
-      function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+      function round2(n) {
+        if (!Number.isFinite(n)) return 0;
+        return Math.round(n * 100 + Math.sign(n) * 1e-9) / 100;
+      }
 
       function fmtNum(n) {
         if (n === '' || n == null || !Number.isFinite(Number(n))) return '';
@@ -4189,7 +4313,7 @@
         if (Number.isFinite(rawDisc) && rawDisc > 0) {
           discountAmount = d.discountMode === 'percent'
             ? round2((subtotal * Math.min(100, rawDisc)) / 100)
-            : round2(rawDisc);
+            : (hasPrices ? round2(Math.min(subtotal, rawDisc)) : round2(rawDisc));
         }
         const net = hasPrices ? round2(Math.max(0, subtotal - discountAmount)) : NaN;
         const rawAdv = parseNum(d.advance);
@@ -4223,7 +4347,7 @@
       function applyTheme(t, s) {
         const mode = t === 'light' ? 'light' : 'dark';
         const rawStyle = s || db.settings.themeStyle;
-        const style = (rawStyle === 'glass' || rawStyle === 'gold') ? rawStyle : 'classic';
+        const style = (rawStyle === 'glass') ? 'glass' : 'classic';
         db.settings.theme = mode;
         db.settings.themeStyle = style;
         document.documentElement.setAttribute('data-theme', mode);
@@ -4232,9 +4356,7 @@
         if (mc) {
           mc.content = style === 'glass'
             ? (mode === 'dark' ? '#040D18' : '#0B2545')
-            : style === 'gold'
-              ? (mode === 'dark' ? '#0A0804' : '#1A1408')
-              : (mode === 'dark' ? '#060A13' : '#0F172A');
+            : (mode === 'dark' ? '#060A13' : '#0F172A');
         }
         document.querySelectorAll('#settingsThemeSwitch button').forEach(b => {
           b.classList.toggle('active', b.dataset.themeVal === mode);
@@ -4255,7 +4377,7 @@
       /* === [MOD-44 & MOD-48] SMART ARABIC NORMALIZATION & PREFIX/KEYWORD SEARCH === */
       function normSearchAr(str) {
         return String(str || '')
-          .replace(/[٠-٩]/g, ch => AR_MAP[ch] ?? ch)
+          .replace(/[٠-٩۰-۹]/g, ch => AR_MAP[ch] ?? ch)
           .replace(/[ً-ٰٟـ]/g, '')
           .replace(/[أإآٱ]/g, 'ا')
           .replace(/ة/g, 'ه')
@@ -4332,7 +4454,7 @@
 
       function closeAllModals() {
         let closed = false;
-        ['dateModal', 'wheelModal', 'confirmModal', 'exitChoiceModal', 'editCatModal'].forEach(id => {
+        ['dateModal', 'wheelModal', 'confirmModal', 'exitChoiceModal', 'editCatModal', 'backupRemindModal'].forEach(id => {
           const el = document.getElementById(id);
           if (el && el.classList.contains('open')) {
             el.classList.remove('open');
@@ -4414,6 +4536,7 @@
         activeWinId = null;
         document.body.classList.remove('has-subwin');
         renderHomeStats();
+        updateHomeClock(true);
         requestAnimationFrame(() => { const hv = document.getElementById('homeView'); if (hv) hv.scrollTop = scrollMap.home || 0; });
       }
 
@@ -4573,7 +4696,9 @@
 
       /* ===== [MOD-22] HOME LIVE CLOCK & STATS ===== */
       const AR_DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-      function updateHomeClock() {
+      let lastClockStamp = '';
+      function updateHomeClock(force = false) {
+        if (!force && (document.hidden || activeWinId)) return;
         const now = new Date();
         let h = now.getHours();
         const ampm = h >= 12 ? 'م' : 'ص';
@@ -4581,15 +4706,16 @@
         const hh = String(h).padStart(2, '0');
         const mm = String(now.getMinutes()).padStart(2, '0');
         const ss = String(now.getSeconds()).padStart(2, '0');
+        const ds = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`;
+        const stamp = `${ds}_${hh}:${mm}:${ss}_${ampm}`;
+        if (!force && stamp === lastClockStamp) return;
+        lastClockStamp = stamp;
         const tEl = document.getElementById('homeClockTime');
         const apEl = document.getElementById('homeClockAmPm');
         const dEl = document.getElementById('homeClockDate');
         if (tEl) tEl.innerHTML = `${hh}:${mm}:<span class="clk-sec">${ss}</span>`;
         if (apEl) apEl.textContent = ampm;
-        if (dEl) {
-          const ds = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`;
-          dEl.innerHTML = `${AR_DAYS[now.getDay()]} • <span class="ltr-iso">${ds}</span>`;
-        }
+        if (dEl) dEl.innerHTML = `${AR_DAYS[now.getDay()]} • <span class="ltr-iso">${ds}</span>`;
       }
 
       function renderHomeStats() {
@@ -5460,9 +5586,11 @@
 
         const q = (document.getElementById('inpLedgerSearch').value || '').trim();
         const matchedComp = db.completed.filter(inv => smartMatchInvoice(inv, q));
+        const payCache = new Map();
         let cntPaid = 0, cntUnpaid = 0;
         matchedComp.forEach(inv => {
           const ps = calcInvoicePaymentState(inv);
+          payCache.set(inv.uid, ps);
           if (ps.isFullyPaid) cntPaid++;
           else cntUnpaid++;
         });
@@ -5473,18 +5601,27 @@
         if (elUnp) elUnp.textContent = String(cntUnpaid);
         if (elPd)  elPd.textContent  = String(cntPaid);
         const filtered = matchedComp.filter(inv => {
-          if (completedPayFilter === 'paid') return calcInvoicePaymentState(inv).isFullyPaid;
-          if (completedPayFilter === 'unpaid') return !calcInvoicePaymentState(inv).isFullyPaid;
+          const ps = payCache.get(inv.uid);
+          if (completedPayFilter === 'paid') return ps && ps.isFullyPaid;
+          if (completedPayFilter === 'unpaid') return !ps || !ps.isFullyPaid;
           return true;
         });
         const filteredHeld = db.suspended.filter(inv => smartMatchInvoice(inv, q));
-        const filteredDel = db.deleted.filter(inv => smartMatchInvoice(inv, q));
+        const nqDel = normSearchAr(q);
+        const filteredDel = db.deleted.filter(item => {
+          if (item && (item.itemKind === 'receipt' || item.sourceType === 'receipt')) {
+            if (!nqDel) return true;
+            const hay = normSearchAr(`${item.customer || ''} ${fmtReceiptSerial(item.receiptSerial)} ${fmtSerial(item.invoiceSerial)} ${item.note || ''} ${item.method || ''} وصل تسديد`);
+            return hay.includes(nqDel);
+          }
+          return smartMatchInvoice(item, q);
+        });
 
         const cEl = document.getElementById('completedListEl');
         cEl.innerHTML = filtered.length ? '' : '<p style="text-align:center; color:var(--muted); padding:26px 0; font-weight:700;">لا توجد فواتير مكتملة بعد.</p>';
 
         filtered.forEach(inv => {
-          const pay = calcInvoicePaymentState(inv);
+          const pay = payCache.get(inv.uid) || calcInvoicePaymentState(inv);
           const fin = pay.fin;
           const remMs = getEditRemainingMs(inv);
           const canEdit = remMs > 0;
@@ -5605,61 +5742,113 @@
             toast('تم فتح الفاتورة المعلقة للاستكمال');
           });
           card.querySelector('[data-del]').addEventListener('click', () => {
-            db.suspended = db.suspended.filter(x => x.uid !== inv.uid);
-            db.deleted.unshift({ ...JSON.parse(JSON.stringify(inv)), deletedAt: new Date().toISOString(), sourceType: 'suspended' });
-            persistAllLayers();
-            renderLedger();
-            renderHomeStats();
-            toast('تم نقل الفاتورة المعلقة إلى المحذوفات');
+            askConfirm('حذف فاتورة معلقة', `هل تريد نقل الفاتورة المعلقة ${fmtSerial(inv.serial)} إلى سجل المحذوفات؟`, () => {
+              db.suspended = db.suspended.filter(x => x.uid !== inv.uid);
+              db.deleted.unshift({ ...JSON.parse(JSON.stringify(inv)), deletedAt: new Date().toISOString(), sourceType: 'suspended' });
+              persistAllLayers();
+              renderLedger();
+              renderHomeStats();
+              toast('تم نقل الفاتورة المعلقة إلى المحذوفات');
+            });
           });
           sEl.appendChild(card);
         });
 
-        // [MOD-18] Deleted list (30-day retention)
+        // [MOD-18 & MOD-110] Deleted list (30-day retention — Invoices + Payment Receipts)
         const dEl = document.getElementById('deletedListEl');
-        dEl.innerHTML = filteredDel.length ? '' : '<p style="text-align:center; color:var(--muted); padding:22px 0; font-weight:700;">لا توجد فواتير محذوفة مطابقة.</p>';
+        dEl.innerHTML = filteredDel.length ? '' : '<p style="text-align:center; color:var(--muted); padding:22px 0; font-weight:700;">لا توجد عناصر محذوفة مطابقة.</p>';
 
-        filteredDel.forEach(inv => {
-          const fin = calcTotals(inv);
-          const delMs = inv.deletedAt ? new Date(inv.deletedAt).getTime() : Date.now();
+        filteredDel.forEach(item => {
+          const isRec = item && (item.itemKind === 'receipt' || item.sourceType === 'receipt');
+          const delMs = item.deletedAt ? new Date(item.deletedAt).getTime() : Date.now();
           const daysLeft = Math.max(1, Math.ceil((DELETED_RETENTION_MS - (Date.now() - delMs)) / 86400000));
           const card = document.createElement('div');
-          card.className = 'record-card';
-          card.innerHTML = `
-            <div class="record-top">
-              <div>
-                <h4>${esc(inv.customer || 'فاتورة محذوفة')} <span class="ltr-iso" style="color:var(--danger); font-size:14px;">${fmtSerial(inv.serial)}</span></h4>
-                <div class="record-meta">${inv.sourceType === 'suspended' ? 'كانت معلقة' : 'كانت مكتملة'} • المتبقي: <strong class="ltr-iso">${fin.hasPrices ? fmtMoney(fin.remaining, inv.currency) : '—'}</strong></div>
+          card.className = isRec ? 'record-card deleted-receipt-card' : 'record-card';
+
+          if (isRec) {
+            card.innerHTML = `
+              <div class="record-top">
+                <div>
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                    <span class="status-tag del-rec">وصل تسديد محذوف</span>
+                    <span class="ltr-iso" style="color:var(--accent); font-size:13.5px; font-weight:800;">${fmtReceiptSerial(item.receiptSerial)}</span>
+                  </div>
+                  <h4>${esc(item.customer || 'زبون غير محدد')}</h4>
+                  <div class="record-meta">مرتبط بالفاتورة <strong class="ltr-iso">${fmtSerial(item.invoiceSerial)}</strong> • المبلغ: <strong class="ltr-iso" style="color:var(--ok);">${fmtMoney(item.amount, item.currency)}</strong> • التاريخ: <span class="ltr-iso">${fmtDate(item.date)}</span></div>
+                </div>
+                <span class="status-tag del">تُحذف خلال ${daysLeft} يوم</span>
               </div>
-              <span class="status-tag del">تُحذف خلال ${daysLeft} يوم</span>
-            </div>
-            <div class="btn-grid">
-              <button type="button" class="btn btn-ok" data-restore="1" style="min-height:38px; font-size:13.5px;">استعادة</button>
-              <button type="button" class="btn btn-danger" data-purge="1" style="min-height:38px; font-size:13.5px;">حذف نهائي</button>
-            </div>
-          `;
-          card.querySelector('[data-restore]').addEventListener('click', () => {
-            const copy = JSON.parse(JSON.stringify(inv));
-            const src = copy.sourceType || 'completed';
-            delete copy.deletedAt;
-            delete copy.sourceType;
-            db.deleted = db.deleted.filter(x => x.uid !== inv.uid);
-            if (src === 'suspended') db.suspended.unshift(copy);
-            else db.completed.unshift(copy);
-            persistAllLayers();
-            renderLedger();
-            renderHomeStats();
-            toast('تمت استعادة الفاتورة بنجاح');
-          });
-          card.querySelector('[data-purge]').addEventListener('click', () => {
-            askConfirm('حذف نهائي', 'سيتم حذف هذه الفاتورة نهائياً ولا يمكن استرجاعها لاحقاً.', () => {
-              db.deleted = db.deleted.filter(x => x.uid !== inv.uid);
+              <div class="btn-grid">
+                <button type="button" class="btn btn-ok" data-restore="1" style="min-height:38px; font-size:13.5px;">استعادة الوصل</button>
+                <button type="button" class="btn btn-danger" data-purge="1" style="min-height:38px; font-size:13.5px;">حذف نهائي</button>
+              </div>
+            `;
+            card.querySelector('[data-restore]').addEventListener('click', () => {
+              const copy = JSON.parse(JSON.stringify(item));
+              delete copy.deletedAt;
+              delete copy.sourceType;
+              delete copy.itemKind;
+              db.deleted = db.deleted.filter(x => !(x && (x.itemKind === 'receipt' || x.sourceType === 'receipt') && x.id === item.id));
+              if (!Array.isArray(db.receipts)) db.receipts = [];
+              if (!db.receipts.some(r => r.id === copy.id)) {
+                db.receipts.unshift(copy);
+                db.receipts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              }
+              const linkedExists = db.completed.some(inv => inv.uid === copy.invoiceUid);
               persistAllLayers();
               renderLedger();
               renderHomeStats();
-              toast('تم الحذف النهائي للفاتورة');
+              toast(linkedExists
+                ? `تمت استعادة الوصل ${fmtReceiptSerial(copy.receiptSerial)} واستعادة أثره المالي`
+                : `تمت استعادة الوصل ${fmtReceiptSerial(copy.receiptSerial)} (الفاتورة المرتبطة محذوفة حالياً)`);
             });
-          });
+            card.querySelector('[data-purge]').addEventListener('click', () => {
+              askConfirm('حذف نهائي للوصل', `سيتم حذف وصل التسديد ${fmtReceiptSerial(item.receiptSerial)} نهائياً ولا يمكن استرجاعه لاحقاً.`, () => {
+                db.deleted = db.deleted.filter(x => !(x && (x.itemKind === 'receipt' || x.sourceType === 'receipt') && x.id === item.id));
+                persistAllLayers();
+                renderLedger();
+                renderHomeStats();
+                toast('تم الحذف النهائي لوصل التسديد');
+              });
+            });
+          } else {
+            const fin = calcTotals(item);
+            card.innerHTML = `
+              <div class="record-top">
+                <div>
+                  <h4>${esc(item.customer || 'فاتورة محذوفة')} <span class="ltr-iso" style="color:var(--danger); font-size:14px;">${fmtSerial(item.serial)}</span></h4>
+                  <div class="record-meta">${item.sourceType === 'suspended' ? 'فاتورة كانت معلقة' : 'فاتورة كانت مكتملة'} • المتبقي: <strong class="ltr-iso">${fin.hasPrices ? fmtMoney(fin.remaining, item.currency) : '—'}</strong></div>
+                </div>
+                <span class="status-tag del">تُحذف خلال ${daysLeft} يوم</span>
+              </div>
+              <div class="btn-grid">
+                <button type="button" class="btn btn-ok" data-restore="1" style="min-height:38px; font-size:13.5px;">استعادة</button>
+                <button type="button" class="btn btn-danger" data-purge="1" style="min-height:38px; font-size:13.5px;">حذف نهائي</button>
+              </div>
+            `;
+            card.querySelector('[data-restore]').addEventListener('click', () => {
+              const copy = JSON.parse(JSON.stringify(item));
+              const src = copy.sourceType || 'completed';
+              delete copy.deletedAt;
+              delete copy.sourceType;
+              db.deleted = db.deleted.filter(x => x.uid !== item.uid);
+              if (src === 'suspended') db.suspended.unshift(copy);
+              else db.completed.unshift(copy);
+              persistAllLayers();
+              renderLedger();
+              renderHomeStats();
+              toast('تمت استعادة الفاتورة بنجاح');
+            });
+            card.querySelector('[data-purge]').addEventListener('click', () => {
+              askConfirm('حذف نهائي', 'سيتم حذف هذه الفاتورة نهائياً ولا يمكن استرجاعها لاحقاً.', () => {
+                db.deleted = db.deleted.filter(x => x.uid !== item.uid);
+                persistAllLayers();
+                renderLedger();
+                renderHomeStats();
+                toast('تم الحذف النهائي للفاتورة');
+              });
+            });
+          }
           dEl.appendChild(card);
         });
         renderReceiptsList(q);
@@ -5920,12 +6109,123 @@
         } catch (e) {}
       }
 
-      /* ===== [MOD-12 & MOD-25] iPhone Native Files & Share Backup Export ===== */
+      /* ===== [MOD-12, MOD-25 & MOD-106] Direct Android Backup Folder + iPhone Native Share Export ===== */
       const isIOSDevice = /iP(hone|ad|od)/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const BACKUP_DIR_IDB_KEY = 'androidBackupDirHandle';
+
+      async function saveBackupDirHandle(handle) {
+        const ok = await writeIDBKey(BACKUP_DIR_IDB_KEY, handle);
+        if (ok) {
+          db.settings.backupFolderName = handle && handle.name ? handle.name : 'مجلد محفوظ';
+          persistAllLayers();
+        }
+        return ok;
+      }
+
+      async function loadBackupDirHandle() {
+        return await readIDBKey(BACKUP_DIR_IDB_KEY);
+      }
+
+      async function clearBackupDirHandle() {
+        await deleteIDBKey(BACKUP_DIR_IDB_KEY);
+        db.settings.backupFolderName = '';
+        persistAllLayers();
+        await syncBackupFolderUI();
+      }
+
+      async function verifyDirPermission(dirHandle, allowPrompt = true) {
+        if (!dirHandle) return false;
+        const opts = { mode: 'readwrite' };
+        try {
+          if (dirHandle.queryPermission) {
+            const st = await dirHandle.queryPermission(opts);
+            if (st === 'granted') return true;
+          }
+          if (allowPrompt && dirHandle.requestPermission) {
+            const st = await dirHandle.requestPermission(opts);
+            return st === 'granted';
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      async function syncBackupFolderUI() {
+        const badge = document.getElementById('backupFolderStatusBadge');
+        const btnClear = document.getElementById('btnClearBackupFolder');
+        const btnPick = document.getElementById('btnPickBackupFolder');
+        if (!badge) return;
+        const supported = typeof window.showDirectoryPicker === 'function';
+        if (!supported) {
+          badge.textContent = isIOSDevice ? 'تصدير مباشر عبر ملفات آيفون' : 'غير مدعوم في هذا المتصفح';
+          badge.classList.remove('saved');
+          if (btnPick) btnPick.textContent = 'تحديد مجلد (أندرويد / كروم)';
+          if (btnClear) btnClear.style.display = 'none';
+          return;
+        }
+        const handle = await loadBackupDirHandle();
+        if (handle && handle.name) {
+          badge.textContent = `مجلد: ${handle.name} ✓`;
+          badge.classList.add('saved');
+          if (btnPick) btnPick.textContent = 'تغيير المجلد';
+          if (btnClear) btnClear.style.display = '';
+        } else {
+          badge.textContent = 'غير محدد';
+          badge.classList.remove('saved');
+          if (btnPick) btnPick.textContent = 'اختيار مجلد النسخ';
+          if (btnClear) btnClear.style.display = 'none';
+        }
+      }
+
+      async function pickAndroidBackupFolder() {
+        if (typeof window.showDirectoryPicker !== 'function') {
+          toast('ميزة اختيار المجلد المباشر متوفرة على أندرويد (Chrome / Edge)');
+          return false;
+        }
+        try {
+          const handle = await window.showDirectoryPicker({ id: 'albayati-backup-dir', mode: 'readwrite' });
+          const granted = await verifyDirPermission(handle, true);
+          if (!granted) {
+            toast('لم يتم منح صلاحية الكتابة على المجلد');
+            return false;
+          }
+          await saveBackupDirHandle(handle);
+          await syncBackupFolderUI();
+          toast(`تم حفظ مجلد النسخ الاحتياطي: ${handle.name}`);
+          return true;
+        } catch (e) {
+          if (!e || e.name !== 'AbortError') toast('تعذر اختيار مجلد النسخ الاحتياطي');
+          return false;
+        }
+      }
 
       async function exportBackupJson() {
-        const fname = `Albayati_Backup_${new Date().toISOString().slice(0,10)}.json`;
-        const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const fname = `Albayati_Backup_${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}.json`;
+        const jsonStr = JSON.stringify(db, null, 2);
+
+        // [MOD-106] Direct silent save into saved Android folder (zero dialog!)
+        if (typeof window.showDirectoryPicker === 'function') {
+          try {
+            const dirHandle = await loadBackupDirHandle();
+            if (dirHandle) {
+              const hasPerm = await verifyDirPermission(dirHandle, true);
+              if (hasPerm) {
+                const fileHandle = await dirHandle.getFileHandle(fname, { create: true });
+                const writable = await fileHandle.createWritable();
+                await writable.write(jsonStr);
+                await writable.close();
+                recordBackupCompleted();
+                toast(`تم حفظ النسخة مباشرة داخل مجلد: ${dirHandle.name} ✓`);
+                return;
+              }
+            }
+          } catch (e) {
+            // Fall back cleanly if folder was removed/unmounted
+          }
+        }
+
+        const blob = new Blob([jsonStr], { type: 'application/json' });
         if (isIOSDevice && navigator.share) {
           try {
             const file = new File([blob], fname, { type: 'application/json' });
@@ -5974,6 +6274,7 @@
         document.querySelectorAll('#settingsReceiptTplSwitch button').forEach(b => {
           b.classList.toggle('active', b.dataset.recTpl === curRecTpl);
         });
+        syncBackupFolderUI();
       }
 
       /* === [MOD-7 SUPPORT GOLDEN PARTICLES FROM ITEMCHECK V41 START] === */
@@ -6243,11 +6544,19 @@
           `;
           card.querySelector('[data-rec-view]').addEventListener('click', () => openReceiptPreviewModal(rec));
           card.querySelector('[data-rec-del]').addEventListener('click', () => {
-            askConfirm('حذف وصل التسديد', `حذف الوصل ${fmtReceiptSerial(rec.receiptSerial)}؟ سيُعاد المبلغ (${fmtMoney(rec.amount, rec.currency)}) تلقائياً إلى الرصيد المتبقي على الفاتورة ${fmtSerial(rec.invoiceSerial)}.`, () => {
+            askConfirm('نقل الوصل إلى المحذوفات', `حذف الوصل ${fmtReceiptSerial(rec.receiptSerial)}؟ سيُعاد المبلغ (${fmtMoney(rec.amount, rec.currency)}) إلى الرصيد المتبقي على الفاتورة ${fmtSerial(rec.invoiceSerial)}، ويُحفظ الوصل في خانة المحذوفة لمدة 30 يوماً مع إمكانية استعادته.`, () => {
               db.receipts = db.receipts.filter(x => x.id !== rec.id);
+              if (!Array.isArray(db.deleted)) db.deleted = [];
+              db.deleted.unshift({
+                ...JSON.parse(JSON.stringify(rec)),
+                itemKind: 'receipt',
+                sourceType: 'receipt',
+                deletedAt: new Date().toISOString()
+              });
               persistAllLayers();
               renderLedger();
-              toast('تم حذف الوصل وتحديث رصيد الفاتورة');
+              renderHomeStats();
+              toast('تم نقل الوصل إلى المحذوفات وتحديث رصيد الفاتورة');
             });
           });
           el.appendChild(card);
@@ -6279,7 +6588,231 @@
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
 
-        // Crisp white voucher paper
+        const isClassicWhite = (db.settings.receiptTemplate || 'classic') !== 'modern';
+
+        const embSrc = document.querySelector('.brand-logo img')?.src || '';
+        const wmSrc = document.querySelector('.brand-wordmark')?.src || '';
+        const [embImg, wmImg] = await Promise.all([
+          embSrc ? loadImgCached(embSrc, 'emblem') : null,
+          wmSrc ? loadImgCached(wmSrc, 'wordmark') : null
+        ]);
+
+        // =========================================================================
+        // [MOD-105] TEMPLATE 2 ("سند تنفيذي"): GENUINELY DIFFERENT SPLIT-SIDEBAR LAYOUT
+        // =========================================================================
+        if (!isClassicWhite) {
+          // Warm ivory executive paper
+          ctx.fillStyle = '#FCFBF9';
+          ctx.fillRect(0, 0, W, H);
+
+          // Outer architectural border
+          ctx.strokeStyle = '#1E293B';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(24, 24, W - 48, H - 48);
+
+          // RIGHT EXECUTIVE SIDEBAR (460px wide — Deep Navy Slate with Orange vertical spine)
+          const sideW = 468;
+          const sideX = W - 26 - sideW;
+          ctx.fillStyle = '#0F172A';
+          ctx.fillRect(sideX, 26, sideW, H - 52);
+          ctx.fillStyle = '#F37021';
+          ctx.fillRect(sideX - 8, 26, 8, H - 52);
+
+          // Emblem & Brand inside Right Sidebar
+          if (embImg) {
+            ctx.drawImage(embImg, sideX + (sideW - 168) / 2, 74, 168, 168);
+          }
+          ctx.direction = 'ltr';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#F37021';
+          ctx.font = '900 42px Arial, "Zain", sans-serif';
+          ctx.fillText('ALBAYATI', sideX + sideW / 2, 294);
+          ctx.fillStyle = '#CBD5E1';
+          ctx.font = '800 20px Arial, sans-serif';
+          ctx.fillText('FIBER POOLS • SANPOL IRAQ', sideX + sideW / 2, 326);
+
+          ctx.direction = 'rtl';
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '800 24px "Zain", sans-serif';
+          ctx.fillText('شركة البياتي لتجارة واستيراد المسابح', sideX + sideW / 2, 372);
+
+          // Decorative divider inside sidebar
+          ctx.strokeStyle = 'rgba(243, 112, 33, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(sideX + 44, 404); ctx.lineTo(sideX + sideW - 44, 404);
+          ctx.stroke();
+
+          // Serial Plaque inside Sidebar
+          ctx.fillStyle = 'rgba(243, 112, 33, 0.16)';
+          ctx.strokeStyle = '#F37021';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.roundRect(sideX + 38, 434, sideW - 76, 128, 18); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#FDBA74';
+          ctx.font = '700 22px "Zain", sans-serif';
+          ctx.fillText('رقم وصل التسديد', sideX + sideW / 2, 476);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '900 40px Arial, "Zain", sans-serif';
+          ctx.fillText(fmtReceiptSerial(rec.receiptSerial), sideX + sideW / 2, 534);
+
+          // Stacked Metadata Cards inside Sidebar
+          const sideMeta = [
+            { k: 'الفاتورة المرتبطة', v: fmtSerial(rec.invoiceSerial), vc: '#FDBA74' },
+            { k: 'تاريخ التسديد', v: fmtDate(rec.date), vc: '#FFFFFF' },
+            { k: 'طريقة الدفع', v: rec.method || 'نقداً', vc: '#FFFFFF' },
+            { k: 'المستلم / المحاسب', v: rec.receiver || 'إدارة شركة البياتي', vc: '#E2E8F0' }
+          ];
+          sideMeta.forEach((m, idx) => {
+            const my = 596 + idx * 124;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.roundRect(sideX + 38, my, sideW - 76, 102, 14); ctx.fill(); ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '700 21px "Zain", sans-serif';
+            ctx.fillText(m.k, sideX + sideW / 2, my + 34);
+            ctx.fillStyle = m.vc;
+            ctx.font = '800 28px "Zain", Arial, sans-serif';
+            ctx.fillText(m.v, sideX + sideW / 2, my + 78, sideW - 104);
+          });
+
+          // Sidebar bottom badge
+          ctx.fillStyle = '#64748B';
+          ctx.font = '700 18px "Zain", sans-serif';
+          ctx.fillText('الوكيل الحصري لشركة SANPOL — العراق', sideX + sideW / 2, H - 62);
+
+          // LEFT MAIN CONTENT CANVAS (x: 68 .. sideX - 44)
+          const mainX = 68;
+          const mainW = sideX - 44 - mainX;
+          const mainR = mainX + mainW;
+
+          // Subtle emblem watermark centered in main canvas
+          if (embImg) {
+            ctx.save();
+            ctx.globalAlpha = 0.035;
+            ctx.drawImage(embImg, mainX + (mainW - 440) / 2, 390, 440, 440);
+            ctx.restore();
+          }
+
+          // Top Typographic Header
+          const isFull = (Number(rec.afterRemaining) || 0) <= 0.005;
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '900 48px "Zain", sans-serif';
+          ctx.fillText('سند قبض وتسديد دفعة', mainR, 114);
+          ctx.direction = 'ltr';
+          ctx.fillStyle = '#D65A10';
+          ctx.font = '800 20px Arial, sans-serif';
+          ctx.fillText('OFFICIAL PAYMENT VOUCHER', mainR, 150);
+
+          // Status Pill on Top-Left of Main Canvas
+          ctx.fillStyle = isFull ? '#059669' : '#EA580C';
+          ctx.beginPath(); ctx.roundRect(mainX, 74, 270, 64, 32); ctx.fill();
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 26px "Zain", sans-serif';
+          ctx.fillText(isFull ? '✓ تسديد نهائي' : 'دفعة على الحساب', mainX + 135, 115);
+
+          // Header divider
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(mainX, 178); ctx.lineTo(mainR, 178); ctx.stroke();
+
+          // Hero Amount Banner (Horizontal Split)
+          ctx.fillStyle = '#FFF7ED';
+          ctx.strokeStyle = '#F37021';
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(mainX, 206, mainW, 156, 20); ctx.fill(); ctx.stroke();
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#9A3412';
+          ctx.font = '800 28px "Zain", sans-serif';
+          ctx.fillText('المبلغ المستلم بموجب هذا السند', mainR - 36, 272);
+          ctx.fillStyle = '#C2410C';
+          ctx.font = '700 22px "Zain", sans-serif';
+          ctx.fillText('تم قيد المبلغ تلقائياً على حساب الفاتورة المذكورة', mainR - 36, 316);
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '900 66px Arial, "Zain", sans-serif';
+          ctx.fillText(fmtMoney(rec.amount, rec.currency), mainX + 36, 306);
+
+          // Customer & Notes Structured Underlined Rows (No heavy outer box)
+          const rowY1 = 418;
+          const halfW = (mainW - 36) / 2;
+          const drawUnderlineField = (rx, ry, rw, label, value) => {
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#64748B';
+            ctx.font = '700 23px "Zain", sans-serif';
+            ctx.fillText(label, rx + rw, ry);
+            ctx.fillStyle = '#0F172A';
+            ctx.font = '800 34px "Zain", sans-serif';
+            ctx.fillText(value || '—', rx + rw, ry + 48, rw - 10);
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(rx, ry + 68); ctx.lineTo(rx + rw, ry + 68); ctx.stroke();
+          };
+          drawUnderlineField(mainX + halfW + 36, rowY1, halfW, 'استلمنا من السيد / السادة', rec.customer || '—');
+          drawUnderlineField(mainX, rowY1, halfW, 'رقم هاتف الزبون', rec.phone || '—');
+          drawUnderlineField(mainX, rowY1 + 124, mainW, 'البيان والملاحظات', rec.note || 'دفعة تسديد على حساب الفاتورة المذكورة في السند');
+
+          // Horizontal 3-Column Financial Reconciliation KPI Strip
+          const kpiY = 674, kpiH = 164, gap = 22;
+          const kpiW = (mainW - gap * 2) / 3;
+          const kpis = [
+            { t: 'صافي إجمالي الفاتورة', v: fmtMoney(rec.invoiceTotal, rec.currency), bg: '#F8FAFC', bd: '#CBD5E1', vc: '#0F172A' },
+            { t: 'المتبقي قبل الوصل', v: fmtMoney(rec.prevRemaining, rec.currency), bg: '#FFFBEB', bd: '#F59E0B', vc: '#B45309' },
+            { t: 'المتبقي بعد الوصل', v: fmtMoney(rec.afterRemaining, rec.currency), bg: isFull ? '#ECFDF5' : '#FEF2F2', bd: isFull ? '#059669' : '#DC2626', vc: isFull ? '#059669' : '#DC2626' }
+          ];
+          kpis.forEach((k, idx) => {
+            const kx = mainR - (idx + 1) * kpiW - idx * gap;
+            ctx.fillStyle = k.bg;
+            ctx.strokeStyle = k.bd;
+            ctx.lineWidth = 2.6;
+            ctx.beginPath(); ctx.roundRect(kx, kpiY, kpiW, kpiH, 18); ctx.fill(); ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#475569';
+            ctx.font = '700 23px "Zain", sans-serif';
+            ctx.fillText(k.t, kx + kpiW / 2, kpiY + 50);
+            ctx.fillStyle = k.vc;
+            ctx.font = '900 38px Arial, "Zain", sans-serif';
+            ctx.fillText(k.v, kx + kpiW / 2, kpiY + 118, kpiW - 24);
+          });
+
+          // Signature Boxes at Bottom of Main Canvas
+          const sigBoxY = 900, sigBoxH = 200, sigGap = 36;
+          const sigW = (mainW - sigGap) / 2;
+          [
+            { x: mainX + sigW + sigGap, title: 'توقيع المستلم وختم الشركة' },
+            { x: mainX, title: 'توقيع الزبون' }
+          ].forEach(sb => {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(sb.x, sigBoxY, sigW, sigBoxH, 16); ctx.fill(); ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#0F172A';
+            ctx.font = '800 25px "Zain", sans-serif';
+            ctx.fillText(sb.title, sb.x + sigW / 2, sigBoxY + 42);
+            ctx.strokeStyle = '#94A3B8';
+            ctx.setLineDash([8, 6]);
+            ctx.beginPath(); ctx.moveTo(sb.x + 48, sigBoxY + 150); ctx.lineTo(sb.x + sigW - 48, sigBoxY + 150); ctx.stroke();
+            ctx.setLineDash([]);
+          });
+
+          // Compact Footer Note inside Main Canvas
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#64748B';
+          ctx.font = '700 20px "Zain", sans-serif';
+          ctx.fillText('يُعد هذا السند إثباتاً رسمياً باستلام الدفعة المذكورة أعلاه لصالح شركة البياتي للمسابح', mainX + mainW / 2, H - 58);
+
+          return cv;
+        }
+
+        // =========================================================================
+        // TEMPLATE 1 ("أبيض رسمي"): Official White Header/Footer with Black Borders
+        // =========================================================================
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, W, H);
 
@@ -6290,15 +6823,6 @@
         ctx.strokeStyle = '#F37021';
         ctx.lineWidth = 2;
         ctx.strokeRect(42, 42, W - 84, H - 84);
-
-        const isClassicWhite = (db.settings.receiptTemplate || 'classic') !== 'modern';
-
-        const embSrc = document.querySelector('.brand-logo img')?.src || '';
-        const wmSrc = document.querySelector('.brand-wordmark')?.src || '';
-        const [embImg, wmImg] = await Promise.all([
-          embSrc ? loadImgCached(embSrc, 'emblem') : null,
-          wmSrc ? loadImgCached(wmSrc, 'wordmark') : null
-        ]);
 
         // Faint centered emblem watermark behind voucher body
         if (embImg) {
@@ -6568,11 +7092,21 @@
           setInvoiceTab('editor', { resetScroll: true });
         });
         document.getElementById('cardOpenLedger').addEventListener('click', () => {
+          // [MOD-109] Fresh entry from Home always resets Ledger to default tab, filter, search & top scroll
           scrollMap.winLedger = 0;
+          completedPayFilter = 'all';
+          document.querySelectorAll('[data-pay-filter]').forEach(x => x.classList.toggle('active', x.dataset.payFilter === 'all'));
+          const ledSearch = document.getElementById('inpLedgerSearch');
+          if (ledSearch) ledSearch.value = '';
+          switchLedgerTab('completed');
           openSubWindow('winLedger', { resetScroll: true });
         });
         document.getElementById('cardOpenItems').addEventListener('click', () => {
+          // [MOD-109] Fresh entry from Home always resets Items Catalog to Add tab, empty search & clean form
           scrollMap.winItems = 0;
+          const catSearch = document.getElementById('inpCatSearch');
+          if (catSearch) catSearch.value = '';
+          resetCatForm();
           openSubWindow('winItems', { resetScroll: true });
           setItemsTab('add');
         });
@@ -6821,7 +7355,7 @@
               x.classList.toggle('active', x.dataset.recTpl === db.settings.receiptTemplate);
             });
             persistAllLayers();
-            toast(db.settings.receiptTemplate === 'modern' ? 'تم اختيار نموذج وصل التسديد الداكن العصري' : 'تم اختيار نموذج وصل التسديد الأبيض الرسمي');
+            toast(db.settings.receiptTemplate === 'modern' ? 'تم اختيار نموذج السند التنفيذي الجانبي' : 'تم اختيار نموذج وصل التسديد الأبيض الرسمي');
           });
         });
 
@@ -6955,10 +7489,10 @@
         });
 
         // Editor inputs
-        document.getElementById('inpCustomer').addEventListener('input', e => { db.draft.customer = e.target.value; renderCalcAndPreview(); persistAllLayers(); });
-        document.getElementById('inpDuration').addEventListener('input', e => { db.draft.duration = e.target.value; renderCalcAndPreview(); persistAllLayers(); });
-        document.getElementById('inpDiscount').addEventListener('input', e => { db.draft.discount = e.target.value; renderCalcAndPreview(); persistAllLayers(); });
-        document.getElementById('inpAdvance').addEventListener('input',  e => { db.draft.advance = e.target.value;  renderCalcAndPreview(); persistAllLayers(); });
+        document.getElementById('inpCustomer').addEventListener('input', e => { db.draft.customer = e.target.value; renderCalcAndPreview(); });
+        document.getElementById('inpDuration').addEventListener('input', e => { db.draft.duration = e.target.value; renderCalcAndPreview(); });
+        document.getElementById('inpDiscount').addEventListener('input', e => { db.draft.discount = e.target.value; renderCalcAndPreview(); });
+        document.getElementById('inpAdvance').addEventListener('input',  e => { db.draft.advance = e.target.value;  renderCalcAndPreview(); });
 
         document.getElementById('btnAddRow').addEventListener('click', () => {
           if (db.draft.items.length >= MAX_ROWS) return;
@@ -7113,13 +7647,25 @@
               const parsed = JSON.parse(String(r.result));
               if (!parsed || !parsed.settings || !parsed.draft) throw new Error('bad');
               db = parsed;
+              if (!Array.isArray(db.completed)) db.completed = [];
+              if (!Array.isArray(db.suspended)) db.suspended = [];
               if (!Array.isArray(db.deleted)) db.deleted = [];
               if (!Array.isArray(db.catalog)) db.catalog = [];
+              if (!Array.isArray(db.receipts)) db.receipts = [];
+              if (!db.settings.nextReceiptSerial) {
+                db.settings.nextReceiptSerial = db.receipts.reduce((m, rc) => Math.max(m, Number(rc.receiptSerial) || 0), 0) + 1;
+              }
+              if (!db.settings.backupTrackStart) db.settings.backupTrackStart = Date.now();
+              if (!db.settings.receiptTemplate) db.settings.receiptTemplate = 'classic';
+              if (!db.settings.themeStyle || db.settings.themeStyle === 'gold') db.settings.themeStyle = 'classic';
+              db.draft = newDraft(db.settings.nextSerial, db.settings.currency);
               purgeExpiredDeleted(false);
-              persistAllLayers();
-              applyTheme(db.settings.theme);
+              persistAllLayers(true);
+              applyTheme(db.settings.theme, db.settings.themeStyle);
               renderHomeStats();
+              updateHomeBackupBadge();
               syncSettingsUI();
+              syncDraftToUI();
               toast('تم استيراد النسخة الاحتياطية بنجاح');
             } catch (err) { toast('ملف النسخة الاحتياطية غير صالح'); }
           };
@@ -7136,15 +7682,19 @@
           } catch (e) { toast('تعذر طلب إذن الإشعارات'); }
         });
 
+        document.getElementById('btnPickBackupFolder').addEventListener('click', pickAndroidBackupFolder);
+        document.getElementById('btnClearBackupFolder').addEventListener('click', () => {
+          askConfirm('إلغاء مجلد النسخ الاحتياطي', 'سيتم إلغاء ربط مجلد الحفظ المباشر، ويمكنك اختيار مجلد جديد في أي وقت.', async () => {
+            await clearBackupDirHandle();
+            toast('تم إلغاء مجلد الحفظ المباشر');
+          });
+        });
         document.getElementById('btnPermFiles').addEventListener('click', async () => {
-          try {
-            if (window.showDirectoryPicker) {
-              await window.showDirectoryPicker();
-              toast('تم منح صلاحية الوصول لمجلد الحفظ');
-            } else {
-              document.getElementById('inpBackupFile').click();
-            }
-          } catch (e) { toast('تم إلغاء اختيار المجلد'); }
+          if (typeof window.showDirectoryPicker === 'function') {
+            await pickAndroidBackupFolder();
+          } else {
+            document.getElementById('inpBackupFile').click();
+          }
         });
 
         document.getElementById('btnPermPersist').addEventListener('click', async () => {
@@ -7186,9 +7736,9 @@
         });
 
         // Auto-save on background / forced exit [MOD-8]
-        window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') persistAllLayers(); });
-        window.addEventListener('pagehide', persistAllLayers);
-        window.addEventListener('beforeunload', persistAllLayers);
+        window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') persistAllLayers(true); else updateHomeClock(true); });
+        window.addEventListener('pagehide', () => persistAllLayers(true));
+        window.addEventListener('beforeunload', () => persistAllLayers(true));
       }
 
       /* ===== BOOT (FAILSAFE SPLASH + EARLY SW UPDATE) ===== */
