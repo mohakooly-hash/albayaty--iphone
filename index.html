@@ -2967,6 +2967,38 @@
       box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28);
     }
     /* === [MOD-91, MOD-92, MOD-93, MOD-94 END] === */
+
+    /* === [MOD-99, MOD-100, MOD-101, MOD-102, MOD-103 START] === */
+
+    /* [MOD-101] Ultra-calm, slow, gentle breathing pulse for the logo beside the Home clock */
+    .hero-transparent-logo img {
+      animation: heroEmblemPulseCalm 6.6s ease-in-out infinite !important;
+      transform-origin: center center;
+      will-change: transform, filter;
+    }
+    @keyframes heroEmblemPulseCalm {
+      0%, 100% {
+        transform: scale(0.985);
+        filter: drop-shadow(0 4px 10px rgba(var(--accent-rgb), 0.18));
+      }
+      50% {
+        transform: scale(1.038);
+        filter: drop-shadow(0 6px 14px rgba(var(--accent-rgb), 0.28));
+      }
+    }
+
+    /* [MOD-102] Completely prevent iOS long-press image lift, save callout & dragging on all logos/images */
+    img, svg {
+      -webkit-touch-callout: none !important;
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      -webkit-user-drag: none !important;
+      user-drag: none !important;
+    }
+    img {
+      pointer-events: none !important;
+    }
+    /* === [MOD-99, MOD-100, MOD-101, MOD-102, MOD-103 END] === */
   </style>
 </head>
 <body>
@@ -3070,7 +3102,7 @@
     <!-- [MOD-89] Tiny Orange Last Backup Date Tag (Bottom-Right) -->
     <div class="home-backup-badge" id="homeBackupBadge" dir="rtl" aria-hidden="true">آخر نسخ: لا يوجد</div>
     <!-- [MOD-85] Tiny Orange Version & Copyright Tag (Bottom-Left) -->
-    <div class="home-ver-badge" dir="ltr" aria-hidden="true">© v9.8</div>
+    <div class="home-ver-badge" dir="ltr" aria-hidden="true">© v9.9</div>
   </main>
 
   <!-- ==================== SUB-WINDOW 1: INVOICE EDITOR & A4 PREVIEW ==================== -->
@@ -3273,7 +3305,7 @@
 
         <!-- [MOD-44] Smart Search across Ledger tabs (first letters, keywords, serial) -->
         <div class="field" style="margin-bottom:9px;">
-          <input type="search" id="inpLedgerSearch" class="inp" placeholder="بحث ذكي بأول حروف الزبون أو رقم الفاتورة..." autocomplete="off" />
+          <input type="search" id="inpLedgerSearch" class="inp" placeholder="ابحث هنا" autocomplete="off" />
         </div>
 
         <div id="ledgerCompletedPanel" class="panel active">
@@ -3430,6 +3462,17 @@
 
           <div class="setting-item">
             <div class="setting-info">
+              <h4>نموذج وصل التسديد</h4>
+              <p>اختيار تصميم ترويسة وذيل وصل التسديد</p>
+            </div>
+            <div class="pill-switch" id="settingsReceiptTplSwitch" style="background:var(--surface-2); border:1px solid var(--border);">
+              <button type="button" data-rec-tpl="classic" style="color:var(--ink);">أبيض رسمي</button>
+              <button type="button" data-rec-tpl="modern" style="color:var(--ink);">داكن عصري</button>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
               <h4>العملة الافتراضية</h4>
               <p>تُطبق تلقائياً على الفواتير الجديدة</p>
             </div>
@@ -3562,7 +3605,7 @@
         <div class="block">
           <div class="block-head">
             <h3 class="block-title"><span class="accent-bar"></span>نسخة احتياطية سريعة</h3>
-            <span class="chip-pill ltr-iso">Albayati iOS v9.8</span>
+            <span class="chip-pill ltr-iso">Albayati iOS v9.9</span>
           </div>
           <div class="btn-grid">
             <button type="button" class="btn btn-ok" id="btnSupExport">تصدير نسخة</button>
@@ -3937,7 +3980,7 @@
 
       let db = {
         updatedAt: Date.now(),
-        settings: { theme: 'dark', themeStyle: 'classic', invoiceTemplate: 'classic', currency: '$', nextSerial: 1, nextReceiptSerial: 1, lastBackupAt: null, backupTrackStart: Date.now(), lastBackupRemindAt: 0 },
+        settings: { theme: 'dark', themeStyle: 'classic', receiptTemplate: 'classic', currency: '$', nextSerial: 1, nextReceiptSerial: 1, lastBackupAt: null, backupTrackStart: Date.now(), lastBackupRemindAt: 0 },
         draft: newDraft(1, '$'),
         completed: [],
         suspended: [],
@@ -4062,7 +4105,7 @@
           if (!db.settings.backupTrackStart) db.settings.backupTrackStart = Date.now();
           if (db.settings.theme === 'glass') { db.settings.theme = 'dark'; db.settings.themeStyle = 'glass'; }
           if (!db.settings.themeStyle) db.settings.themeStyle = 'classic';
-          if (!db.settings.invoiceTemplate) db.settings.invoiceTemplate = 'classic';
+          if (!db.settings.receiptTemplate) db.settings.receiptTemplate = 'classic';
           // [MOD-60] Always start with a clean empty form (no draft persistence)
           db.draft = newDraft(db.settings.nextSerial, db.settings.currency);
           purgeExpiredDeleted(false);
@@ -5927,6 +5970,10 @@
         document.querySelectorAll('#settingsCurrencySwitch button').forEach(b => {
           b.classList.toggle('active', b.dataset.cur === db.settings.currency);
         });
+        const curRecTpl = db.settings.receiptTemplate || 'classic';
+        document.querySelectorAll('#settingsReceiptTplSwitch button').forEach(b => {
+          b.classList.toggle('active', b.dataset.recTpl === curRecTpl);
+        });
       }
 
       /* === [MOD-7 SUPPORT GOLDEN PARTICLES FROM ITEMCHECK V41 START] === */
@@ -6196,7 +6243,7 @@
           `;
           card.querySelector('[data-rec-view]').addEventListener('click', () => openReceiptPreviewModal(rec));
           card.querySelector('[data-rec-del]').addEventListener('click', () => {
-            openConfirm('حذف وصل التسديد', `حذف الوصل ${fmtReceiptSerial(rec.receiptSerial)}؟ سيُعاد المبلغ (${fmtMoney(rec.amount, rec.currency)}) تلقائياً إلى الرصيد المتبقي على الفاتورة ${fmtSerial(rec.invoiceSerial)}.`, () => {
+            askConfirm('حذف وصل التسديد', `حذف الوصل ${fmtReceiptSerial(rec.receiptSerial)}؟ سيُعاد المبلغ (${fmtMoney(rec.amount, rec.currency)}) تلقائياً إلى الرصيد المتبقي على الفاتورة ${fmtSerial(rec.invoiceSerial)}.`, () => {
               db.receipts = db.receipts.filter(x => x.id !== rec.id);
               persistAllLayers();
               renderLedger();
@@ -6244,11 +6291,7 @@
         ctx.lineWidth = 2;
         ctx.strokeRect(42, 42, W - 84, H - 84);
 
-        // Top Official Navy Banner + Orange Accent Band (matching main invoice)
-        ctx.fillStyle = '#0F172A';
-        ctx.fillRect(44, 44, W - 88, 198);
-        ctx.fillStyle = '#F37021';
-        ctx.fillRect(44, 242, W - 88, 10);
+        const isClassicWhite = (db.settings.receiptTemplate || 'classic') !== 'modern';
 
         const embSrc = document.querySelector('.brand-logo img')?.src || '';
         const wmSrc = document.querySelector('.brand-wordmark')?.src || '';
@@ -6265,36 +6308,86 @@
           ctx.restore();
         }
 
-        // Right Header: HD Emblem + Wordmark + Official Arabic Title
-        if (embImg) ctx.drawImage(embImg, W - 208, 72, 134, 134);
-        if (wmImg) {
-          const wh = 62, ww = (wmImg.width / wmImg.height) * wh;
-          ctx.drawImage(wmImg, W - 230 - ww, 76, ww, wh);
-        }
-        ctx.direction = 'rtl';
-        ctx.textAlign = 'right';
-        ctx.fillStyle = '#F8FAFC';
-        ctx.font = '800 31px "Zain", sans-serif';
-        ctx.fillText('شركة البياتي لتجارة واستيراد المسابح المحدودة', W - 230, 178);
-        ctx.fillStyle = '#FDBA74';
-        ctx.font = '700 23px "Zain", sans-serif';
-        ctx.fillText('الوكيل الحصري لشركة SANPOL — فرع العراق', W - 230, 214);
+        if (isClassicWhite) {
+          // [MOD-100] Template 1 (Classic Official): Pure White Header with Crisp Black Border
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(46, 46, W - 92, 198);
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 3.5;
+          ctx.strokeRect(46, 46, W - 92, 198);
+          ctx.fillStyle = '#F37021';
+          ctx.fillRect(46, 244, W - 92, 7);
 
-        // Left Header: Payment Receipt Plaque + Serial
-        ctx.fillStyle = 'rgba(243, 112, 33, 0.16)';
-        ctx.strokeStyle = '#F37021';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.roundRect(76, 68, 410, 150, 18); ctx.fill(); ctx.stroke();
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '800 38px "Zain", sans-serif';
-        ctx.fillText('وصل قبض / تسديد', 281, 122);
-        ctx.fillStyle = '#FDBA74';
-        ctx.font = '700 20px Arial, sans-serif';
-        ctx.fillText('PAYMENT RECEIPT VOUCHER', 281, 156);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '800 31px Arial, "Zain", sans-serif';
-        ctx.fillText(fmtReceiptSerial(rec.receiptSerial), 281, 199);
+          if (embImg) ctx.drawImage(embImg, W - 210, 74, 138, 138);
+          ctx.direction = 'ltr';
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#F37021';
+          ctx.font = '900 38px Arial, "Zain", sans-serif';
+          ctx.fillText('ALBAYATI', W - 232, 108);
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '800 22px Arial, "Zain", sans-serif';
+          ctx.fillText('FIBER POOLS', W - 232, 136);
+
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#000000';
+          ctx.font = '800 31px "Zain", sans-serif';
+          ctx.fillText('شركة البياتي لتجارة واستيراد المسابح المحدودة', W - 232, 182);
+          ctx.fillStyle = '#334155';
+          ctx.font = '700 23px "Zain", sans-serif';
+          ctx.fillText('الوكيل الحصري لشركة SANPOL — فرع العراق', W - 232, 218);
+
+          // Left Header Plaque (White fill + Crisp Black Border)
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 2.8;
+          ctx.beginPath(); ctx.roundRect(76, 68, 410, 152, 16); ctx.fill(); ctx.stroke();
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#000000';
+          ctx.font = '800 38px "Zain", sans-serif';
+          ctx.fillText('وصل قبض / تسديد', 281, 122);
+          ctx.fillStyle = '#D65A10';
+          ctx.font = '800 19px Arial, sans-serif';
+          ctx.fillText('PAYMENT RECEIPT VOUCHER', 281, 156);
+          ctx.fillStyle = '#000000';
+          ctx.font = '800 31px Arial, "Zain", sans-serif';
+          ctx.fillText(fmtReceiptSerial(rec.receiptSerial), 281, 199);
+        } else {
+          // [MOD-100] Template 2 (Modern Dark): Executive Navy Header + Orange Band
+          ctx.fillStyle = '#0F172A';
+          ctx.fillRect(44, 44, W - 88, 198);
+          ctx.fillStyle = '#F37021';
+          ctx.fillRect(44, 242, W - 88, 10);
+
+          if (embImg) ctx.drawImage(embImg, W - 208, 72, 134, 134);
+          if (wmImg) {
+            const wh = 62, ww = (wmImg.width / wmImg.height) * wh;
+            ctx.drawImage(wmImg, W - 230 - ww, 76, ww, wh);
+          }
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '800 31px "Zain", sans-serif';
+          ctx.fillText('شركة البياتي لتجارة واستيراد المسابح المحدودة', W - 230, 178);
+          ctx.fillStyle = '#FDBA74';
+          ctx.font = '700 23px "Zain", sans-serif';
+          ctx.fillText('الوكيل الحصري لشركة SANPOL — فرع العراق', W - 230, 214);
+
+          ctx.fillStyle = 'rgba(243, 112, 33, 0.16)';
+          ctx.strokeStyle = '#F37021';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.roundRect(76, 68, 410, 150, 18); ctx.fill(); ctx.stroke();
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 38px "Zain", sans-serif';
+          ctx.fillText('وصل قبض / تسديد', 281, 122);
+          ctx.fillStyle = '#FDBA74';
+          ctx.font = '700 20px Arial, sans-serif';
+          ctx.fillText('PAYMENT RECEIPT VOUCHER', 281, 156);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 31px Arial, "Zain", sans-serif';
+          ctx.fillText(fmtReceiptSerial(rec.receiptSerial), 281, 199);
+        }
 
         // Top Metadata Strip (Linked Invoice | Payment Date | Payment Method)
         const stripY = 278, stripH = 82;
@@ -6415,14 +6508,26 @@
         ctx.fillText('توقيع المستلم / ختم الشركة', W - 360, sigY);
         ctx.fillText('توقيع الزبون', 360, sigY);
 
-        // Bottom Official Navy Bar
-        ctx.fillStyle = '#F37021';
-        ctx.fillRect(44, H - 114, W - 88, 6);
-        ctx.fillStyle = '#0F172A';
-        ctx.fillRect(44, H - 108, W - 88, 64);
-        ctx.fillStyle = '#E2E8F0';
-        ctx.font = '700 22px "Zain", sans-serif';
-        ctx.fillText('شركة البياتي لتجارة واستيراد المسابح المحدودة — الوكيل الحصري لشركة SANPOL — فرع العراق', W / 2, H - 68);
+        if (isClassicWhite) {
+          // [MOD-100] Template 1 Footer: White Fill with Crisp Black Border
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(46, H - 110, W - 92, 64);
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(46, H - 110, W - 92, 64);
+          ctx.fillStyle = '#000000';
+          ctx.font = '800 22px "Zain", sans-serif';
+          ctx.fillText('شركة البياتي لتجارة واستيراد المسابح المحدودة — الوكيل الحصري لشركة SANPOL — فرع العراق', W / 2, H - 70);
+        } else {
+          // [MOD-100] Template 2 Footer: Executive Navy Bar
+          ctx.fillStyle = '#F37021';
+          ctx.fillRect(44, H - 114, W - 88, 6);
+          ctx.fillStyle = '#0F172A';
+          ctx.fillRect(44, H - 108, W - 88, 64);
+          ctx.fillStyle = '#E2E8F0';
+          ctx.font = '700 22px "Zain", sans-serif';
+          ctx.fillText('شركة البياتي لتجارة واستيراد المسابح المحدودة — الوكيل الحصري لشركة SANPOL — فرع العراق', W / 2, H - 68);
+        }
 
         return cv;
       }
@@ -6707,6 +6812,27 @@
             setTimeout(() => document.body.classList.remove('printing-receipt'), 500);
           }, 120);
         });
+
+        // [MOD-100] Settings Receipt Template Switcher (Settings only)
+        document.querySelectorAll('#settingsReceiptTplSwitch button').forEach(b => {
+          b.addEventListener('click', () => {
+            db.settings.receiptTemplate = b.dataset.recTpl === 'modern' ? 'modern' : 'classic';
+            document.querySelectorAll('#settingsReceiptTplSwitch button').forEach(x => {
+              x.classList.toggle('active', x.dataset.recTpl === db.settings.receiptTemplate);
+            });
+            persistAllLayers();
+            toast(db.settings.receiptTemplate === 'modern' ? 'تم اختيار نموذج وصل التسديد الداكن العصري' : 'تم اختيار نموذج وصل التسديد الأبيض الرسمي');
+          });
+        });
+
+        // [MOD-102] Prevent long-press context menu & drag extraction on all images/logos
+        document.addEventListener('contextmenu', e => {
+          const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+          if (tag !== 'INPUT' && tag !== 'TEXTAREA') e.preventDefault();
+        }, { passive: false });
+        document.addEventListener('dragstart', e => {
+          e.preventDefault();
+        }, { passive: false });
 
         // [MOD-81] Prevent double-tap zoom & iOS Safari page pinch zoom everywhere outside .preview-stage
         (function initNoDoubleTapZoom() {
