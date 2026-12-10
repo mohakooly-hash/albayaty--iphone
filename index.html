@@ -482,10 +482,10 @@
       box-shadow: 0 10px 26px rgba(var(--accent-rgb), 0.34);
     }
 
-    /* [MOD-108] Borderless, larger, theme-colored Home card icons (no colored square boxes) */
+    /* [MOD-108 & MOD-118] Larger, well-proportioned theme-colored Home card icons */
     .hub-icon {
-      width: 44px;
-      height: 44px;
+      width: 58px;
+      height: 58px;
       border-radius: 0;
       display: flex;
       align-items: center;
@@ -494,22 +494,25 @@
       border: none !important;
       box-shadow: none !important;
       color: var(--accent);
-      filter: drop-shadow(0 4px 10px rgba(var(--accent-rgb), 0.28));
+      filter: drop-shadow(0 5px 12px rgba(var(--accent-rgb), 0.30));
       transition: transform 0.2s ease, color 0.2s ease;
+      flex-shrink: 0;
     }
     .hub-icon svg {
-      width: 36px;
-      height: 36px;
+      width: 46px;
+      height: 46px;
       stroke-width: 1.85;
     }
     .hub-card.primary-card .hub-icon {
+      width: 60px;
+      height: 60px;
       background: transparent !important;
       color: #FFFFFF;
-      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.24));
+      filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.26));
     }
     .hub-card.primary-card .hub-icon svg {
-      width: 38px;
-      height: 38px;
+      width: 48px;
+      height: 48px;
     }
     .hub-card.ledger-card .hub-icon,
     .hub-card.items-card .hub-icon,
@@ -1907,8 +1910,11 @@
       gap: 2px;
       min-width: 0;
     }
-    .hub-icon { width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0; }
-    .hub-icon svg { width: 22px; height: 22px; }
+    /* [MOD-118] Mobile card icons scaled proportionally to card size */
+    .hub-icon { width: 52px; height: 52px; border-radius: 0; flex-shrink: 0; }
+    .hub-icon svg { width: 40px; height: 40px; }
+    .hub-card.primary-card .hub-icon { width: 54px; height: 54px; }
+    .hub-card.primary-card .hub-icon svg { width: 44px; height: 44px; }
     .hub-card h2 { font-size: 16px; }
     .hub-card p { font-size: 12px; line-height: 1.25; }
     .hub-badge { top: 8px; left: 8px; font-size: 11.5px; padding: 2px 8px; }
@@ -2282,8 +2288,9 @@
     }
 
     /* [MOD-77] Silky GPU-composited transitions & smooth scrolling across sub-windows */
+    /* [MOD-115] Unified transition allowing smooth theme background-color + transform */
     .subwin {
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.30s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.42s ease, color 0.34s ease;
     }
     .subwin-body {
       scroll-behavior: smooth;
@@ -3033,6 +3040,147 @@
       border: 1px solid rgba(var(--accent-rgb), 0.36);
     }
 
+
+    /* === [MOD-114, MOD-117 & MOD-119 START] Extra UI Styles === */
+    .tafqeet-pill {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: rgba(var(--accent-rgb), 0.10);
+      border: 1px dashed rgba(var(--accent-rgb), 0.45);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .adv-warn-box {
+      margin-top: 7px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: none;
+    }
+    .adv-warn-box.show { display: block; }
+    .fin-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .fin-sum-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 7px;
+      text-align: center;
+    }
+    .fin-sum-card span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .fin-sum-card strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .fin-sum-card.paid strong { color: var(--ok); }
+    .fin-sum-card.rem strong { color: var(--accent); }
+    .btn-wa {
+      background: rgba(34, 197, 94, 0.16);
+      color: #16A34A;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    html[data-theme="dark"] .btn-wa { color: #4ADE80; }
+    .stmt-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-bottom: 4px;
+    }
+    .stmt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .pin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99998;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .pin-overlay.open { display: flex; }
+    .pin-card {
+      width: 100%;
+      max-width: 330px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+    }
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 16px 0 18px;
+      direction: ltr;
+    }
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: transparent;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .pin-dot.filled {
+      background: var(--accent);
+      transform: scale(1.12);
+    }
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      direction: ltr;
+    }
+    .pin-key {
+      min-height: 54px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 22px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .pin-key:active { transform: scale(0.94); background: rgba(var(--accent-rgb), 0.18); }
+    /* === [MOD-114, MOD-117 & MOD-119 END] === */
   </style>
 </head>
 <body>
@@ -3136,7 +3284,7 @@
     <!-- [MOD-89] Tiny Orange Last Backup Date Tag (Bottom-Right) -->
     <div class="home-backup-badge" id="homeBackupBadge" dir="rtl" aria-hidden="true">آخر نسخة: لا يوجد</div>
     <!-- [MOD-85] Tiny Orange Version & Copyright Tag (Bottom-Left) -->
-    <div class="home-ver-badge" dir="ltr" aria-hidden="true">v10.1</div>
+    <div class="home-ver-badge" dir="ltr" aria-hidden="true">v10.2</div>
   </main>
 
   <!-- ==================== SUB-WINDOW 1: INVOICE EDITOR & A4 PREVIEW ==================== -->
@@ -3188,6 +3336,12 @@
               <div class="field">
                 <label for="inpCustomer">اسم الزبون</label>
                 <input type="text" id="inpCustomer" class="inp" placeholder="اسم الزبون أو الشركة" />
+              </div>
+
+              <!-- [MOD-116] Customer Phone (optional, auto-synced to Payment Receipts & WhatsApp) -->
+              <div class="field">
+                <label for="inpPhone">رقم هاتف الزبون (اختياري)</label>
+                <input type="tel" id="inpPhone" class="inp ltr-iso" placeholder="07XXXXXXXXX" autocomplete="tel" />
               </div>
 
               <!-- [MOD-1] Date button opening Calendar Modal -->
@@ -3256,6 +3410,8 @@
               <div class="sum-line"><span>الخصم</span><strong class="ltr-iso" id="edDiscount">0</strong></div>
               <div class="sum-line"><span>الصافي بعد الخصم</span><strong class="ltr-iso" id="edNet">—</strong></div>
               <div class="sum-line grand"><span>المتبقي على الفاتورة</span><strong class="ltr-iso" id="edRemaining">—</strong></div>
+              <div class="adv-warn-box" id="edAdvWarn">تنبيه: الدفعة المقدمة تتجاوز صافي قيمة الفاتورة!</div>
+              <div class="tafqeet-pill" id="edTafqeetBox" style="display:none;"></div>
             </div>
           </div>
 
@@ -3343,6 +3499,8 @@
         </div>
 
         <div id="ledgerCompletedPanel" class="panel active">
+          <!-- [MOD-119] Quick Financial Summary Bar -->
+          <div id="ledgerFinSummary"></div>
           <!-- [MOD-98] Filter: All / Unpaid / Fully Paid Invoices -->
           <div class="pay-filter-bar" id="compPayFilterBar">
             <button type="button" class="pay-filter-btn active" data-pay-filter="all">الكل (<span id="cntPayAll">0</span>)</button>
@@ -3496,6 +3654,27 @@
               <button type="button" data-style-val="classic" style="color:var(--ink);">كلاسيكي</button>
               <button type="button" data-style-val="glass" style="color:var(--ink);">زجاجي</button>
             </div>
+          </div>
+
+          <!-- [MOD-113] Subtle Sound & Haptic Feedback Toggle -->
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>المؤثرات الصوتية والاهتزاز</h4>
+              <p>استجابة لمسية وصوتية ناعمة عند الحفظ والإصدار</p>
+            </div>
+            <div class="pill-switch" id="settingsFeedbackSwitch" style="background:var(--surface-2); border:1px solid var(--border);">
+              <button type="button" data-fb-val="on" style="color:var(--ink);">مفعّل</button>
+              <button type="button" data-fb-val="off" style="color:var(--ink);">صامت</button>
+            </div>
+          </div>
+
+          <!-- [MOD-119] Optional 4-Digit PIN Lock -->
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>قفل التطبيق برمز PIN</h4>
+              <p id="pinStatusText">غير مفعّل — حماية اختيارية عند فتح التطبيق</p>
+            </div>
+            <button type="button" class="btn btn-light" id="btnManagePin" style="min-height:36px; padding:0 12px; font-size:13.5px;">إعداد رمز</button>
           </div>
         </div>
 
@@ -3676,7 +3855,7 @@
         <div class="block">
           <div class="block-head">
             <h3 class="block-title"><span class="accent-bar"></span>نسخة احتياطية سريعة</h3>
-            <span class="chip-pill ltr-iso" id="supportVerChip">Albayati Pools v10.1</span>
+            <span class="chip-pill ltr-iso" id="supportVerChip">Albayati Pools v10.2</span>
           </div>
           <div class="btn-grid">
             <button type="button" class="btn btn-ok" id="btnSupExport">تصدير نسخة</button>
@@ -3771,11 +3950,20 @@
                 <input type="text" id="inpRecReceiver" class="inp" placeholder="اسم المستلم أو المحاسب" />
               </div>
 
+              <!-- [MOD-116] Editable Customer Phone on Receipt -->
+              <div class="field span-2">
+                <label for="inpRecPhone">رقم هاتف الزبون (اختياري)</label>
+                <input type="tel" id="inpRecPhone" class="inp ltr-iso" placeholder="07XXXXXXXXX" autocomplete="tel" />
+              </div>
+
               <div class="field span-2">
                 <label for="inpRecNote">ملاحظات (اختياري)</label>
                 <input type="text" id="inpRecNote" class="inp" placeholder="مثال: الدفعة الثانية أو التسديد النهائي" />
               </div>
             </div>
+
+            <!-- [MOD-117] Live Eloquent Arabic Tafqeet Preview -->
+            <div class="tafqeet-pill" id="recTafqeetBox" style="display:none;"></div>
 
             <div class="rec-after-bar" id="recAfterBar" style="margin-top:11px; margin-bottom:0;">
               <span>المتبقي بعد هذا الوصل:</span>
@@ -3960,6 +4148,68 @@
     </div>
   </div>
 
+
+  <!-- ==================== MODAL 6: CUSTOMER STATEMENT [MOD-119] ==================== -->
+  <div class="modal-bg" id="stmtModal">
+    <div class="sheet-modal">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="stmtTitle">كشف حساب الزبون</h3>
+        <button type="button" class="btn btn-light" id="btnCloseStmt" style="min-height:32px; padding:0 10px;">✕</button>
+      </div>
+      <div id="stmtSummaryBar" class="fin-summary-bar" style="margin-bottom:10px;"></div>
+      <div id="stmtRows" class="stmt-box"></div>
+      <div class="btn-grid" style="margin-top:12px;">
+        <button type="button" class="btn btn-ok" id="btnShareStmt">مشاركة كشف الحساب</button>
+        <button type="button" class="btn btn-light" id="btnCloseStmt2">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 7: PIN SETUP [MOD-119] ==================== -->
+  <div class="modal-bg" id="pinSetupModal">
+    <div class="sheet-modal">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>إعداد رمز الحماية (PIN)</h3>
+        <button type="button" class="btn btn-light" id="btnClosePinSetup" style="min-height:32px; padding:0 10px;">✕</button>
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label for="inpNewPin">أدخل رمزاً من 4 أرقام</label>
+        <input type="password" inputmode="numeric" maxlength="4" id="inpNewPin" class="inp ltr-iso" placeholder="••••" autocomplete="off" style="text-align:center; font-size:22px; letter-spacing:8px;" />
+      </div>
+      <div class="btn-grid">
+        <button type="button" class="btn btn-ok" id="btnSavePin">حفظ وتفعيل</button>
+        <button type="button" class="btn btn-danger" id="btnDisablePin" style="display:none;">إلغاء القفل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PIN LOCK OVERLAY [MOD-119] ==================== -->
+  <div class="pin-overlay" id="pinLockOverlay" aria-hidden="true">
+    <div class="pin-card">
+      <h3 style="margin:0 0 4px; font-size:19px; font-weight:800;">البياتي للمسابح</h3>
+      <p id="pinPromptMsg" style="margin:0; font-size:13px; color:var(--muted); font-weight:700;">أدخل رمز الحماية للمتابعة</p>
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div class="pin-pad" id="pinPad">
+        <button type="button" class="pin-key" data-pk="1">1</button>
+        <button type="button" class="pin-key" data-pk="2">2</button>
+        <button type="button" class="pin-key" data-pk="3">3</button>
+        <button type="button" class="pin-key" data-pk="4">4</button>
+        <button type="button" class="pin-key" data-pk="5">5</button>
+        <button type="button" class="pin-key" data-pk="6">6</button>
+        <button type="button" class="pin-key" data-pk="7">7</button>
+        <button type="button" class="pin-key" data-pk="8">8</button>
+        <button type="button" class="pin-key" data-pk="9">9</button>
+        <button type="button" class="pin-key" data-pk="clear" style="font-size:14px;">مسح</button>
+        <button type="button" class="pin-key" data-pk="0">0</button>
+        <button type="button" class="pin-key" data-pk="back">⌫</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-wrap" id="toastWrap"></div>
 
   <script>
@@ -4035,6 +4285,7 @@
         return {
           serial: seq || 1,
           customer: '',
+          phone: '',
           date: '',
           duration: '',
           workDay: '',
@@ -4232,10 +4483,11 @@
       /* === [MOD-8 END] === */
 
       /* ===== MATH & FORMAT HELPERS (Audit Round 1 Verified) ===== */
+      /* [MOD-114] Fixed Arabic comma '،' as thousands separator; only '٫' and '.' are decimal points */
       const AR_MAP = {
         '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
         '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9',
-        '٬':'','،':'.','٫':'.',',':''
+        '٬':'','،':'','٫':'.',',':''
       };
 
       function normNum(val) {
@@ -4259,12 +4511,166 @@
         return round2(Number(n)).toLocaleString('en-US', { maximumFractionDigits: 2 });
       }
 
+      /* [MOD-114] Clean IQD whole-number formatting & USD 2-decimal formatting */
       function fmtMoney(n, cur) {
         const c = cur || db.draft.currency || '$';
         if (n === '' || n == null || !Number.isFinite(Number(n))) return '';
-        const f = fmtNum(n);
+        const val = round2(Number(n));
+        const f = c === '$'
+          ? val.toLocaleString('en-US', { maximumFractionDigits: 2 })
+          : Math.round(val).toLocaleString('en-US', { maximumFractionDigits: 0 });
         return c === '$' ? ('$' + f) : (f + ' ' + c);
       }
+
+      /* === [MOD-117 START] Eloquent Classical Arabic Tafqeet Engine (التفقيط البليغ) === */
+      function tafqeetAr(amount, currency) {
+        const num = Number(amount);
+        if (!Number.isFinite(num) || num < 0) return '';
+        const isUsd = (currency || '$') === '$';
+        const rounded = round2(num);
+        const intPart = isUsd ? Math.floor(rounded) : Math.round(rounded);
+        const fracPart = isUsd ? Math.round((rounded - intPart) * 100) : 0;
+        if (intPart === 0 && fracPart === 0) {
+          return isUsd ? 'فقط صفر دولار أمريكي لا غير' : 'فقط صفر دينار عراقي لا غير';
+        }
+        const onesM = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
+        const teensM = ['عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+        const tens = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+        const hundreds = ['', 'مائة', 'مائتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+
+        function under1000(n, isIdafa) {
+          const h = Math.floor(n / 100);
+          const rem = n % 100;
+          const p = [];
+          if (h > 0) p.push(h === 2 && rem === 0 && isIdafa ? 'مائتا' : hundreds[h]);
+          if (rem > 0) {
+            if (rem < 10) p.push(onesM[rem]);
+            else if (rem < 20) p.push(teensM[rem - 10]);
+            else {
+              const u = rem % 10, t = Math.floor(rem / 10);
+              p.push(u > 0 ? (onesM[u] + ' و' + tens[t]) : tens[t]);
+            }
+          }
+          return p.join(' و');
+        }
+
+        function convertWithUnit(n, unit) {
+          if (n === 0) return '';
+          if (n === 1) return unit.sgOne;
+          if (n === 2) return unit.dual;
+          const billions = Math.floor(n / 1e9);
+          const millions = Math.floor((n % 1e9) / 1e6);
+          const thousands = Math.floor((n % 1e6) / 1e3);
+          const rest = n % 1000;
+          const segs = [];
+
+          if (billions > 0) {
+            const term = millions === 0 && thousands === 0 && rest === 0;
+            if (billions === 1) segs.push('مليار');
+            else if (billions === 2) segs.push(term ? 'مليارا' : 'ملياران');
+            else if (billions >= 3 && billions <= 10) segs.push(onesM[billions] + ' مليارات');
+            else {
+              const lb = billions % 100;
+              segs.push(under1000(billions, false) + (!term && lb >= 11 ? ' ملياراً' : ' مليار'));
+            }
+          }
+          if (millions > 0) {
+            const term = thousands === 0 && rest === 0;
+            if (millions === 1) segs.push('مليون');
+            else if (millions === 2) segs.push(term ? 'مليونا' : 'مليونان');
+            else if (millions >= 3 && millions <= 10) segs.push(onesM[millions] + ' ملايين');
+            else {
+              const lm = millions % 100;
+              if (lm >= 3 && lm <= 10) segs.push(under1000(millions, false) + ' ملايين');
+              else segs.push(under1000(millions, false) + (!term && lm >= 11 ? ' مليوناً' : ' مليون'));
+            }
+          }
+          if (thousands > 0) {
+            const term = rest === 0;
+            if (thousands === 1) segs.push('ألف');
+            else if (thousands === 2) segs.push(term ? 'ألفا' : 'ألفان');
+            else if (thousands >= 3 && thousands <= 10) segs.push(onesM[thousands] + ' آلاف');
+            else {
+              const lt = thousands % 100;
+              if (lt >= 3 && lt <= 10) segs.push(under1000(thousands, false) + ' آلاف');
+              else segs.push(under1000(thousands, false) + (!term && lt >= 11 ? ' ألفاً' : ' ألف'));
+            }
+          }
+          if (rest > 0) {
+            if (rest === 1 && segs.length > 0) return segs.join(' و') + ' و' + unit.sgOne;
+            if (rest === 2 && segs.length > 0) return segs.join(' و') + ' و' + unit.dual;
+            const last2 = rest % 100;
+            if (last2 === 1) {
+              const base = under1000(rest - 1, false);
+              return segs.concat(base ? [base] : []).join(' و') + ' و' + unit.sgOne;
+            }
+            if (last2 === 2) {
+              const base = under1000(rest - 2, false);
+              return segs.concat(base ? [base] : []).join(' و') + ' و' + unit.dual;
+            }
+            segs.push(under1000(rest, last2 === 0));
+            if (last2 === 0) return segs.join(' و') + ' ' + unit.sgGen;
+            if (last2 >= 3 && last2 <= 10) return segs.join(' و') + ' ' + unit.plural;
+            return segs.join(' و') + ' ' + unit.sgAcc;
+          }
+          return segs.join(' و') + ' ' + unit.sgGen;
+        }
+
+        const usdUnit = { sgOne: 'دولار أمريكي واحد', dual: 'دولاران أمريكيان', plural: 'دولارات أمريكية', sgAcc: 'دولاراً أمريكياً', sgGen: 'دولار أمريكي' };
+        const iqdUnit = { sgOne: 'دينار عراقي واحد', dual: 'ديناران عراقيان', plural: 'دنانير عراقية', sgAcc: 'ديناراً عراقياً', sgGen: 'دينار عراقي' };
+        const centUnit = { sgOne: 'سنت واحد', dual: 'سنتان', plural: 'سنتات', sgAcc: 'سنتاً', sgGen: 'سنت' };
+        const out = [];
+        if (intPart > 0) out.push(convertWithUnit(intPart, isUsd ? usdUnit : iqdUnit));
+        if (fracPart > 0) out.push(convertWithUnit(fracPart, centUnit));
+        return 'فقط ' + out.join(' و') + ' لا غير';
+      }
+      /* === [MOD-117 END] === */
+
+      /* === [MOD-113 START] Subtle Offline Web Audio + Haptic Feedback === */
+      let uiAudioCtx = null;
+      function playFeedback(kind = 'tap') {
+        if (db && db.settings && db.settings.feedbackEnabled === false) return;
+        try {
+          if (navigator.vibrate) {
+            if (kind === 'success') navigator.vibrate([12, 35, 16]);
+            else if (kind === 'warn') navigator.vibrate([22, 30, 22]);
+            else navigator.vibrate(8);
+          }
+        } catch (e) {}
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!uiAudioCtx) uiAudioCtx = new AC();
+          if (uiAudioCtx.state === 'suspended') uiAudioCtx.resume().catch(() => {});
+          const now = uiAudioCtx.currentTime;
+          const osc = uiAudioCtx.createOscillator();
+          const gain = uiAudioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(uiAudioCtx.destination);
+          if (kind === 'success') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.3, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+            gain.gain.setValueAtTime(0.045, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+            osc.start(now); osc.stop(now + 0.17);
+          } else if (kind === 'warn') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.11);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+            osc.start(now); osc.stop(now + 0.14);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(640, now);
+            gain.gain.setValueAtTime(0.02, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+            osc.start(now); osc.stop(now + 0.05);
+          }
+        } catch (e) {}
+      }
+      /* === [MOD-113 END] === */
 
       function fmtSerial(num) {
         return '#' + String(Math.max(1, Number(num) || 1)).padStart(4, '0');
@@ -4319,8 +4725,9 @@
         const rawAdv = parseNum(d.advance);
         const hasAdv = Number.isFinite(rawAdv) && rawAdv > 0;
         const adv = hasAdv ? round2(rawAdv) : 0;
+        const advExceedsNet = hasPrices && hasAdv && adv > net + 0.005;
         const remaining = hasPrices ? round2(Math.max(0, net - adv)) : NaN;
-        return { hasPrices, subtotal: hasPrices ? subtotal : NaN, discountAmount, showDiscount: hasPrices || discountAmount > 0, net, adv, hasAdv, remaining };
+        return { hasPrices, subtotal: hasPrices ? subtotal : NaN, discountAmount, showDiscount: hasPrices || discountAmount > 0, net, adv, hasAdv, advExceedsNet, remaining };
       }
 
       function esc(s) {
@@ -4420,8 +4827,15 @@
       }
 
       /* === [MOD-9 & MOD-10] HARDWARE BACK BUTTON & DOUBLE-PRESS EXIT === */
+      /* [MOD-115] Managed single history guard to prevent history stack bloat */
       function pushNavGuard() {
-        try { history.pushState({ albayatiGuard: true }, ''); } catch (e) {}
+        try {
+          if (history.state && history.state.albayatiGuard) {
+            history.replaceState({ albayatiGuard: Date.now() }, '', location.href);
+          } else {
+            history.pushState({ albayatiGuard: Date.now() }, '', location.href);
+          }
+        } catch (e) {}
       }
 
       function askExitChoice(title, msg, opt1Text, opt1Class, fn1, opt2Text, opt2Class, fn2) {
@@ -4454,7 +4868,7 @@
 
       function closeAllModals() {
         let closed = false;
-        ['dateModal', 'wheelModal', 'confirmModal', 'exitChoiceModal', 'editCatModal', 'backupRemindModal'].forEach(id => {
+        ['dateModal', 'wheelModal', 'confirmModal', 'exitChoiceModal', 'editCatModal', 'backupRemindModal', 'stmtModal', 'pinSetupModal'].forEach(id => {
           const el = document.getElementById(id);
           if (el && el.classList.contains('open')) {
             el.classList.remove('open');
@@ -4558,15 +4972,37 @@
           return false;
         }
         const updated = JSON.parse(JSON.stringify(db.draft));
+        const newFin = calcTotals(updated);
+        if (newFin.advExceedsNet) {
+          playFeedback('warn');
+          toast('الدفعة المقدمة تتجاوز صافي قيمة الفاتورة — يرجى مراجعتها');
+          return false;
+        }
+        const linkedRecs = (db.receipts || []).filter(r => r.invoiceUid === orig.uid);
+        const recPaid = round2(linkedRecs.reduce((s, r) => s + (Number(r.amount) || 0), 0));
+        if (newFin.hasPrices && (newFin.adv + recPaid) > newFin.net + 0.005) {
+          playFeedback('warn');
+          toast('صافي الفاتورة الجديد أقل من مجموع الدفعة المقدمة والوصولات المسددة سابقاً!');
+          return false;
+        }
         updated.uid = orig.uid;
         updated.serial = orig.serial;
         updated.completedAt = orig.completedAt;
         updated.editHistory = Array.isArray(orig.editHistory) ? orig.editHistory.slice() : [];
         updated.editHistory.push({ at: new Date().toISOString(), note });
         db.completed[idx] = updated;
+        /* [MOD-114] Sync updated customer, phone, currency onto linked receipts */
+        if (linkedRecs.length) {
+          linkedRecs.forEach(r => {
+            r.customer = updated.customer || 'زبون غير محدد';
+            r.phone = updated.phone || '';
+            r.currency = updated.currency || '$';
+          });
+        }
         resetEditorClean();
         persistAllLayers();
         renderHomeStats();
+        playFeedback('success');
         toast(`تم حفظ تعديل الفاتورة ${fmtSerial(updated.serial)} بنجاح`);
         if (onSuccess) onSuccess();
         return true;
@@ -5260,6 +5696,17 @@
         document.getElementById('edDiscount').textContent = fmtMoney(fin.discountAmount);
         document.getElementById('edNet').textContent = fin.hasPrices ? fmtMoney(fin.net) : '—';
         document.getElementById('edRemaining').textContent = fin.hasPrices ? fmtMoney(fin.remaining) : '—';
+        const advW = document.getElementById('edAdvWarn');
+        if (advW) advW.classList.toggle('show', !!fin.advExceedsNet);
+        const edTaf = document.getElementById('edTafqeetBox');
+        if (edTaf) {
+          if (fin.hasPrices && fin.remaining > 0) {
+            edTaf.textContent = tafqeetAr(fin.remaining, d.currency);
+            edTaf.style.display = '';
+          } else {
+            edTaf.style.display = 'none';
+          }
+        }
 
         // Official A4 Overlay
         const engSerial = 'No. ' + String(Math.max(1, Number(d.serial) || 1)).padStart(4, '0');
@@ -5314,6 +5761,8 @@
       function syncDraftToUI() {
         const d = db.draft;
         document.getElementById('inpCustomer').value = d.customer;
+        const phEl = document.getElementById('inpPhone');
+        if (phEl) phEl.value = d.phone || '';
         document.getElementById('inpDuration').value = d.duration;
         document.getElementById('inpDiscount').value = d.discount;
         document.getElementById('inpAdvance').value = d.advance;
@@ -5636,6 +6085,34 @@
           return smartMatchInvoice(item, q);
         });
 
+        /* [MOD-119] Quick Financial Summary Bar separated by currency */
+        const finSumEl = document.getElementById('ledgerFinSummary');
+        if (finSumEl) {
+          const totalsByCur = {};
+          db.completed.forEach(inv => {
+            const p = payCache.get(inv.uid) || calcInvoicePaymentState(inv);
+            if (!p.fin.hasPrices) return;
+            const c = inv.currency || '$';
+            if (!totalsByCur[c]) totalsByCur[c] = { net: 0, paid: 0, rem: 0 };
+            totalsByCur[c].net = round2(totalsByCur[c].net + p.fin.net);
+            totalsByCur[c].paid = round2(totalsByCur[c].paid + Math.min(p.fin.net, p.totalPaid));
+            totalsByCur[c].rem = round2(totalsByCur[c].rem + p.currentRemaining);
+          });
+          const curs = Object.keys(totalsByCur);
+          if (!curs.length) {
+            finSumEl.innerHTML = '';
+          } else {
+            finSumEl.innerHTML = curs.map(c => {
+              const t = totalsByCur[c];
+              return `<div class="fin-summary-bar">
+                <div class="fin-sum-card"><span>الإجمالي (${c})</span><strong class="ltr-iso">${fmtMoney(t.net, c)}</strong></div>
+                <div class="fin-sum-card paid"><span>المقبوض</span><strong class="ltr-iso">${fmtMoney(t.paid, c)}</strong></div>
+                <div class="fin-sum-card rem"><span>المتبقي</span><strong class="ltr-iso">${fmtMoney(t.rem, c)}</strong></div>
+              </div>`;
+            }).join('');
+          }
+        }
+
         const cEl = document.getElementById('completedListEl');
         cEl.innerHTML = filtered.length ? '' : '<p style="text-align:center; color:var(--muted); padding:26px 0; font-weight:700;">لا توجد فواتير مكتملة بعد.</p>';
 
@@ -5674,6 +6151,12 @@
               ${(!pay.isFullyPaid && fin.hasPrices && pay.currentRemaining > 0) ? `<button type="button" class="btn btn-ok" data-pay-rec="1" style="min-height:36px; font-size:13px;">+ إصدار وصل تسديد</button>` : ''}
               ${pay.linkedReceipts.length ? `<button type="button" class="btn btn-light" data-show-recs="1" style="min-height:36px; font-size:13px;">عرض الوصولات (${pay.linkedReceipts.length})</button>` : ''}
             </div>` : ''}
+            <!-- [MOD-119] Duplicate Invoice, Customer Statement & Quick WhatsApp -->
+            <div class="btn-grid ${inv.phone ? 'cols-3' : ''}" style="margin-top:2px;">
+              <button type="button" class="btn btn-light" data-dup="1" style="min-height:34px; font-size:12.5px;">تكرار كجديدة</button>
+              <button type="button" class="btn btn-light" data-stmt="1" style="min-height:34px; font-size:12.5px;">كشف حساب</button>
+              ${inv.phone ? `<button type="button" class="btn btn-wa" data-wa="1" style="min-height:34px; font-size:12.5px;">واتساب</button>` : ''}
+            </div>
           `;
           card.querySelector('[data-view]').addEventListener('click', () => {
             editingCompletedUid = null;
@@ -5715,6 +6198,36 @@
               toast('تم نقل الفاتورة إلى المحذوفات (تُحفظ 30 يوماً)');
             });
           });
+          /* [MOD-119] Duplicate, Statement & WhatsApp handlers */
+          card.querySelector('[data-dup]').addEventListener('click', () => {
+            editingCompletedUid = null;
+            viewingCompletedUid = null;
+            resumedSuspendedUid = null;
+            returnToWin = null;
+            const clone = JSON.parse(JSON.stringify(inv));
+            delete clone.uid; delete clone.completedAt; delete clone.editHistory;
+            clone.serial = db.settings.nextSerial || 1;
+            clone.date = new Date().toISOString().slice(0, 10);
+            clone.advance = '';
+            db.draft = clone;
+            expandedItemId = db.draft.items[0]?.id || null;
+            syncEditModeBanner();
+            openSubWindow('winInvoice', { resetScroll: true });
+            setInvoiceTab('editor');
+            playFeedback('tap');
+            toast(`تم نسخ الأصناف إلى فاتورة جديدة ${fmtSerial(clone.serial)}`);
+          });
+          card.querySelector('[data-stmt]').addEventListener('click', () => {
+            openCustomerStatement(inv.customer || 'زبون غير محدد');
+          });
+          const waBtn = card.querySelector('[data-wa]');
+          if (waBtn) {
+            waBtn.addEventListener('click', () => {
+              const pNum = normalizeWaPhone(inv.phone);
+              const msg = `السلام عليكم ${inv.customer || ''}\nشركة البياتي للمسابح — فاتورة رقم ${fmtSerial(inv.serial)}\nالصافي: ${fin.hasPrices ? fmtMoney(fin.net, inv.currency) : '—'}\nالمتبقي: ${fin.hasPrices ? fmtMoney(pay.currentRemaining, inv.currency) : '—'}`;
+              window.open(`https://wa.me/${pNum}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+            });
+          }
           const payBtn = card.querySelector('[data-pay-rec]');
           if (payBtn) payBtn.addEventListener('click', () => openIssueReceiptModal(inv.uid));
           const showRecBtn = card.querySelector('[data-show-recs]');
@@ -6293,6 +6806,15 @@
         document.querySelectorAll('#settingsReceiptTplSwitch button').forEach(b => {
           b.classList.toggle('active', b.dataset.recTpl === curRecTpl);
         });
+        const fbOn = db.settings.feedbackEnabled !== false;
+        document.querySelectorAll('#settingsFeedbackSwitch button').forEach(b => {
+          b.classList.toggle('active', (b.dataset.fbVal === 'on') === fbOn);
+        });
+        const pinTxt = document.getElementById('pinStatusText');
+        const btnPin = document.getElementById('btnManagePin');
+        const hasPin = !!(db.settings.pinCode && String(db.settings.pinCode).length === 4);
+        if (pinTxt) pinTxt.textContent = hasPin ? 'مفعّل — يُطلب الرمز عند فتح التطبيق' : 'غير مفعّل — حماية اختيارية عند فتح التطبيق';
+        if (btnPin) btnPin.textContent = hasPin ? 'تعديل / إلغاء' : 'إعداد رمز';
         syncBackupFolderUI();
       }
 
@@ -6459,6 +6981,8 @@
         document.getElementById('recSumTotal').textContent = fmtMoney(pay.fin.net, inv.currency);
         document.getElementById('recSumPaid').textContent = fmtMoney(pay.totalPaid, inv.currency);
         document.getElementById('recSumRem').textContent = fmtMoney(pay.currentRemaining, inv.currency);
+        const rph = document.getElementById('inpRecPhone');
+        if (rph) rph.value = inv.phone || '';
         updateReceiptAfterBar();
       }
 
@@ -6470,6 +6994,15 @@
         const validAmt = Number.isFinite(amt) && amt > 0 ? round2(amt) : 0;
         const after = round2(Math.max(0, pay.currentRemaining - validAmt));
         const bar = document.getElementById('recAfterBar');
+        const recTaf = document.getElementById('recTafqeetBox');
+        if (recTaf) {
+          if (validAmt > 0 && validAmt <= pay.currentRemaining + 0.005) {
+            recTaf.textContent = tafqeetAr(validAmt, inv.currency);
+            recTaf.style.display = '';
+          } else {
+            recTaf.style.display = 'none';
+          }
+        }
         const valEl = document.getElementById('recAfterVal');
         if (validAmt > pay.currentRemaining + 0.005) {
           bar.classList.remove('full');
@@ -6616,8 +7149,22 @@
           wmSrc ? loadImgCached(wmSrc, 'wordmark') : null
         ]);
 
+        const tafqeetTxt = tafqeetAr(rec.amount, rec.currency);
+
+        /* [MOD-116] Crisp font-shrinking line drawer (prevents Arabic horizontal squishing/distortion) */
+        const drawFitText = (text, x, y, maxW, maxF, minF, weight = '800', family = '"Zain", sans-serif') => {
+          const s = String(text || '—');
+          let f = maxF;
+          ctx.font = `${weight} ${f}px ${family}`;
+          while (f > minF && ctx.measureText(s).width > maxW) {
+            f -= 1.5;
+            ctx.font = `${weight} ${f}px ${family}`;
+          }
+          ctx.fillText(s, x, y);
+        };
+
         // =========================================================================
-        // [MOD-105] TEMPLATE 2 ("سند تنفيذي"): GENUINELY DIFFERENT SPLIT-SIDEBAR LAYOUT
+        // [MOD-105, MOD-116 & MOD-117] TEMPLATE 2 ("سند تنفيذي"): SPLIT-SIDEBAR LAYOUT
         // =========================================================================
         if (!isClassicWhite) {
           // Warm ivory executive paper
@@ -6747,17 +7294,15 @@
           ctx.beginPath(); ctx.roundRect(mainX, 206, mainW, 156, 20); ctx.fill(); ctx.stroke();
           ctx.textAlign = 'right';
           ctx.fillStyle = '#9A3412';
-          ctx.font = '800 28px "Zain", sans-serif';
-          ctx.fillText('المبلغ المستلم بموجب هذا السند', mainR - 36, 272);
-          ctx.fillStyle = '#C2410C';
-          ctx.font = '700 22px "Zain", sans-serif';
-          ctx.fillText('تم قيد المبلغ تلقائياً على حساب الفاتورة المذكورة', mainR - 36, 316);
+          ctx.font = '800 27px "Zain", sans-serif';
+          ctx.fillText('المبلغ المستلم بموجب هذا السند', mainR - 36, 258);
+          ctx.fillStyle = '#7C2D12';
+          drawFitText(tafqeetTxt, mainR - 36, 306, mainW - 420, 23, 15, '800');
           ctx.textAlign = 'left';
           ctx.fillStyle = '#0F172A';
-          ctx.font = '900 66px Arial, "Zain", sans-serif';
-          ctx.fillText(fmtMoney(rec.amount, rec.currency), mainX + 36, 306);
+          drawFitText(fmtMoney(rec.amount, rec.currency), mainX + 36, 298, 370, 62, 32, '900', 'Arial, "Zain", sans-serif');
 
-          // Customer & Notes Structured Underlined Rows (No heavy outer box)
+          // Customer & Notes Structured Underlined Rows (No horizontal squishing)
           const rowY1 = 418;
           const halfW = (mainW - 36) / 2;
           const drawUnderlineField = (rx, ry, rw, label, value) => {
@@ -6766,8 +7311,7 @@
             ctx.font = '700 23px "Zain", sans-serif';
             ctx.fillText(label, rx + rw, ry);
             ctx.fillStyle = '#0F172A';
-            ctx.font = '800 34px "Zain", sans-serif';
-            ctx.fillText(value || '—', rx + rw, ry + 48, rw - 10);
+            drawFitText(value || '—', rx + rw, ry + 48, rw - 14, 34, 18, '800');
             ctx.strokeStyle = '#CBD5E1';
             ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(rx, ry + 68); ctx.lineTo(rx + rw, ry + 68); ctx.stroke();
@@ -6788,15 +7332,14 @@
             const kx = mainR - (idx + 1) * kpiW - idx * gap;
             ctx.fillStyle = k.bg;
             ctx.strokeStyle = k.bd;
-            ctx.lineWidth = 2.6;
-            ctx.beginPath(); ctx.roundRect(kx, kpiY, kpiW, kpiH, 18); ctx.fill(); ctx.stroke();
+            ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.roundRect(kx, kpiY, kpiW, kpiH, 16); ctx.fill(); ctx.stroke();
             ctx.textAlign = 'center';
             ctx.fillStyle = '#475569';
-            ctx.font = '700 23px "Zain", sans-serif';
+            ctx.font = '700 22px "Zain", sans-serif';
             ctx.fillText(k.t, kx + kpiW / 2, kpiY + 50);
             ctx.fillStyle = k.vc;
-            ctx.font = '900 38px Arial, "Zain", sans-serif';
-            ctx.fillText(k.v, kx + kpiW / 2, kpiY + 118, kpiW - 24);
+            drawFitText(k.v, kx + kpiW / 2, kpiY + 118, kpiW - 28, 38, 20, '900', 'Arial, "Zain", sans-serif');
           });
 
           // Signature Boxes at Bottom of Main Canvas
@@ -6895,42 +7438,7 @@
           ctx.fillStyle = '#000000';
           ctx.font = '800 31px Arial, "Zain", sans-serif';
           ctx.fillText(fmtReceiptSerial(rec.receiptSerial), 281, 199);
-        } else {
-          // [MOD-100] Template 2 (Modern Dark): Executive Navy Header + Orange Band
-          ctx.fillStyle = '#0F172A';
-          ctx.fillRect(44, 44, W - 88, 198);
-          ctx.fillStyle = '#F37021';
-          ctx.fillRect(44, 242, W - 88, 10);
-
-          if (embImg) ctx.drawImage(embImg, W - 208, 72, 134, 134);
-          if (wmImg) {
-            const wh = 62, ww = (wmImg.width / wmImg.height) * wh;
-            ctx.drawImage(wmImg, W - 230 - ww, 76, ww, wh);
-          }
-          ctx.direction = 'rtl';
-          ctx.textAlign = 'right';
-          ctx.fillStyle = '#F8FAFC';
-          ctx.font = '800 31px "Zain", sans-serif';
-          ctx.fillText('شركة البياتي لتجارة واستيراد المسابح المحدودة', W - 230, 178);
-          ctx.fillStyle = '#FDBA74';
-          ctx.font = '700 23px "Zain", sans-serif';
-          ctx.fillText('الوكيل الحصري لشركة SANPOL — فرع العراق', W - 230, 214);
-
-          ctx.fillStyle = 'rgba(243, 112, 33, 0.16)';
-          ctx.strokeStyle = '#F37021';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.roundRect(76, 68, 410, 150, 18); ctx.fill(); ctx.stroke();
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = '800 38px "Zain", sans-serif';
-          ctx.fillText('وصل قبض / تسديد', 281, 122);
-          ctx.fillStyle = '#FDBA74';
-          ctx.font = '700 20px Arial, sans-serif';
-          ctx.fillText('PAYMENT RECEIPT VOUCHER', 281, 156);
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = '800 31px Arial, "Zain", sans-serif';
-          ctx.fillText(fmtReceiptSerial(rec.receiptSerial), 281, 199);
-        }
+        } /* [MOD-116] Removed unreachable legacy dark-header branch */
 
         // Top Metadata Strip (Linked Invoice | Payment Date | Payment Method)
         const stripY = 278, stripH = 82;
@@ -6985,8 +7493,7 @@
           ctx.font = '700 24px "Zain", sans-serif';
           ctx.fillText(dr[0], W - 114, ry - 18);
           ctx.fillStyle = '#0F172A';
-          ctx.font = '800 32px "Zain", sans-serif';
-          ctx.fillText(dr[1], W - 114, ry + 28, rightW - 68);
+          drawFitText(dr[1], W - 114, ry + 28, rightW - 72, 32, 17, '800');
         });
 
         // Left Top Card: Highlighted Received Amount
@@ -6996,11 +7503,12 @@
         ctx.beginPath(); ctx.roundRect(leftX, bodyY, leftW, 182, 18); ctx.fill(); ctx.stroke();
         ctx.textAlign = 'center';
         ctx.fillStyle = '#047857';
-        ctx.font = '700 26px "Zain", sans-serif';
-        ctx.fillText('المبلغ المستلم بموجب هذا الوصل', leftX + leftW / 2, bodyY + 52);
+        ctx.font = '700 24px "Zain", sans-serif';
+        ctx.fillText('المبلغ المستلم بموجب هذا الوصل', leftX + leftW / 2, bodyY + 42);
         ctx.fillStyle = '#065F46';
-        ctx.font = '800 62px Arial, "Zain", sans-serif';
-        ctx.fillText(fmtMoney(rec.amount, rec.currency), leftX + leftW / 2, bodyY + 138);
+        drawFitText(fmtMoney(rec.amount, rec.currency), leftX + leftW / 2, bodyY + 114, leftW - 44, 58, 30, '800', 'Arial, "Zain", sans-serif');
+        ctx.fillStyle = '#047857';
+        drawFitText(tafqeetTxt, leftX + leftW / 2, bodyY + 158, leftW - 36, 21, 14, '800');
 
         // Left Bottom Card: Financial Reconciliation Table
         const recFinY = bodyY + 204;
@@ -7022,8 +7530,7 @@
           ctx.fillText(rf.lbl, leftX + leftW - 22, fy + 35);
           ctx.textAlign = 'left';
           ctx.fillStyle = rf.col;
-          ctx.font = `800 ${rf.bold ? 32 : 28}px Arial, "Zain", sans-serif`;
-          ctx.fillText(rf.val, leftX + 24, fy + 35);
+          drawFitText(rf.val, leftX + 24, fy + 35, leftW - 265, rf.bold ? 30 : 27, 17, '800', 'Arial, "Zain", sans-serif');
         });
         ctx.textBaseline = 'alphabetic';
 
@@ -7088,6 +7595,46 @@
           openSubWindow('winReceipt', { resetScroll: true });
         }
       }
+
+      /* === [MOD-119 START] WhatsApp Phone Normalizer & Customer Statement === */
+      let lastStatementText = '';
+      function normalizeWaPhone(raw) {
+        let d = normNum(raw || '').replace(/\D/g, '');
+        if (d.startsWith('00')) d = d.slice(2);
+        if (d.startsWith('07') && d.length === 11) d = '964' + d.slice(1);
+        return d;
+      }
+      function openCustomerStatement(customerName) {
+        const key = normSearchAr(customerName);
+        const invs = (db.completed || []).filter(inv => normSearchAr(inv.customer || 'زبون غير محدد') === key);
+        const recs = (db.receipts || []).filter(r => normSearchAr(r.customer || 'زبون غير محدد') === key);
+        const cur = (invs[0] && invs[0].currency) || '$';
+        let totNet = 0, totPaid = 0, totRem = 0;
+        invs.forEach(inv => {
+          const p = calcInvoicePaymentState(inv);
+          if (!p.fin.hasPrices) return;
+          totNet = round2(totNet + p.fin.net);
+          totPaid = round2(totPaid + Math.min(p.fin.net, p.totalPaid));
+          totRem = round2(totRem + p.currentRemaining);
+        });
+        document.getElementById('stmtTitle').textContent = `كشف حساب: ${customerName}`;
+        document.getElementById('stmtSummaryBar').innerHTML = `
+          <div class="fin-sum-card"><span>الفواتير (${invs.length})</span><strong class="ltr-iso">${fmtMoney(totNet, cur)}</strong></div>
+          <div class="fin-sum-card paid"><span>المقبوض</span><strong class="ltr-iso">${fmtMoney(totPaid, cur)}</strong></div>
+          <div class="fin-sum-card rem"><span>المتبقي</span><strong class="ltr-iso">${fmtMoney(totRem, cur)}</strong></div>`;
+        const rowsHtml = [];
+        invs.forEach(inv => {
+          const p = calcInvoicePaymentState(inv);
+          rowsHtml.push(`<div class="stmt-row"><div><strong>فاتورة ${fmtSerial(inv.serial)}</strong><div style="font-size:11.5px; color:var(--muted);">${fmtDate(inv.date) || '—'}</div></div><div class="ltr-iso" style="text-align:left;"><div>الصافي: <strong>${p.fin.hasPrices ? fmtMoney(p.fin.net, inv.currency) : '—'}</strong></div><div style="font-size:11.5px; color:${p.isFullyPaid ? 'var(--ok)' : 'var(--accent)'};">المتبقي: ${p.fin.hasPrices ? fmtMoney(p.currentRemaining, inv.currency) : '—'}</div></div></div>`);
+        });
+        recs.forEach(r => {
+          rowsHtml.push(`<div class="stmt-row"><div><strong style="color:var(--ok);">وصل ${fmtReceiptSerial(r.receiptSerial)}</strong><div style="font-size:11.5px; color:var(--muted);">${fmtDate(r.date) || '—'} • ${esc(r.method || 'نقداً')}</div></div><strong class="ltr-iso" style="color:var(--ok);">+ ${fmtMoney(r.amount, r.currency)}</strong></div>`);
+        });
+        document.getElementById('stmtRows').innerHTML = rowsHtml.join('') || '<p style="text-align:center; color:var(--muted);">لا توجد حركات مسجلة.</p>';
+        lastStatementText = `كشف حساب — شركة البياتي للمسابح\nالزبون: ${customerName}\nعدد الفواتير: ${invs.length}\nالإجمالي: ${fmtMoney(totNet, cur)}\nالمقبوض: ${fmtMoney(totPaid, cur)}\nالمتبقي: ${fmtMoney(totRem, cur)}${totRem > 0 ? '\n(' + tafqeetAr(totRem, cur) + ')' : ' (مسددة بالكامل)'}`;
+        document.getElementById('stmtModal').classList.add('open');
+      }
+      /* === [MOD-119 END] === */
 
       function bindEvents() {
         buildWheels();
@@ -7290,7 +7837,7 @@
             invoiceUid: inv.uid,
             invoiceSerial: inv.serial,
             customer: inv.customer || 'زبون غير محدد',
-            phone: inv.phone || '',
+            phone: ((document.getElementById('inpRecPhone') && document.getElementById('inpRecPhone').value) || inv.phone || '').trim(),
             currency: inv.currency || '$',
             date: recDraftDate || new Date().toISOString().slice(0, 10),
             amount: cleanAmt,
@@ -7303,11 +7850,12 @@
             createdAt: Date.now()
           };
           if (!Array.isArray(db.receipts)) db.receipts = [];
+          if (rec.phone && !inv.phone) inv.phone = rec.phone;
           db.receipts.unshift(rec);
           db.settings.nextReceiptSerial = serial + 1;
           persistAllLayers();
-          // Stay in #winReceipt and switch straight to preview
           renderLedger();
+          playFeedback('success');
           toast(`تم إصدار وصل التسديد ${fmtReceiptSerial(rec.receiptSerial)} بنجاح`);
           await openReceiptPreviewModal(rec);
         });
@@ -7437,7 +7985,7 @@
           waveTimer1 = setTimeout(() => {
             applyTheme(nextMode, db.settings.themeStyle);
             persistAllLayers();
-          }, 150);
+          }, 260);
           waveTimer2 = setTimeout(() => {
             wave.classList.remove('to-light', 'to-dark');
           }, 980);
@@ -7560,6 +8108,12 @@
             resumedSuspendedUid = null;
           }
 
+          const checkFin = calcTotals(db.draft);
+          if (checkFin.advExceedsNet) {
+            playFeedback('warn');
+            toast('تنبيه: الدفعة المقدمة تتجاوز صافي قيمة الفاتورة — يرجى مراجعتها');
+            return;
+          }
           const snap = JSON.parse(JSON.stringify(db.draft));
           snap.uid = 'cmp_' + Date.now();
           snap.completedAt = new Date().toISOString();
@@ -7570,6 +8124,7 @@
           resetEditorClean();
           persistAllLayers();
           renderHomeStats();
+          playFeedback('success');
           toast(`تم اعتماد الفاتورة ${fmtSerial(snap.serial)} وتفريغ الحقول تلقائياً`);
         });
 
@@ -7730,6 +8285,97 @@
           toast(hasShare ? 'المشاركة والطباعة جاهزتان على هذا الجهاز' : 'الطباعة وحفظ الصور جاهزان');
         });
 
+
+        // [MOD-116] Customer phone live binding
+        const inpPh = document.getElementById('inpPhone');
+        if (inpPh) {
+          inpPh.addEventListener('input', e => {
+            db.draft.phone = e.target.value;
+            persistAllLayers();
+          });
+        }
+
+        // [MOD-113] Sound & Haptics toggle in Settings
+        document.querySelectorAll('#settingsFeedbackSwitch button').forEach(b => {
+          b.addEventListener('click', () => {
+            db.settings.feedbackEnabled = (b.dataset.fbVal === 'on');
+            persistAllLayers();
+            syncSettingsUI();
+            if (db.settings.feedbackEnabled) playFeedback('tap');
+            toast(db.settings.feedbackEnabled ? 'تم تفعيل المؤثرات الصوتية والاهتزاز' : 'تم كتم المؤثرات الصوتية والاهتزاز');
+          });
+        });
+
+        // [MOD-119] Customer Statement modal controls
+        document.getElementById('btnCloseStmt').addEventListener('click', () => document.getElementById('stmtModal').classList.remove('open'));
+        document.getElementById('btnCloseStmt2').addEventListener('click', () => document.getElementById('stmtModal').classList.remove('open'));
+        document.getElementById('stmtModal').addEventListener('click', e => { if (e.target.id === 'stmtModal') e.target.classList.remove('open'); });
+        document.getElementById('btnShareStmt').addEventListener('click', async () => {
+          if (!lastStatementText) return;
+          try {
+            if (navigator.share) { await navigator.share({ title: 'كشف حساب — البياتي للمسابح', text: lastStatementText }); return; }
+          } catch (e) {}
+          try { await navigator.clipboard.writeText(lastStatementText); toast('تم نسخ كشف الحساب للمشاركة'); }
+          catch (e) { toast('تعذر مشاركة كشف الحساب'); }
+        });
+
+        // [MOD-119] PIN Setup & Lock Pad handlers
+        document.getElementById('btnManagePin').addEventListener('click', () => {
+          const hasPin = !!(db.settings.pinCode && String(db.settings.pinCode).length === 4);
+          document.getElementById('inpNewPin').value = '';
+          document.getElementById('btnDisablePin').style.display = hasPin ? '' : 'none';
+          document.getElementById('pinSetupModal').classList.add('open');
+        });
+        document.getElementById('btnClosePinSetup').addEventListener('click', () => document.getElementById('pinSetupModal').classList.remove('open'));
+        document.getElementById('pinSetupModal').addEventListener('click', e => { if (e.target.id === 'pinSetupModal') e.target.classList.remove('open'); });
+        document.getElementById('btnSavePin').addEventListener('click', () => {
+          const pin = normNum(document.getElementById('inpNewPin').value).replace(/\D/g, '');
+          if (pin.length !== 4) { playFeedback('warn'); toast('يرجى إدخال 4 أرقام صحيحة'); return; }
+          db.settings.pinCode = pin;
+          persistAllLayers();
+          syncSettingsUI();
+          document.getElementById('pinSetupModal').classList.remove('open');
+          playFeedback('success');
+          toast('تم تفعيل قفل التطبيق برمز PIN بنجاح');
+        });
+        document.getElementById('btnDisablePin').addEventListener('click', () => {
+          db.settings.pinCode = '';
+          persistAllLayers();
+          syncSettingsUI();
+          document.getElementById('pinSetupModal').classList.remove('open');
+          playFeedback('tap');
+          toast('تم إلغاء قفل رمز PIN');
+        });
+        let pinBuf = '';
+        const updatePinDots = () => {
+          document.querySelectorAll('#pinDots .pin-dot').forEach((d, idx) => d.classList.toggle('filled', idx < pinBuf.length));
+        };
+        document.querySelectorAll('#pinPad .pin-key').forEach(k => {
+          k.addEventListener('click', () => {
+            const v = k.dataset.pk;
+            if (v === 'clear') { pinBuf = ''; updatePinDots(); return; }
+            if (v === 'back') { pinBuf = pinBuf.slice(0, -1); updatePinDots(); return; }
+            if (pinBuf.length >= 4) return;
+            pinBuf += v;
+            playFeedback('tap');
+            updatePinDots();
+            if (pinBuf.length === 4) {
+              if (pinBuf === String(db.settings.pinCode)) {
+                pinBuf = '';
+                updatePinDots();
+                const ov = document.getElementById('pinLockOverlay');
+                ov.classList.remove('open');
+                ov.setAttribute('aria-hidden', 'true');
+                playFeedback('success');
+              } else {
+                playFeedback('warn');
+                document.getElementById('pinPromptMsg').textContent = 'الرمز غير صحيح، حاول مرة أخرى';
+                setTimeout(() => { pinBuf = ''; updatePinDots(); }, 260);
+              }
+            }
+          });
+        });
+
         // Confirm modal
         document.getElementById('cfCancel').addEventListener('click', () => { document.getElementById('confirmModal').classList.remove('open'); pendingConfirm = null; });
         document.getElementById('cfOk').addEventListener('click', () => {
@@ -7784,16 +8430,28 @@
         }, 620);
       }
       // Failsafe: Splash screen can NEVER stay stuck even if any async storage call stalls
+      const bootStartTs = Date.now();
       setTimeout(dismissAppSplash, 2150);
 
       (async function boot() {
         try { await hydrateFromTripleVault(); } catch (e) {}
         try { bindEvents(); } catch (e) {}
         try { applyTheme(db.settings.theme); } catch (e) {}
-        try { updateHomeClock(); setInterval(updateHomeClock, 250); } catch (e) {}
+        /* [MOD-113] 1000ms efficient Home clock interval */
+        try { updateHomeClock(true); setInterval(updateHomeClock, 1000); } catch (e) {}
         try { renderHomeStats(); } catch (e) {}
         try { updateHomeBackupBadge(); } catch (e) {}
         try { syncDraftToUI(); } catch (e) {}
+        /* [MOD-119] Show PIN Lock Overlay on launch if PIN is enabled */
+        try {
+          if (db.settings && db.settings.pinCode && String(db.settings.pinCode).length === 4) {
+            const ov = document.getElementById('pinLockOverlay');
+            if (ov) { ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); }
+          }
+        } catch (e) {}
+        /* [MOD-113] Fast splash dismiss once ready (750ms smooth minimum) */
+        const elapsed = Date.now() - bootStartTs;
+        setTimeout(dismissAppSplash, Math.max(0, 750 - elapsed));
         setTimeout(pushNavGuard, 300);
       })();
     })();
