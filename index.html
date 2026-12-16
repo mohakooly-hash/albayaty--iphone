@@ -5550,7 +5550,7 @@
       padding: 5px;
       border-radius: 12px;
       border: 1px solid #E2E8F0;
-      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14), 0 4px 10px rgba(15, 23, 42, 0.08);
+      /* [MOD-149 START] Shadow-free clean photo frame */ box-shadow: none !important; /* [MOD-149 END] */
       position: relative;
       z-index: 3;
     }
@@ -5730,6 +5730,19 @@
       box-shadow: 0 8px 18px rgba(243, 112, 33, 0.12);
     }
     .q-ed-ftr { background: #FFFBF7; border-top: 2px solid #F37021; padding: 9px 24px; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; flex-shrink: 0; }
+    /* === [MOD-150 START] Magazine Ocean Blue-Teal Gradient Theme === */
+    .q-mag-page[data-qtpl="editorial_ocean"] .q-ed-top { background: linear-gradient(90deg, #0F172A 0%, #0369A1 52%, #0EA5E9 100%); }
+    .q-mag-page[data-qtpl="editorial_ocean"] .q-ed-hdr { background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%); border-bottom-color: #0284C7; }
+    .q-mag-page[data-qtpl="editorial_ocean"] .q-ed-side { background: linear-gradient(180deg, #F0F9FF 0%, #F8FAFC 100%); border-color: #BAE6FD; box-shadow: none; }
+    .q-mag-page[data-qtpl="editorial_ocean"] .q-ed-ledger-row { border-bottom-color: #BAE6FD; }
+    .q-mag-page[data-qtpl="editorial_ocean"] .q-ed-price-box { border-color: #0284C7; box-shadow: none; }
+    .q-mag-page[data-qtpl="editorial_ocean"] .q-ed-ftr { background: #F0F9FF; border-top-color: #0284C7; }
+    .q-mag-page[data-qtpl="editorial_ocean"] .q-ed-spread .q-sec-title::before,
+    .q-mag-page[data-qtpl="editorial_ocean"] .q-sec-title::before { background: #0284C7; }
+    .q-mag-page[data-qtpl="editorial_ocean"] .q-bnum { background: #0284C7; border-radius: 50%; }
+    .q-mag-page[data-qtpl="editorial_ocean"] .q-bok { background: #E0F2FE; border-color: #0284C7; color: #0369A1; }
+    /* === [MOD-150 END] === */
+
     .q-ed-spread .q-sec-title::before { background: #F37021; border-radius: 3px; }
     .q-ed-spread .q-bnum { background: #F37021; border-radius: 50%; }
     .q-ed-spread .q-bok { background: #FFF3EB; border-color: #F37021; color: #C2410C; }
@@ -5957,7 +5970,7 @@
     <!-- [MOD-89] Tiny Orange Last Backup Date Tag (Bottom-Right) -->
     <div class="home-backup-badge" id="homeBackupBadge" dir="rtl" aria-hidden="true">آخر نسخة: لا يوجد</div>
     <!-- [MOD-85] Tiny Orange Version & Copyright Tag (Bottom-Left) -->
-    <div class="home-ver-badge" dir="ltr" aria-hidden="true">v11.5</div>
+    <div class="home-ver-badge" dir="ltr" aria-hidden="true">v11.7</div>
   </div>
 
   <!-- ==================== SUB-WINDOW 1: INVOICE EDITOR & A4 PREVIEW ==================== -->
@@ -6518,9 +6531,11 @@
               <p>اختيار التصميم المعتمد لعروض الأسعار الرسمية والطباعة</p>
             </div>
             <div class="q-tpl-switcher" id="settingsQuoteTplSwitch" style="margin-bottom:0;">
-              <button type="button" class="active" data-qtpl-val="swiss">السويسري</button>
-              <button type="button" data-qtpl-val="editorial">المجلة</button>
-              <button type="button" data-qtpl-val="executive">التنفيذي</button>
+              <!-- === [MOD-150 START] Magazine Dual-Gradient + Swiss Switcher === -->
+              <button type="button" class="active" data-qtpl-val="editorial">المجلة (كهرماني)</button>
+              <button type="button" data-qtpl-val="editorial_ocean">المجلة (بحري)</button>
+              <button type="button" data-qtpl-val="swiss">السويسري</button>
+              <!-- === [MOD-150 END] === -->
             </div>
           </div>
           <!-- === [MOD-145 END] === -->
@@ -6701,7 +6716,7 @@
       </div>
 
       <!-- رقم إصدار التطبيق — أسفل يسار النافذة -->
-      <div class="vs-app-version" id="vsAppVersion">v11.5</div>
+      <div class="vs-app-version" id="vsAppVersion">v11.7</div>
     </section>
   </div>
   <!-- ==================== [MOD-121.3 END] ==================== -->
@@ -7164,10 +7179,18 @@
                 <input type="text" inputmode="decimal" id="qDimH" class="inp ltr-iso" placeholder="1.40" />
               </div>
             </div>
-            <div class="field" style="margin-top:8px;">
-              <label for="qQtyInput">الكمية</label>
-              <input type="text" id="qQtyInput" class="inp" placeholder="مسبح واحد (1)" />
+            <!-- === [MOD-152 START] Manual Pool System Type Field === -->
+            <div class="grid-2" style="margin-top:8px;">
+              <div class="field">
+                <label for="qSystemTypeInput">النظام</label>
+                <input type="text" id="qSystemTypeInput" class="inp" placeholder="مثال: سكيمر (Skimmer) أو أوفر فلو (Overflow)" />
+              </div>
+              <div class="field">
+                <label for="qQtyInput">الكمية</label>
+                <input type="text" id="qQtyInput" class="inp" placeholder="مسبح واحد (1)" />
+              </div>
             </div>
+            <!-- === [MOD-152 END] === -->
             <div class="grid-2" style="margin-top:8px;">
               <div class="field">
                 <label>العملة</label>
@@ -7214,6 +7237,12 @@
               <label for="qIncludesInput">يشمل العرض وتفاصيل التنصيب المجاني (كل سطر بند مستقل)</label>
               <textarea id="qIncludesInput" class="inp" rows="5"></textarea>
             </div>
+            <!-- === [MOD-151 START] Manual Numbered System Details Field === -->
+            <div class="field" style="margin-top:8px;">
+              <label for="qSystemDetailsInput">تفاصيل المنظومة (تُدرج يدوياً — كل سطر بند مستقل يُرقّم تلقائياً)</label>
+              <textarea id="qSystemDetailsInput" class="inp" rows="4" placeholder="أدخل تفاصيل المنظومة سطراً بسطر (مثال: مضخة تدوير أوروبية، فلتر رملي عالي الكفاءة، لوحة تحكم كهربائية، إنارة LED)..."></textarea>
+            </div>
+            <!-- === [MOD-151 END] === -->
             <div class="field" style="margin-top:8px;">
               <label for="qSiteReqsInput">متطلبات الموقع على الجهة المستفيدة (كل سطر بند مستقل)</label>
               <textarea id="qSiteReqsInput" class="inp" rows="4"></textarea>
@@ -7255,9 +7284,11 @@
             </div>
             <!-- === [MOD-145 START] Live 3-Template Switcher Inside Quote Preview === -->
             <div class="q-tpl-switcher" id="quotePreviewTplSwitch">
-              <button type="button" class="active" data-qtpl-val="swiss">السويسري</button>
-              <button type="button" data-qtpl-val="editorial">المجلة</button>
-              <button type="button" data-qtpl-val="executive">التنفيذي</button>
+              <!-- === [MOD-150 START] Magazine Dual-Gradient + Swiss Switcher === -->
+              <button type="button" class="active" data-qtpl-val="editorial">المجلة (كهرماني)</button>
+              <button type="button" data-qtpl-val="editorial_ocean">المجلة (بحري)</button>
+              <button type="button" data-qtpl-val="swiss">السويسري</button>
+              <!-- === [MOD-150 END] === -->
             </div>
             <!-- === [MOD-145 END] === -->
             <div class="btn-grid">
@@ -7644,7 +7675,7 @@
           if (db.settings.theme === 'glass') { db.settings.theme = 'dark'; db.settings.themeStyle = 'glass'; }
           if (!db.settings.themeStyle || db.settings.themeStyle === 'gold') db.settings.themeStyle = 'classic';
           if (!db.settings.receiptTemplate) db.settings.receiptTemplate = 'classic';
-        if (!db.settings.quoteTemplate) db.settings.quoteTemplate = 'swiss';
+        /* [MOD-150] */ if (!db.settings.quoteTemplate) db.settings.quoteTemplate = 'editorial';
         try { syncQuoteTemplateUI(); } catch (_) {}
         if (!db.settings.invoiceTemplate) db.settings.invoiceTemplate = 'executive';
           // [MOD-60] Always start with a clean empty form (no draft persistence)
@@ -10588,7 +10619,7 @@
 
       /* === [MOD-121.3 START] VELOQ Support Modal Controller === */
     const VELOQ_SUPPORT_CONFIG = {
-      appVersion: 'v11.5',
+      appVersion: 'v11.7',
       fields: [
         {
           id: 'whatsapp',
@@ -11755,6 +11786,7 @@
           dimW: '',
           dimH: '',
           dims: '',
+          /* [MOD-152] */ systemType: '',
           qty: 'مسبح واحد (1)',
           currency: db.settings.currency || '$',
           price: '',
@@ -11768,6 +11800,7 @@
             'ربط وتجهيز منظومة الفلترة والتشغيل الكاملة للمسبح.',
             'فحص وتشغيل المنظومة بالكامل وتسليم المسبح مثبتاً ومدفوناً وجاهزاً للتشغيل.'
           ],
+          /* [MOD-151] */ systemDetails: [],
           siteReqs: [
             'توفير حفارة لأعمال الحفر وتجهيز الحفرة في موقع العمل.',
             'توفير رافعة (كرين) لإنزال المسبح وتثبيته.',
@@ -12125,10 +12158,12 @@
         setVal('qDimL', quoteDraft.dimL !== undefined ? quoteDraft.dimL : _pDims.L);
         setVal('qDimW', quoteDraft.dimW !== undefined ? quoteDraft.dimW : _pDims.W);
         setVal('qDimH', quoteDraft.dimH !== undefined ? quoteDraft.dimH : _pDims.H);
+        /* [MOD-152] */ setVal('qSystemTypeInput', quoteDraft.systemType || '');
         setVal('qQtyInput', quoteDraft.qty);
         setVal('qPriceInput', quoteDraft.price);
         setVal('qSpecsInput', quoteDraft.specs);
         setVal('qIncludesInput', (quoteDraft.includes || []).join('\n'));
+        /* [MOD-151] */ setVal('qSystemDetailsInput', (quoteDraft.systemDetails || []).join('\n'));
         setVal('qSiteReqsInput', (quoteDraft.siteReqs || []).join('\n'));
         setVal('qTermsInput', (quoteDraft.terms || []).join('\n'));
         setVal('qProviderInput', quoteDraft.provider);
@@ -12156,6 +12191,7 @@
         quoteDraft.dimW = val('qDimW');
         quoteDraft.dimH = val('qDimH');
         quoteDraft.dims = formatQuoteDimsLWH(quoteDraft.dimL, quoteDraft.dimW, quoteDraft.dimH, quoteDraft.dims);
+        /* [MOD-152] */ quoteDraft.systemType = val('qSystemTypeInput');
         quoteDraft.qty = val('qQtyInput');
         quoteDraft.price = val('qPriceInput');
         quoteDraft.specs = val('qSpecsInput');
@@ -12165,6 +12201,7 @@
         quoteDraft.sanpolFinish = val('qSanpolFinish');
         quoteDraft.advantages = splitLines('qAdvantagesInput');
         quoteDraft.includes = splitLines('qIncludesInput');
+        /* [MOD-151] */ quoteDraft.systemDetails = splitLines('qSystemDetailsInput');
         quoteDraft.siteReqs = splitLines('qSiteReqsInput');
         quoteDraft.terms = splitLines('qTermsInput');
         quoteDraft.provider = val('qProviderInput');
@@ -12221,12 +12258,14 @@
       /* === [MOD-137 END] === */
 
       /* === [MOD-147 & MOD-148 START] 3 Structurally Distinct Quotation Templates (السويسري | المجلة | التنفيذي) + Floating Photos + Prominent Fields === */
+      /* === [MOD-150 START] Magazine Default + Dual Gradient Resolver === */
       function getQuoteTemplate() {
         const t = db && db.settings && db.settings.quoteTemplate;
-        if (t === 'editorial' || t === 'classic') return 'editorial';
-        if (t === 'executive' || t === 'royal') return 'executive';
-        return 'swiss';
+        if (t === 'swiss') return 'swiss';
+        if (t === 'editorial_ocean' || t === 'executive' || t === 'royal') return 'editorial_ocean';
+        return 'editorial';
       }
+      /* === [MOD-150 END] === */
 
       function syncQuoteTemplateUI() {
         const tpl = getQuoteTemplate();
@@ -12251,6 +12290,7 @@
         const extraPhotos = q.photos && q.photos.length > 1 ? q.photos.slice(1, 4) : [];
         const advItems = (q.advantages || []).slice(0, 6);
         const incItems = (q.includes || []).slice(0, 6);
+        /* [MOD-151] */ const sysItems = (q.systemDetails || []).slice(0, 10);
         const siteItems = (q.siteReqs || []).slice(0, 6);
         const termItems = (q.terms || []).slice(0, 8);
         const galColsClass = extraPhotos.length === 1 ? 'cols-1' : (extraPhotos.length === 2 ? 'cols-2' : '');
@@ -12268,14 +12308,38 @@
 
         let page1Inner = '', page2Inner = '';
 
-        if (tpl === 'editorial') {
-          // ==================== TEMPLATE 2: المجلة (Asymmetric 2-Column Editorial Spread) ====================
+        if (tpl === 'editorial' || tpl === 'editorial_ocean') {
+          /* === [MOD-150 & MOD-151 START] Magazine Layout in 2 Distinct Color Gradients + System Details === */
+          const isOcean = (tpl === 'editorial_ocean');
+          const pal = isOcean ? {
+            accent: '#0284C7',
+            accentDark: '#0369A1',
+            accentSoft: '#E0F2FE',
+            border: '#BAE6FD',
+            borderStrong: '#7DD3FC',
+            sideBg: '#F0F9FF',
+            hdrBg: '#F0F9FF',
+            badgeBg: '#E0F2FE',
+            heroGrad: 'linear-gradient(135deg,#F0F9FF 0%,#FFFFFF 100%)',
+            pageCls: 'tpl-editorial-ocean'
+          } : {
+            accent: '#F37021',
+            accentDark: '#C2410C',
+            accentSoft: '#FFF3EB',
+            border: '#FED7AA',
+            borderStrong: '#FDBA74',
+            sideBg: '#FFFBF5',
+            hdrBg: '#FFFBF7',
+            badgeBg: '#FFF3EB',
+            heroGrad: 'linear-gradient(135deg,#FFF7ED 0%,#FFFFFF 100%)',
+            pageCls: 'tpl-editorial'
+          };
           page1Inner = `
             ${wmSvg}
             <div class="q-ed-top"></div>
             <div class="q-ed-hdr">
               <div style="display:flex; align-items:center; gap:11px;">
-                ${emblemSrc ? `<div style="width:46px; height:46px; border-radius:10px; background:#fff; border:1.5px solid #FDBA74; padding:4px; display:flex; align-items:center; justify-content:center;"><img src="${emblemSrc}" style="width:100%; height:100%; object-fit:contain;" alt="" /></div>` : ''}
+                ${emblemSrc ? `<div style="width:46px; height:46px; border-radius:10px; background:#fff; border:1.5px solid ${pal.borderStrong}; padding:4px; display:flex; align-items:center; justify-content:center;"><img src="${emblemSrc}" style="width:100%; height:100%; object-fit:contain;" alt="" /></div>` : ''}
                 <div>
                   ${wordmarkSrc ? `<img src="${wordmarkSrc}" style="height:24px; display:block;" alt="" />` : '<strong style="font-size:21px;">شركة البياتي للمسابح</strong>'}
                   <div style="font-size:11.5px; font-weight:800; color:#475569;">الوكيل الحصري لشركة SANPOL التركية في العراق</div>
@@ -12283,8 +12347,8 @@
               </div>
               <div style="display:flex; align-items:center; gap:10px;">
                 ${sanpolSrc ? `<img src="${sanpolSrc}" style="height:18px; width:auto;" alt="SANPOL" />` : ''}
-                <div style="text-align:left; border-right:2px solid #F37021; padding-right:10px;">
-                  <div style="font-size:12px; font-weight:900; color:#C2410C;">مجلة عرض السعر الرسمي</div>
+                <div style="text-align:left; border-right:2px solid ${pal.accent}; padding-right:10px;">
+                  <div style="font-size:12px; font-weight:900; color:${pal.accentDark};">مجلة عرض السعر الرسمي</div>
                   <div class="ltr-iso" style="font-size:14.5px; font-weight:900; color:#0F172A;">${esc(q.serial || 'Q-0001')}</div>
                   <div class="ltr-iso" style="font-size:11px; font-weight:800; color:#475569;">${esc(q.date ? fmtDate(q.date) : '—')}${q.time ? ' | ' + esc(q.time) : ''}</div>
                 </div>
@@ -12301,12 +12365,12 @@
                           <div style="font-size:19px; font-weight:900;">${esc(q.model || 'مسبح فايبر كلاس')}</div>
                           ${heroPhoto.caption ? `<div style="font-size:12px; font-weight:700; color:#F1F5F9;">${esc(heroPhoto.caption)}</div>` : ''}
                         </div>
-                        <span style="background:#F37021; color:#fff; font-size:11px; font-weight:900; padding:3px 10px; border-radius:999px;">${esc(q.origin || 'SANPOL')}</span>
+                        <span style="background:${pal.accent}; color:#fff; font-size:11px; font-weight:900; padding:3px 10px; border-radius:999px;">${esc(q.origin || 'SANPOL')}</span>
                       </div>
                     </div>
                   </div>` : `
-                  <div class="q-float-photo" style="padding:14px 16px; background:linear-gradient(135deg,#FFF7ED 0%,#FFFFFF 100%); border-right:5px solid #F37021; flex-shrink:0;">
-                    <div style="font-size:10.5px; font-weight:900; color:#C2410C; letter-spacing:0.8px;">ALBAYATI ARCHITECTURAL EDITION</div>
+                  <div class="q-float-photo" style="padding:14px 16px; background:${pal.heroGrad}; border-right:5px solid ${pal.accent}; flex-shrink:0;">
+                    <div style="font-size:10.5px; font-weight:900; color:${pal.accentDark}; letter-spacing:0.8px;">ALBAYATI ARCHITECTURAL EDITION</div>
                     <div style="font-size:23px; font-weight:900; color:#0F172A; margin:2px 0;">${esc(q.model || 'مسبح فايبر كلاس')}</div>
                     <div style="font-size:12.5px; font-weight:800; color:#475569;">تصميم أوروبي متكامل وتنصيب هندسي مجاني بإشراف كادر شركة البياتي</div>
                   </div>`}
@@ -12327,14 +12391,15 @@
 
               <aside class="q-ed-side">
                 <div>
-                  <div style="font-size:10.5px; font-weight:900; color:#C2410C;">الجهة المستفيدة</div>
+                  <div style="font-size:10.5px; font-weight:900; color:${pal.accentDark};">الجهة المستفيدة</div>
                   <div style="font-size:17px; font-weight:900; color:#0F172A; line-height:1.25;">${esc(q.recipient || 'السادة المحترمين')}</div>
                   <div style="font-size:12px; font-weight:700; color:#334155; line-height:1.4; margin-top:3px;">${esc(q.intro || '')}</div>
                 </div>
 
-                <div style="background:#FFFFFF; border:1px solid #FED7AA; border-radius:9px; padding:7px 10px;">
+                <div style="background:#FFFFFF; border:1px solid ${pal.border}; border-radius:9px; padding:7px 10px;">
                   <div class="q-ed-ledger-row"><span class="q-adv-lbl">الموديل</span><strong style="font-size:13px; color:#0F172A;">${esc(q.model || '—')}</strong></div>
                   <div class="q-ed-ledger-row"><span class="q-adv-lbl">المنشأ</span><strong style="font-size:13px; color:#0F172A;">${esc(q.origin || '—')}</strong></div>
+                  ${q.systemType ? `<div class="q-ed-ledger-row"><span class="q-adv-lbl">النظام</span><strong style="font-size:13px; color:#0F172A;">${esc(q.systemType)}</strong></div>` : ''}
                   <div class="q-ed-ledger-row"><span class="q-adv-lbl">الأبعاد</span><strong class="ltr-iso" style="font-size:13px; color:#0F172A;">${esc(q.dims || '—')}</strong></div>
                   <div class="q-ed-ledger-row"><span class="q-adv-lbl">الكمية</span><strong style="font-size:13px; color:#0F172A;">${esc(q.qty || '—')}</strong></div>
                   ${q.province ? `<div class="q-ed-ledger-row"><span class="q-adv-lbl">المحافظة</span><strong style="font-size:13px; color:#0F172A;">${esc(q.province)}</strong></div>` : ''}
@@ -12342,8 +12407,8 @@
                 </div>
 
                 <div class="q-ed-price-box">
-                  <div style="font-size:11px; font-weight:900; color:#C2410C;">السعر الإجمالي مع التجهيز والتنصيب</div>
-                  <div class="ltr-iso" style="font-size:28px; font-weight:900; color:#C2410C; line-height:1.1; margin:3px 0;">${esc(priceFmt)}</div>
+                  <div style="font-size:11px; font-weight:900; color:${pal.accentDark};">السعر الإجمالي مع التجهيز والتنصيب</div>
+                  <div class="ltr-iso" style="font-size:28px; font-weight:900; color:${pal.accentDark}; line-height:1.1; margin:3px 0;">${esc(priceFmt)}</div>
                   ${priceWords ? `<div style="font-size:11.8px; font-weight:800; color:#0F172A; line-height:1.35; border-top:1px solid #FED7AA; padding-top:4px;">${esc(priceWords)}</div>` : ''}
                 </div>
 
@@ -12358,7 +12423,7 @@
             </div>
             <div class="q-ed-ftr">
               <div style="font-size:12px; font-weight:800; color:#334155;">صفحة 1 من 2 &nbsp;|&nbsp; المرجع: <span class="ltr-iso" style="color:#0F172A; font-weight:900;">${esc(q.serial || 'Q-0001')}</span></div>
-              <div style="font-size:11px; font-weight:900; color:#C2410C;">ALBAYATI FIBER POOLS • SANPOL IRAQ</div>
+              <div style="font-size:11px; font-weight:900; color:${pal.accentDark};">ALBAYATI FIBER POOLS • SANPOL IRAQ</div>
             </div>`;
 
           page2Inner = `
@@ -12372,7 +12437,7 @@
                   <div style="font-size:11.5px; font-weight:800; color:#475569;">${esc(q.recipient || 'السادة المحترمين')}${q.model ? ' • ' + esc(q.model) : ''}</div>
                 </div>
               </div>
-              <span style="background:#FFF3EB; border:1.5px solid #F37021; color:#C2410C; font-size:12px; font-weight:900; padding:3px 12px; border-radius:999px;">صفحة 2 من 2</span>
+              <span style="background:#FFF3EB; border:1.5px solid #F37021; color:${pal.accentDark}; font-size:12px; font-weight:900; padding:3px 12px; border-radius:999px;">صفحة 2 من 2</span>
             </div>
             <div class="q-sw-body" style="padding:13px 24px;">
               ${extraPhotos.length ? `
@@ -12382,11 +12447,20 @@
                   ${extraPhotos.map(ph => `<div class="q-float-photo"><div class="q-float-photo-inner" style="height:142px;"><img src="${ph.dataUrl}" alt="" /></div>${ph.caption ? `<div class="q-gal-cap">${esc(ph.caption)}</div>` : ''}</div>`).join('')}
                 </div>
               </div>` : ''}
+              ${sysItems.length ? `
+              <!-- === [MOD-153 START] Unified Magazine Identity for System Details === -->
+              <div class="q-adv-field" style="background:${pal.sideBg}; border-color:${pal.border};">
+                <div class="q-sec-head" style="border-bottom-color:${pal.border};"><h4 class="q-sec-title">تفاصيل المنظومة</h4><span class="q-sec-en">SYSTEM DETAILS</span></div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                  ${sysItems.map((it, i) => `<div class="q-check-row" style="background:#fff; border-color:${pal.border};"><span class="q-bnum" style="background:${pal.accent}; border-radius:50%;">${i + 1}</span><span>${esc(it)}</span></div>`).join('')}
+                </div>
+              </div>
+              <!-- === [MOD-153 END] === -->` : ''}
               <div style="display:grid; grid-template-columns:1fr 1.25fr; gap:12px; flex:1;">
-                <div class="q-adv-field" style="background:#FFFBF5; border-color:#FED7AA;">
+                <div class="q-adv-field" style="background:${pal.sideBg}; border-color:${pal.border};">
                   <div class="q-sec-head"><h4 class="q-sec-title">متطلبات الموقع</h4><span class="q-sec-en">SITE</span></div>
                   <div style="display:flex; flex-direction:column; gap:6px;">
-                    ${siteItems.map((r, i) => `<div class="q-check-row" style="background:#fff; border-color:#FED7AA;"><span class="q-bnum" style="background:#F37021;">${i + 1}</span><span>${esc(r)}</span></div>`).join('')}
+                    ${siteItems.map((r, i) => `<div class="q-check-row" style="background:#fff; border-color:${pal.border};"><span class="q-bnum" style="background:${pal.accent};">${i + 1}</span><span>${esc(r)}</span></div>`).join('')}
                   </div>
                 </div>
                 <div class="q-adv-field" style="display:flex; flex-direction:column;">
@@ -12403,135 +12477,11 @@
               <div>
                 <div style="font-size:15px; font-weight:900; color:#0F172A;">${esc(q.provider || 'شركة البياتي لتجارة واستيراد المسابح المحدودة')}</div>
                 <div style="font-size:13px; font-weight:800; color:#334155;">المالك / المفوّض: ${esc(q.owner || '')}</div>
-                <div class="ltr-iso" style="font-size:13.5px; font-weight:900; color:#C2410C;">${esc(q.providerPhones || '')}</div>
+                <div class="ltr-iso" style="font-size:13.5px; font-weight:900; color:${pal.accentDark};">${esc(q.providerPhones || '')}</div>
               </div>
               <div class="q-sign-box">التوقيع والاعتماد الرسمي</div>
             </div>`;
-        } else if (tpl === 'executive') {
-          // ==================== TEMPLATE 3: التنفيذي (Centered Formal Corporate Dossier) ====================
-          page1Inner = `
-            ${wmSvg}
-            <div class="q-ex-top"></div>
-            <div class="q-ex-hdr">
-              <div style="display:flex; align-items:center; justify-content:center; gap:12px;">
-                ${emblemSrc ? `<div style="width:48px; height:48px; border-radius:50%; background:#FFFDF7; border:2px solid #C8A25A; padding:5px; display:flex; align-items:center; justify-content:center;"><img src="${emblemSrc}" style="width:100%; height:100%; object-fit:contain;" alt="" /></div>` : ''}
-                <div style="text-align:right;">
-                  ${wordmarkSrc ? `<img src="${wordmarkSrc}" style="height:24px; display:block;" alt="" />` : '<strong style="font-size:21px;">شركة البياتي للمسابح</strong>'}
-                  <div style="font-size:11.5px; font-weight:800; color:#78520D;">شركة البياتي لتجارة واستيراد المسابح المحدودة — الوكيل الحصري لـ SANPOL</div>
-                </div>
-                ${sanpolSrc ? `<img src="${sanpolSrc}" style="height:18px; width:auto; margin-right:6px;" alt="SANPOL" />` : ''}
-              </div>
-              <div style="font-size:16px; font-weight:900; color:#0F172A; letter-spacing:0.3px;">وثيقة عرض سعر فني ومالي رسمي — OFFICIAL QUOTATION</div>
-              <div class="q-ex-meta-ribbon">
-                <span class="ltr-iso">المرجع: ${esc(q.serial || 'Q-0001')}</span>
-                <span class="ltr-iso">التاريخ: ${esc(q.date ? fmtDate(q.date) : '—')}${q.time ? ' — ' + esc(q.time) : ''}</span>
-                ${q.province ? `<span>المحافظة: ${esc(q.province)}</span>` : ''}
-                ${q.validity ? `<span>الصلاحية: ${esc(q.validity)}</span>` : ''}
-              </div>
-            </div>
-            <div class="q-ex-body">
-              <div class="q-adv-field" style="background:#FFFDF7; border-color:#DFC99B; border-right:5px solid #B8860B;">
-                <div style="font-size:17.5px; font-weight:900; color:#0F172A;">إلى: ${esc(q.recipient || 'السادة المحترمين')}</div>
-                <div style="font-size:13px; font-weight:800; color:#334155; line-height:1.42; margin-top:2px;">${esc(q.intro || '')}</div>
-              </div>
-
-              ${heroPhoto ? `
-              <div class="q-float-photo" style="height:178px; flex-shrink:0; border-color:#DFC99B;">
-                <div class="q-float-photo-inner">
-                  <img src="${heroPhoto.dataUrl}" alt="${esc(q.model || '')}" />
-                  <div class="q-float-caption">
-                    <div style="font-size:18px; font-weight:900;">${esc(q.model || 'مسبح فايبر كلاس')}</div>
-                    <span style="background:#B8860B; color:#fff; font-size:11.5px; font-weight:900; padding:3px 11px; border-radius:999px;">${esc(q.origin || 'SANPOL')}</span>
-                  </div>
-                </div>
-              </div>` : ''}
-
-              <table class="q-ex-table">
-                <thead>
-                  <tr><th>اسم / موديل المسبح</th><th>الصنف / المنشأ</th><th>الأبعاد القياسية</th><th>الكمية</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>${esc(q.model || '—')}</td>
-                    <td>${esc(q.origin || '—')}</td>
-                    <td class="ltr-iso">${esc(q.dims || '—')}</td>
-                    <td>${esc(q.qty || '—')}</td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <div class="q-ex-price-banner">
-                <div>
-                  <div style="font-size:11.5px; font-weight:900; color:#78520D;">القيمة الإجمالية المعتمدة مع التجهيز والتنصيب المجاني</div>
-                  ${priceWords ? `<div style="font-size:13.5px; font-weight:900; color:#0F172A; margin-top:2px;">${esc(priceWords)}</div>` : ''}
-                </div>
-                <div class="ltr-iso" style="font-size:31px; font-weight:900; color:#8C4A08; white-space:nowrap;">${esc(priceFmt)}</div>
-              </div>
-
-              <div class="q-adv-field" style="border-color:#DFC99B;">
-                <div class="q-sec-head" style="border-bottom-color:#EFE3C8;"><h4 class="q-sec-title">المواصفات الفنية للمسبح</h4><span class="q-sec-en">SPECIFICATIONS</span></div>
-                <p style="margin:0; font-size:13.2px; font-weight:800; line-height:1.45; color:#1E293B;">${esc(q.specs || '—')}</p>
-              </div>
-
-              ${advItems.length ? `
-              <div class="q-adv-field" style="border-color:#DFC99B;">
-                <div class="q-sec-head" style="border-bottom-color:#EFE3C8;"><h4 class="q-sec-title">المزايا التصنيعية لمسابح شانبول التركية</h4><span class="q-sec-en">ADVANTAGES</span></div>
-                <div class="q-check-grid">${advItems.map((it, i) => `<div class="q-check-row" style="background:#FFFDF8; border-color:#E7D7B6;"><span class="q-bnum">${i + 1}</span><span>${esc(it)}</span></div>`).join('')}</div>
-              </div>` : ''}
-
-              ${incItems.length ? `
-              <div class="q-adv-field" style="border-color:#DFC99B;">
-                <div class="q-sec-head" style="border-bottom-color:#EFE3C8;"><h4 class="q-sec-title">يشمل العرض وتفاصيل التنصيب المجاني</h4><span class="q-sec-en">SCOPE</span></div>
-                <div class="q-check-grid">${incItems.map(it => `<div class="q-check-row" style="background:#FFFDF8; border-color:#E7D7B6;"><span class="q-bok">✓</span><span>${esc(it)}</span></div>`).join('')}</div>
-              </div>` : ''}
-            </div>
-            <div class="q-ex-ftr">
-              <div style="font-size:12px; font-weight:900; color:#78520D;">صفحة 1 من 2 &nbsp;|&nbsp; <span class="ltr-iso">${esc(q.serial || 'Q-0001')}</span></div>
-              <div style="font-size:11px; font-weight:900; color:#0F172A;">ALBAYATI FIBER POOLS • EXCLUSIVE SANPOL AGENT</div>
-            </div>`;
-
-          page2Inner = `
-            ${wmSvg}
-            <div class="q-ex-top"></div>
-            <div class="q-ex-hdr" style="padding:9px 26px;">
-              <div style="font-size:17px; font-weight:900; color:#0F172A;">التفاصيل التعاقدية ومتطلبات الموقع والاعتماد الرسمي</div>
-              <div class="q-ex-meta-ribbon">
-                <span>${esc(q.recipient || 'السادة المحترمين')}</span>
-                ${q.model ? `<span>${esc(q.model)}</span>` : ''}
-                <span class="ltr-iso">${esc(q.serial || 'Q-0001')} — صفحة 2 من 2</span>
-              </div>
-            </div>
-            <div class="q-ex-body">
-              ${extraPhotos.length ? `
-              <div class="q-adv-field" style="border-color:#DFC99B;">
-                <div class="q-sec-head" style="border-bottom-color:#EFE3C8;"><h4 class="q-sec-title">معرض صور المسبح</h4><span class="q-sec-en">GALLERY</span></div>
-                <div class="q-gal-grid ${galColsClass}">
-                  ${extraPhotos.map(ph => `<div class="q-float-photo" style="border-color:#DFC99B;"><div class="q-float-photo-inner" style="height:132px;"><img src="${ph.dataUrl}" alt="" /></div>${ph.caption ? `<div class="q-gal-cap">${esc(ph.caption)}</div>` : ''}</div>`).join('')}
-                </div>
-              </div>` : ''}
-              ${siteItems.length ? `
-              <div class="q-adv-field" style="border-color:#DFC99B;">
-                <div class="q-sec-head" style="border-bottom-color:#EFE3C8;"><h4 class="q-sec-title">متطلبات تهيئة الموقع (على الجهة المستفيدة)</h4><span class="q-sec-en">SITE READINESS</span></div>
-                <div class="q-check-grid">${siteItems.map((r, i) => `<div class="q-check-row" style="background:#FFFDF8; border-color:#E7D7B6;"><span class="q-bnum">${i + 1}</span><span>${esc(r)}</span></div>`).join('')}</div>
-              </div>` : ''}
-              ${termItems.length ? `
-              <div class="q-adv-field" style="border-color:#DFC99B; flex:1; display:flex; flex-direction:column;">
-                <div class="q-sec-head" style="border-bottom-color:#EFE3C8;"><h4 class="q-sec-title">الشروط والأحكام العامة وضمان الجودة</h4><span class="q-sec-en">TERMS &amp; WARRANTY</span></div>
-                <ol class="q-terms-ol">${termItems.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
-                <div class="q-warranty-strip" style="margin-top:auto; background:#FDF6E3; border-color:#C8A25A; border-right-color:#8C6214;">
-                  <strong style="color:#78520D;">ضمان الشركة المصنعة (SANPOL) المعتمد وفق أعلى معايير الجودة الأوروبية</strong>
-                  ${sanpolSrc ? `<img src="${sanpolSrc}" alt="SANPOL" />` : ''}
-                </div>
-              </div>` : ''}
-            </div>
-            <div class="q-ex-ftr" style="padding:12px 26px;">
-              <div>
-                <div style="font-size:15.5px; font-weight:900; color:#0F172A;">${esc(q.provider || 'شركة البياتي لتجارة واستيراد المسابح المحدودة')}</div>
-                <div style="font-size:13px; font-weight:800; color:#334155;">المالك / المفوّض بالتوقيع: ${esc(q.owner || '')}</div>
-                <div class="ltr-iso" style="font-size:13.5px; font-weight:900; color:#8C4A08;">${esc(q.providerPhones || '')}</div>
-              </div>
-              <div class="q-sign-box">التوقيع والاعتماد الرسمي</div>
-            </div>`;
+          /* === [MOD-150 & MOD-151 END] === */
         } else {
           // ==================== TEMPLATE 1: السويسري (Swiss Architectural Precision) ====================
           page1Inner = `
@@ -12585,9 +12535,10 @@
                 <span style="background:#FFFFFF; border:1.5px solid #1E3A5F; color:#1E3A5F; border-radius:4px; font-size:12px; font-weight:900; padding:4px 12px;">${esc(q.origin || 'SANPOL — تركيا')}</span>
               </div>`}
 
-              <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;">
+              <div style="display:grid; grid-template-columns:repeat(${q.systemType ? 5 : 4},1fr); gap:8px;">
                 <div class="q-adv-field" style="border-top:3.5px solid #2563EB; text-align:center; border-radius:4px;"><div class="q-adv-lbl">اسم / موديل المسبح</div><div class="q-adv-val">${esc(q.model || '—')}</div></div>
                 <div class="q-adv-field" style="border-top:3.5px solid #1E3A5F; text-align:center; border-radius:4px;"><div class="q-adv-lbl">الصنف / المنشأ</div><div class="q-adv-val">${esc(q.origin || '—')}</div></div>
+                ${q.systemType ? `<div class="q-adv-field" style="border-top:3.5px solid #2563EB; text-align:center; border-radius:4px;"><div class="q-adv-lbl">النظام</div><div class="q-adv-val">${esc(q.systemType)}</div></div>` : ''}
                 <div class="q-adv-field" style="border-top:3.5px solid #2563EB; text-align:center; border-radius:4px;"><div class="q-adv-lbl">الأبعاد القياسية</div><div class="q-adv-val ltr-iso">${esc(q.dims || '—')}</div></div>
                 <div class="q-adv-field" style="border-top:3.5px solid #1E3A5F; text-align:center; border-radius:4px;"><div class="q-adv-lbl">الكمية</div><div class="q-adv-val">${esc(q.qty || '—')}</div></div>
               </div>
@@ -12644,6 +12595,11 @@
                 </div>
               </div>` : ''}
               ${siteItems.length ? `
+              ${sysItems.length ? `
+              <div class="q-adv-field">
+                <div class="q-sec-head"><h4 class="q-sec-title">تفاصيل المنظومة</h4><span class="q-sec-en">SYSTEM DETAILS</span></div>
+                <div class="q-list-2col">${sysItems.map((it, i) => `<div class="q-li"><span class="q-bnum">${i + 1}</span><span>${esc(it)}</span></div>`).join('')}</div>
+              </div>` : ''}
               <div class="q-adv-field" style="border-radius:4px;">
                 <div class="q-sec-head"><h4 class="q-sec-title">متطلبات تهيئة الموقع (تُوفّر من قبل الجهة المستفيدة)</h4><span class="q-sec-en">SITE READINESS</span></div>
                 <div class="q-check-grid">${siteItems.map((r, i) => `<div class="q-check-row" style="border-radius:4px;"><span class="q-bnum">${i + 1}</span><span>${esc(r)}</span></div>`).join('')}</div>
@@ -12693,27 +12649,25 @@
         ctx.restore();
       }
 
+      /* === [MOD-149 START] Shadow-Free Crisp Photo Frame === */
       function drawFloatingPhoto(ctx, img, x, y, w, h, radius, borderCol) {
         ctx.save();
-        ctx.shadowColor = 'rgba(15, 23, 42, 0.18)';
-        ctx.shadowBlur = 32;
+        ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = 0;
         ctx.shadowOffsetX = 0;
-        ctx.shadowOffsetY = 14;
+        ctx.shadowOffsetY = 0;
         ctx.fillStyle = '#FFFFFF';
         roundRectPath(ctx, x, y, w, h, radius);
         ctx.fill();
-        ctx.restore();
-
-        ctx.save();
         ctx.strokeStyle = borderCol || '#CBD5E1';
         ctx.lineWidth = 2;
-        roundRectPath(ctx, x, y, w, h, radius);
         ctx.stroke();
         ctx.restore();
 
-        const pad = 10;
+        const pad = 8;
         drawImageCover(ctx, img, x + pad, y + pad, w - pad * 2, h - pad * 2, Math.max(4, radius - 4));
       }
+      /* === [MOD-149 END] === */
 
       function roundRectPath(ctx, x, y, w, h, r) {
         const rad = Math.min(r, w / 2, h / 2);
@@ -12779,6 +12733,7 @@
         const priceWords = (Number.isFinite(priceNum) && priceNum > 0) ? tafqeetAr(priceNum, q.currency) : '';
         const advItems = (q.advantages || []).slice(0, 6);
         const incItems = (q.includes || []).slice(0, 6);
+        /* [MOD-151] */ const sysItems = (q.systemDetails || []).slice(0, 10);
         const siteItems = (q.siteReqs || []).slice(0, 6);
         const termItems = (q.terms || []).slice(0, 8);
         const extras = loadedPhotos.slice(1, 4);
@@ -12890,17 +12845,43 @@
         const c2 = document.createElement('canvas'); c2.width = W; c2.height = H;
         const ctx2 = c2.getContext('2d');
 
-        if (tpl === 'editorial') {
-          // ==================== CANVAS TEMPLATE 2: المجلة (Asymmetric 2-Column Spread) ====================
-          drawBackdrop(ctx1, '#FFFFFF', 'rgba(243,112,33,0.28)', 'rgba(243,112,33,0.10)', false);
+        if (tpl === 'editorial' || tpl === 'editorial_ocean') {
+          /* === [MOD-150 & MOD-151 START] Canvas Magazine Dual-Gradient + System Details === */
+          const isOcean = (tpl === 'editorial_ocean');
+          const pal = isOcean ? {
+            outerFrame: 'rgba(2,132,199,0.28)',
+            innerFrame: 'rgba(2,132,199,0.10)',
+            grad0: '#0F172A', grad1: '#0369A1', grad2: '#0EA5E9',
+            hdrBg: '#F0F9FF',
+            accent: '#0284C7',
+            accentDark: '#0369A1',
+            accentSoft: '#E0F2FE',
+            border: '#BAE6FD',
+            borderStrong: '#7DD3FC',
+            sideBg: '#F0F9FF',
+            shadowTint: 'rgba(2,132,199,0.14)'
+          } : {
+            outerFrame: 'rgba(243,112,33,0.28)',
+            innerFrame: 'rgba(243,112,33,0.10)',
+            grad0: '#F37021', grad1: '#FB923C', grad2: '#0F172A',
+            hdrBg: '#FFFBF7',
+            accent: '#F37021',
+            accentDark: '#C2410C',
+            accentSoft: '#FFF3EB',
+            border: '#FED7AA',
+            borderStrong: '#FDBA74',
+            sideBg: '#FFFBF5',
+            shadowTint: 'rgba(243,112,33,0.14)'
+          };
+          drawBackdrop(ctx1, '#FFFFFF', pal.outerFrame, pal.innerFrame, false);
           const tg = ctx1.createLinearGradient(0, 0, W, 0);
-          tg.addColorStop(0, '#F37021'); tg.addColorStop(0.5, '#FB923C'); tg.addColorStop(1, '#0F172A');
+          tg.addColorStop(0, pal.grad0); tg.addColorStop(0.5, pal.grad1); tg.addColorStop(1, pal.grad2);
           ctx1.fillStyle = tg; ctx1.fillRect(0, 0, W, 12);
-          ctx1.fillStyle = '#FFFBF7'; ctx1.fillRect(0, 12, W, 174);
-          ctx1.fillStyle = '#F37021'; ctx1.fillRect(0, 186, W, 4);
+          ctx1.fillStyle = pal.hdrBg; ctx1.fillRect(0, 12, W, 174);
+          ctx1.fillStyle = pal.accent; ctx1.fillRect(0, 186, W, 4);
 
           if (emblemImg) {
-            ctx1.fillStyle = '#FFFFFF'; ctx1.strokeStyle = '#FDBA74'; ctx1.lineWidth = 2.4;
+            ctx1.fillStyle = '#FFFFFF'; ctx1.strokeStyle = pal.borderStrong; ctx1.lineWidth = 2.4;
             roundRectPath(ctx1, W - 148, 44, 94, 94, 18); ctx1.fill(); ctx1.stroke();
             const eh = 72, ew = eh * ((emblemImg.naturalWidth || 1) / (emblemImg.naturalHeight || 1));
             ctx1.drawImage(emblemImg, W - 148 + (94 - ew) / 2, 44 + (94 - eh) / 2, ew, eh);
@@ -12916,8 +12897,8 @@
             const sh = 34, sw = sh * ((sanpolImg.naturalWidth || 1) / (sanpolImg.naturalHeight || 1));
             ctx1.drawImage(sanpolImg, 440, 74, sw, sh);
           }
-          ctx1.fillStyle = '#F37021'; ctx1.fillRect(410, 44, 4, 108);
-          ctx1.direction = 'rtl'; ctx1.textAlign = 'left'; ctx1.fillStyle = '#C2410C'; ctx1.font = '900 23px Zain, sans-serif';
+          ctx1.fillStyle = pal.accent; ctx1.fillRect(410, 44, 4, 108);
+          ctx1.direction = 'rtl'; ctx1.textAlign = 'left'; ctx1.fillStyle = pal.accentDark; ctx1.font = '900 23px Zain, sans-serif';
           ctx1.fillText('مجلة عرض السعر الرسمي', 56, 74);
           ctx1.direction = 'ltr'; ctx1.textAlign = 'left'; ctx1.fillStyle = '#0F172A'; ctx1.font = '900 30px Zain, Arial, sans-serif';
           ctx1.fillText(q.serial || 'Q-0001', 56, 114);
@@ -12930,54 +12911,58 @@
 
           // LEFT EXECUTIVE SIDEBAR
           ctx1.save();
-          ctx1.fillStyle = '#FFFBF5'; ctx1.strokeStyle = '#FED7AA'; ctx1.lineWidth = 2.4;
+          ctx1.fillStyle = pal.sideBg; ctx1.strokeStyle = pal.border; ctx1.lineWidth = 2.4;
           roundRectPath(ctx1, sideX, spreadTop, sideW, spreadBot - spreadTop, 22); ctx1.fill(); ctx1.stroke();
           let sy = spreadTop + 38;
           ctx1.direction = 'rtl'; ctx1.textAlign = 'right';
-          ctx1.fillStyle = '#C2410C'; ctx1.font = '900 20px Zain, sans-serif';
+          ctx1.fillStyle = pal.accentDark; ctx1.font = '900 20px Zain, sans-serif';
           ctx1.fillText('الجهة المستفيدة', sideX + sideW - 26, sy); sy += 38;
           ctx1.fillStyle = '#0F172A'; ctx1.font = '900 31px Zain, sans-serif';
           sy = drawWrapRtl(ctx1, q.recipient || 'السادة المحترمين', sideX + sideW - 26, sy, sideW - 52, 36, 2) + 8;
           ctx1.fillStyle = '#334155'; ctx1.font = '700 21px Zain, sans-serif';
           sy = drawWrapRtl(ctx1, q.intro || '', sideX + sideW - 26, sy, sideW - 52, 27, 6) + 14;
 
-          // Vertical Spec Ledger
+          /* === [MOD-152 START] Vertical Spec Ledger with System Type === */
           const ledgerRows = [
-            ['الموديل', q.model || '—'], ['المنشأ', q.origin || '—'],
-            ['الأبعاد', q.dims || '—'], ['الكمية', q.qty || '—']
+            ['الموديل', q.model || '—'],
+            ['المنشأ', q.origin || '—']
           ];
+          if (q.systemType) ledgerRows.push(['النظام', q.systemType]);
+          ledgerRows.push(['الأبعاد', q.dims || '—'], ['الكمية', q.qty || '—']);
           if (q.province) ledgerRows.push(['المحافظة', q.province]);
           if (q.validity) ledgerRows.push(['الصلاحية', q.validity]);
-          const ledH = ledgerRows.length * 56 + 18;
-          ctx1.fillStyle = '#FFFFFF'; ctx1.strokeStyle = '#FED7AA'; ctx1.lineWidth = 2;
+          const rowStep = ledgerRows.length >= 7 ? 48 : 54;
+          const ledH = ledgerRows.length * rowStep + 16;
+          ctx1.fillStyle = '#FFFFFF'; ctx1.strokeStyle = pal.border; ctx1.lineWidth = 2;
           roundRectPath(ctx1, sideX + 20, sy, sideW - 40, ledH, 16); ctx1.fill(); ctx1.stroke();
-          let ly = sy + 42;
+          let ly = sy + Math.round(rowStep * 0.72);
           ledgerRows.forEach((row, idx) => {
             ctx1.direction = 'rtl'; ctx1.textAlign = 'right'; ctx1.fillStyle = '#64748B'; ctx1.font = '800 21px Zain, sans-serif';
             ctx1.fillText(row[0], sideX + sideW - 38, ly);
-            ctx1.textAlign = 'left'; ctx1.fillStyle = '#0F172A'; ctx1.font = '900 23px Zain, sans-serif';
+            ctx1.textAlign = 'left'; ctx1.fillStyle = '#0F172A'; ctx1.font = '900 22.5px Zain, sans-serif';
             ctx1.fillText(row[1], sideX + 38, ly, sideW - 190);
             if (idx < ledgerRows.length - 1) {
-              ctx1.strokeStyle = '#FED7AA'; ctx1.lineWidth = 1.4; ctx1.setLineDash([6, 5]);
-              ctx1.beginPath(); ctx1.moveTo(sideX + 36, ly + 16); ctx1.lineTo(sideX + sideW - 36, ly + 16); ctx1.stroke();
+              ctx1.strokeStyle = pal.border; ctx1.lineWidth = 1.4; ctx1.setLineDash([6, 5]);
+              ctx1.beginPath(); ctx1.moveTo(sideX + 36, ly + Math.round(rowStep * 0.27)); ctx1.lineTo(sideX + sideW - 36, ly + Math.round(rowStep * 0.27)); ctx1.stroke();
               ctx1.setLineDash([]);
             }
-            ly += 56;
+            ly += rowStep;
           });
-          sy += ledH + 22;
+          sy += ledH + 18;
+          /* === [MOD-152 END] === */
 
           // Elevated Price Card inside Sidebar
           const pbH = priceWords ? 200 : 140;
           ctx1.save();
-          ctx1.shadowColor = 'rgba(243,112,33,0.16)'; ctx1.shadowBlur = 24; ctx1.shadowOffsetY = 10;
+          ctx1.shadowColor = pal.shadowTint; ctx1.shadowBlur = 24; ctx1.shadowOffsetY = 10;
           ctx1.fillStyle = '#FFFFFF'; roundRectPath(ctx1, sideX + 20, sy, sideW - 40, pbH, 18); ctx1.fill();
           ctx1.restore();
-          ctx1.strokeStyle = '#F37021'; ctx1.lineWidth = 3;
+          ctx1.strokeStyle = pal.accent; ctx1.lineWidth = 3;
           roundRectPath(ctx1, sideX + 20, sy, sideW - 40, pbH, 18); ctx1.stroke();
           ctx1.direction = 'rtl'; ctx1.textAlign = 'center';
-          ctx1.fillStyle = '#C2410C'; ctx1.font = '900 21px Zain, sans-serif';
+          ctx1.fillStyle = pal.accentDark; ctx1.font = '900 21px Zain, sans-serif';
           ctx1.fillText('السعر الإجمالي مع التجهيز والتنصيب', sideX + sideW / 2, sy + 38);
-          ctx1.fillStyle = '#C2410C'; ctx1.font = '900 54px Zain, Arial, sans-serif';
+          ctx1.fillStyle = pal.accentDark; ctx1.font = '900 54px Zain, Arial, sans-serif';
           ctx1.fillText(priceFmt, sideX + sideW / 2, sy + 104, sideW - 70);
           if (priceWords) {
             ctx1.direction = 'rtl'; ctx1.textAlign = 'right';
@@ -12990,11 +12975,11 @@
           if (advItems.length && sy < spreadBot - 120) {
             ctx1.direction = 'rtl'; ctx1.textAlign = 'right'; ctx1.fillStyle = '#0F172A'; ctx1.font = '900 26px Zain, sans-serif';
             ctx1.fillText('المزايا التصنيعية', sideX + sideW - 26, sy);
-            ctx1.fillStyle = '#F37021'; ctx1.fillRect(sideX + 24, sy + 12, sideW - 48, 3);
+            ctx1.fillStyle = pal.accent; ctx1.fillRect(sideX + 24, sy + 12, sideW - 48, 3);
             sy += 44;
             for (let i = 0; i < advItems.length; i++) {
               if (sy > spreadBot - 60) break;
-              ctx1.fillStyle = '#F37021'; ctx1.beginPath(); ctx1.arc(sideX + sideW - 40, sy - 7, 14, 0, Math.PI * 2); ctx1.fill();
+              ctx1.fillStyle = pal.accent; ctx1.beginPath(); ctx1.arc(sideX + sideW - 40, sy - 7, 14, 0, Math.PI * 2); ctx1.fill();
               ctx1.fillStyle = '#FFFFFF'; ctx1.textAlign = 'center'; ctx1.font = '900 18px Zain, sans-serif';
               ctx1.fillText(String(i + 1), sideX + sideW - 40, sy - 1);
               ctx1.textAlign = 'right'; ctx1.fillStyle = '#1E293B'; ctx1.font = '800 22px Zain, sans-serif';
@@ -13007,7 +12992,7 @@
           let my = spreadTop;
           if (loadedPhotos.length > 0) {
             const hh = 470;
-            drawFloatingPhoto(ctx1, loadedPhotos[0].img, mainX, my, mainW, hh, 20, '#FDBA74');
+            drawFloatingPhoto(ctx1, loadedPhotos[0].img, mainX, my, mainW, hh, 20, pal.borderStrong);
             ctx1.save();
             roundRectPath(ctx1, mainX + 10, my + 10, mainW - 20, hh - 20, 14); ctx1.clip();
             const ov = ctx1.createLinearGradient(0, my + hh - 150, 0, my + hh - 10);
@@ -13022,13 +13007,13 @@
             ctx1.save();
             ctx1.shadowColor = 'rgba(15,23,42,0.10)'; ctx1.shadowBlur = 22; ctx1.shadowOffsetY = 8;
             const bg2 = ctx1.createLinearGradient(mainX, my, mainX + mainW, my + bh);
-            bg2.addColorStop(0, '#FFF7ED'); bg2.addColorStop(1, '#FFFFFF');
+            bg2.addColorStop(0, pal.accentSoft); bg2.addColorStop(1, '#FFFFFF');
             ctx1.fillStyle = bg2; roundRectPath(ctx1, mainX, my, mainW, bh, 20); ctx1.fill();
             ctx1.restore();
-            ctx1.strokeStyle = '#FED7AA'; ctx1.lineWidth = 2.2; roundRectPath(ctx1, mainX, my, mainW, bh, 20); ctx1.stroke();
-            ctx1.fillStyle = '#F37021'; roundRectPath(ctx1, mainX + mainW - 12, my + 12, 12, bh - 24, 6); ctx1.fill();
+            ctx1.strokeStyle = pal.border; ctx1.lineWidth = 2.2; roundRectPath(ctx1, mainX, my, mainW, bh, 20); ctx1.stroke();
+            ctx1.fillStyle = pal.accent; roundRectPath(ctx1, mainX + mainW - 12, my + 12, 12, bh - 24, 6); ctx1.fill();
             ctx1.direction = 'rtl'; ctx1.textAlign = 'right';
-            ctx1.fillStyle = '#C2410C'; ctx1.font = '900 20px Zain, Arial, sans-serif';
+            ctx1.fillStyle = pal.accentDark; ctx1.font = '900 20px Zain, Arial, sans-serif';
             ctx1.fillText('ALBAYATI ARCHITECTURAL EDITION', mainX + mainW - 36, my + 44);
             ctx1.fillStyle = '#0F172A'; ctx1.font = '900 40px Zain, sans-serif';
             ctx1.fillText(q.model || 'مسبح فايبر كلاس', mainX + mainW - 36, my + 102, mainW - 60);
@@ -13043,7 +13028,7 @@
           const spH = Math.max(200, 92 + spLines.length * 34);
           ctx1.fillStyle = '#FFFFFF'; ctx1.strokeStyle = '#CBD5E1'; ctx1.lineWidth = 2.2;
           roundRectPath(ctx1, mainX, my, mainW, spH, 18); ctx1.fill(); ctx1.stroke();
-          drawSecHdr(ctx1, 'المواصفات الفنية للمسبح', 'SPECS', mainX + 26, my + 40, mainW - 52, '#F37021', '#E2E8F0', 4);
+          drawSecHdr(ctx1, 'المواصفات الفنية للمسبح', 'SPECS', mainX + 26, my + 40, mainW - 52, pal.accent, '#E2E8F0', 4);
           ctx1.direction = 'rtl'; ctx1.textAlign = 'right'; ctx1.fillStyle = '#1E293B'; ctx1.font = '800 25px Zain, sans-serif';
           let sLy = my + 86; spLines.forEach(l => { ctx1.fillText(l, mainX + mainW - 28, sLy); sLy += 34; });
           my += spH + 22;
@@ -13053,13 +13038,13 @@
             const incH = spreadBot - my;
             ctx1.fillStyle = '#FFFFFF'; ctx1.strokeStyle = '#CBD5E1'; ctx1.lineWidth = 2.2;
             roundRectPath(ctx1, mainX, my, mainW, incH, 18); ctx1.fill(); ctx1.stroke();
-            drawSecHdr(ctx1, 'يشمل العرض وتفاصيل التنصيب المجاني', 'INCLUDED', mainX + 26, my + 40, mainW - 52, '#F37021', '#E2E8F0', 4);
+            drawSecHdr(ctx1, 'يشمل العرض وتفاصيل التنصيب المجاني', 'INCLUDED', mainX + 26, my + 40, mainW - 52, pal.accent, '#E2E8F0', 4);
             let iy = my + 84;
             for (let i = 0; i < incItems.length; i++) {
               if (iy > my + incH - 54) break;
-              ctx1.fillStyle = '#FFF3EB'; ctx1.strokeStyle = '#F37021'; ctx1.lineWidth = 2;
+              ctx1.fillStyle = pal.accentSoft; ctx1.strokeStyle = pal.accent; ctx1.lineWidth = 2;
               ctx1.beginPath(); ctx1.arc(mainX + mainW - 44, iy - 6, 15, 0, Math.PI * 2); ctx1.fill(); ctx1.stroke();
-              ctx1.fillStyle = '#C2410C'; ctx1.textAlign = 'center'; ctx1.font = '900 20px Zain, sans-serif';
+              ctx1.fillStyle = pal.accentDark; ctx1.textAlign = 'center'; ctx1.font = '900 20px Zain, sans-serif';
               ctx1.fillText('✓', mainX + mainW - 44, iy + 1);
               ctx1.direction = 'rtl'; ctx1.textAlign = 'right'; ctx1.fillStyle = '#0F172A'; ctx1.font = '800 24px Zain, sans-serif';
               iy = drawWrapRtl(ctx1, incItems[i], mainX + mainW - 72, iy, mainW - 104, 32, 3) + 18;
@@ -13067,26 +13052,26 @@
           }
 
           // Footer Page 1
-          ctx1.fillStyle = '#FFFBF7'; ctx1.fillRect(0, H - 76, W, 76);
-          ctx1.fillStyle = '#F37021'; ctx1.fillRect(0, H - 76, W, 3.5);
+          ctx1.fillStyle = pal.hdrBg; ctx1.fillRect(0, H - 76, W, 76);
+          ctx1.fillStyle = pal.accent; ctx1.fillRect(0, H - 76, W, 3.5);
           ctx1.direction = 'rtl'; ctx1.textAlign = 'right'; ctx1.fillStyle = '#0F172A'; ctx1.font = '800 23px Zain, sans-serif';
           ctx1.fillText(`صفحة 1 من 2   |   المرجع: ${q.serial || 'Q-0001'}`, W - 54, H - 28);
-          ctx1.direction = 'ltr'; ctx1.textAlign = 'left'; ctx1.fillStyle = '#C2410C'; ctx1.font = '900 20px Zain, Arial, sans-serif';
+          ctx1.direction = 'ltr'; ctx1.textAlign = 'left'; ctx1.fillStyle = pal.accentDark; ctx1.font = '900 20px Zain, Arial, sans-serif';
           ctx1.fillText('ALBAYATI FIBER POOLS • SANPOL IRAQ', 54, H - 29);
 
           // PAGE 2 — EDITORIAL 2-COLUMN SPREAD
-          drawBackdrop(ctx2, '#FFFFFF', 'rgba(243,112,33,0.28)', 'rgba(243,112,33,0.10)', false);
+          drawBackdrop(ctx2, '#FFFFFF', pal.outerFrame, pal.innerFrame, false);
           ctx2.fillStyle = tg; ctx2.fillRect(0, 0, W, 12);
-          ctx2.fillStyle = '#FFFBF7'; ctx2.fillRect(0, 12, W, 134);
-          ctx2.fillStyle = '#F37021'; ctx2.fillRect(0, 146, W, 4);
+          ctx2.fillStyle = pal.hdrBg; ctx2.fillRect(0, 12, W, 134);
+          ctx2.fillStyle = pal.accent; ctx2.fillRect(0, 146, W, 4);
           if (emblemImg) ctx2.drawImage(emblemImg, W - 126, 42, 70, 70);
           ctx2.direction = 'rtl'; ctx2.textAlign = 'right'; ctx2.fillStyle = '#0F172A'; ctx2.font = '900 34px Zain, sans-serif';
           ctx2.fillText('المعرض والشروط والالتزامات التعاقدية', W - 146, 82);
           ctx2.fillStyle = '#475569'; ctx2.font = '800 22px Zain, sans-serif';
           ctx2.fillText(`${q.recipient || 'السادة المحترمين'}${q.model ? ' • ' + q.model : ''}`, W - 146, 118);
-          ctx2.fillStyle = '#FFF3EB'; ctx2.strokeStyle = '#F37021'; ctx2.lineWidth = 2.4;
+          ctx2.fillStyle = pal.accentSoft; ctx2.strokeStyle = pal.accent; ctx2.lineWidth = 2.4;
           roundRectPath(ctx2, 52, 46, 210, 44, 22); ctx2.fill(); ctx2.stroke();
-          ctx2.textAlign = 'center'; ctx2.fillStyle = '#C2410C'; ctx2.font = '900 22px Zain, sans-serif';
+          ctx2.textAlign = 'center'; ctx2.fillStyle = pal.accentDark; ctx2.font = '900 22px Zain, sans-serif';
           ctx2.fillText('صفحة 2 من 2', 157, 76);
 
           let y2 = 186;
@@ -13094,7 +13079,7 @@
             const gGap = 24, gw = (W - 104 - gGap * (extras.length - 1)) / extras.length, gh = 290;
             extras.forEach((it, idx) => {
               const gx = W - 52 - gw * (idx + 1) - gGap * idx;
-              drawFloatingPhoto(ctx2, it.img, gx, y2, gw, gh, 18, '#FDBA74');
+              drawFloatingPhoto(ctx2, it.img, gx, y2, gw, gh, 18, pal.borderStrong);
               if (it.caption) {
                 ctx2.direction = 'rtl'; ctx2.textAlign = 'center'; ctx2.fillStyle = '#0F172A'; ctx2.font = '800 22px Zain, sans-serif';
                 ctx2.fillText(it.caption, gx + gw / 2, y2 + gh + 34, gw - 16);
@@ -13102,16 +13087,48 @@
             });
             y2 += gh + 62;
           }
+          /* === [MOD-153 START] Unified Magazine Identity for System Details (Exact Font, Size & Circular Badges) === */
+          if (sysItems.length) {
+            const sysColGap = 36, sysColW = (W - 152 - sysColGap) / 2;
+            ctx2.font = '800 23px Zain, sans-serif';
+            const sysWrapped = sysItems.map(it => wrapLinesRtl(ctx2, it, sysColW - 52, 3));
+            const sysRowHs = [];
+            for (let i = 0; i < sysItems.length; i += 2) {
+              const mx = Math.max(1, sysWrapped[i].length, (i + 1 < sysItems.length) ? sysWrapped[i + 1].length : 0);
+              sysRowHs.push(mx * 31 + 18);
+            }
+            const sysCardH = Math.min(H - 860 - y2, 86 + sysRowHs.reduce((a, b) => a + b, 0) + 12);
+            ctx2.fillStyle = pal.sideBg; ctx2.strokeStyle = pal.border; ctx2.lineWidth = 2.2;
+            roundRectPath(ctx2, 52, y2, W - 104, sysCardH, 20); ctx2.fill(); ctx2.stroke();
+            drawSecHdr(ctx2, 'تفاصيل المنظومة', 'SYSTEM DETAILS', 76, y2 + 40, W - 152, pal.accent, pal.border, 4);
+            let sy2 = y2 + 86;
+            for (let r = 0; r < sysRowHs.length; r++) {
+              if (sy2 + sysRowHs[r] > y2 + sysCardH - 4) break;
+              for (let c = 0; c < 2; c++) {
+                const idx = r * 2 + c;
+                if (idx >= sysItems.length) break;
+                const colRight = c === 0 ? (W - 76) : (76 + sysColW);
+                ctx2.fillStyle = pal.accent; ctx2.beginPath(); ctx2.arc(colRight - 15, sy2 - 6, 15, 0, Math.PI * 2); ctx2.fill();
+                ctx2.fillStyle = '#FFFFFF'; ctx2.textAlign = 'center'; ctx2.font = '900 18px Zain, sans-serif';
+                ctx2.fillText(String(idx + 1), colRight - 15, sy2);
+                ctx2.direction = 'rtl'; ctx2.textAlign = 'right'; ctx2.fillStyle = '#0F172A'; ctx2.font = '800 23px Zain, sans-serif';
+                sysWrapped[idx].forEach((ln, li) => ctx2.fillText(ln, colRight - 42, sy2 + li * 31));
+              }
+              sy2 += sysRowHs[r];
+            }
+            y2 += sysCardH + 22;
+          }
+          /* === [MOD-153 END] === */
           const p2End = H - 208;
           const leftW = 840, rightW = W - 104 - leftW - 24;
           // Right: Site Requirements
-          ctx2.fillStyle = '#FFFBF5'; ctx2.strokeStyle = '#FED7AA'; ctx2.lineWidth = 2.2;
+          ctx2.fillStyle = pal.sideBg; ctx2.strokeStyle = pal.border; ctx2.lineWidth = 2.2;
           roundRectPath(ctx2, 52 + leftW + 24, y2, rightW, p2End - y2, 20); ctx2.fill(); ctx2.stroke();
-          drawSecHdr(ctx2, 'متطلبات الموقع', 'SITE', 52 + leftW + 48, y2 + 40, rightW - 48, '#F37021', '#FED7AA', 4);
+          drawSecHdr(ctx2, 'متطلبات الموقع', 'SITE', 52 + leftW + 48, y2 + 40, rightW - 48, pal.accent, pal.border, 4);
           let ry = y2 + 86;
           siteItems.forEach((r, i) => {
             if (ry > p2End - 60) return;
-            ctx2.fillStyle = '#F37021'; ctx2.beginPath(); ctx2.arc(W - 86, ry - 6, 15, 0, Math.PI * 2); ctx2.fill();
+            ctx2.fillStyle = pal.accent; ctx2.beginPath(); ctx2.arc(W - 86, ry - 6, 15, 0, Math.PI * 2); ctx2.fill();
             ctx2.fillStyle = '#FFFFFF'; ctx2.textAlign = 'center'; ctx2.font = '900 18px Zain, sans-serif';
             ctx2.fillText(String(i + 1), W - 86, ry);
             ctx2.direction = 'rtl'; ctx2.textAlign = 'right'; ctx2.fillStyle = '#0F172A'; ctx2.font = '800 23px Zain, sans-serif';
@@ -13120,7 +13137,7 @@
           // Left: Terms + Warranty
           ctx2.fillStyle = '#FFFFFF'; ctx2.strokeStyle = '#CBD5E1'; ctx2.lineWidth = 2.2;
           roundRectPath(ctx2, 52, y2, leftW, p2End - y2, 20); ctx2.fill(); ctx2.stroke();
-          drawSecHdr(ctx2, 'الشروط والأحكام العامة', 'TERMS', 76, y2 + 40, leftW - 48, '#F37021', '#E2E8F0', 4);
+          drawSecHdr(ctx2, 'الشروط والأحكام العامة', 'TERMS', 76, y2 + 40, leftW - 48, pal.accent, '#E2E8F0', 4);
           let ty = y2 + 86;
           ctx2.direction = 'rtl'; ctx2.textAlign = 'right'; ctx2.fillStyle = '#0F172A'; ctx2.font = '800 24px Zain, sans-serif';
           termItems.forEach((t, i) => {
@@ -13128,192 +13145,14 @@
             ty = drawWrapRtl(ctx2, `${i + 1}. ${t}`, 52 + leftW - 28, ty, leftW - 56, 33, 3) + 12;
           });
           const wbY = p2End - 78;
-          ctx2.fillStyle = '#FFF7ED'; ctx2.strokeStyle = '#FDBA74'; ctx2.lineWidth = 2;
+          ctx2.fillStyle = pal.accentSoft; ctx2.strokeStyle = pal.borderStrong; ctx2.lineWidth = 2;
           roundRectPath(ctx2, 76, wbY, leftW - 48, 56, 12); ctx2.fill(); ctx2.stroke();
-          ctx2.direction = 'rtl'; ctx2.textAlign = 'right'; ctx2.fillStyle = '#9A3412'; ctx2.font = '900 22px Zain, sans-serif';
+          ctx2.direction = 'rtl'; ctx2.textAlign = 'right'; ctx2.fillStyle = pal.accentDark; ctx2.font = '900 22px Zain, sans-serif';
           ctx2.fillText('ضمان الشركة المصنعة (SANPOL) المعتمد', 52 + leftW - 42, wbY + 36);
           if (sanpolImg) { const sh = 26, sw = sh * ((sanpolImg.naturalWidth || 1) / (sanpolImg.naturalHeight || 1)); ctx2.drawImage(sanpolImg, 96, wbY + 15, sw, sh); }
-          drawSignoffFooter(ctx2, H - 190, '#FFFBF7', '#F37021', '#C2410C');
+          drawSignoffFooter(ctx2, H - 190, pal.hdrBg, pal.accent, pal.accentDark);
 
-        } else if (tpl === 'executive') {
-          // ==================== CANVAS TEMPLATE 3: التنفيذي (Centered Formal Corporate Dossier) ====================
-          drawBackdrop(ctx1, '#FFFDF9', 'rgba(184,134,11,0.48)', 'rgba(200,162,90,0.24)', false);
-          const tg = ctx1.createLinearGradient(0, 0, W, 0);
-          tg.addColorStop(0, '#8C6214'); tg.addColorStop(0.5, '#D4AF37'); tg.addColorStop(1, '#8C6214');
-          ctx1.fillStyle = tg; ctx1.fillRect(0, 0, W, 14);
-          const hg = ctx1.createLinearGradient(0, 14, 0, 260);
-          hg.addColorStop(0, '#FCF8EE'); hg.addColorStop(1, '#FFFFFF');
-          ctx1.fillStyle = hg; ctx1.fillRect(0, 14, W, 246);
-          ctx1.fillStyle = '#B8860B'; ctx1.fillRect(0, 260, W, 4);
-
-          // Centered Royal-Executive Masthead
-          if (emblemImg) {
-            ctx1.fillStyle = '#FFFDF7'; ctx1.strokeStyle = '#C8A25A'; ctx1.lineWidth = 2.8;
-            roundRectPath(ctx1, W / 2 - 280, 34, 90, 90, 45); ctx1.fill(); ctx1.stroke();
-            const eh = 66, ew = eh * ((emblemImg.naturalWidth || 1) / (emblemImg.naturalHeight || 1));
-            ctx1.drawImage(emblemImg, W / 2 - 280 + (90 - ew) / 2, 34 + (90 - eh) / 2, ew, eh);
-          }
-          if (wordmarkImg) {
-            const wh = 48, ww = wh * ((wordmarkImg.naturalWidth || 1) / (wordmarkImg.naturalHeight || 1));
-            ctx1.drawImage(wordmarkImg, W / 2 - ww / 2 + 40, 36, ww, wh);
-          }
-          if (sanpolImg) {
-            const sh = 32, sw = sh * ((sanpolImg.naturalWidth || 1) / (sanpolImg.naturalHeight || 1));
-            ctx1.drawImage(sanpolImg, W / 2 + 210, 62, sw, sh);
-          }
-          ctx1.direction = 'rtl'; ctx1.textAlign = 'center';
-          ctx1.fillStyle = '#78520D'; ctx1.font = '800 22px Zain, sans-serif';
-          ctx1.fillText('شركة البياتي لتجارة واستيراد المسابح المحدودة — الوكيل الحصري لـ SANPOL', W / 2, 148);
-          ctx1.fillStyle = '#0F172A'; ctx1.font = '900 32px Zain, sans-serif';
-          ctx1.fillText('وثيقة عرض سعر فني ومالي رسمي — OFFICIAL QUOTATION', W / 2, 192);
-
-          // Centered Metadata Ribbon
-          const ribTxt = [
-            `المرجع: ${q.serial || 'Q-0001'}`,
-            `التاريخ: ${q.date ? fmtDate(q.date) : '—'}${q.time ? ' — ' + q.time : ''}`,
-            q.province ? `المحافظة: ${q.province}` : '',
-            q.validity ? `الصلاحية: ${q.validity}` : ''
-          ].filter(Boolean).join('   |   ');
-          ctx1.fillStyle = '#FDF6E3'; ctx1.strokeStyle = '#D4AF37'; ctx1.lineWidth = 2;
-          roundRectPath(ctx1, 120, 208, W - 240, 40, 20); ctx1.fill(); ctx1.stroke();
-          ctx1.fillStyle = '#78520D'; ctx1.font = '900 21px Zain, sans-serif';
-          ctx1.fillText(ribTxt, W / 2, 236, W - 280);
-
-          let y = 284;
-          // Recipient Box
-          ctx1.font = '800 24.5px Zain, sans-serif';
-          const iLines = wrapLinesRtl(ctx1, q.intro || '', W - 168, 4);
-          const dH = Math.max(118, 86 + iLines.length * 32);
-          ctx1.fillStyle = '#FFFDF7'; ctx1.strokeStyle = '#DFC99B'; ctx1.lineWidth = 2.4;
-          roundRectPath(ctx1, 52, y, W - 104, dH, 16); ctx1.fill(); ctx1.stroke();
-          ctx1.fillStyle = '#B8860B'; roundRectPath(ctx1, W - 62, y + 10, 10, dH - 20, 5); ctx1.fill();
-          ctx1.direction = 'rtl'; ctx1.textAlign = 'right';
-          ctx1.fillStyle = '#0F172A'; ctx1.font = '900 34px Zain, sans-serif';
-          ctx1.fillText('إلى: ' + (q.recipient || 'السادة المحترمين'), W - 84, y + 48, W - 168);
-          ctx1.fillStyle = '#334155'; ctx1.font = '800 24.5px Zain, sans-serif';
-          let iy = y + 86; iLines.forEach(l => { ctx1.fillText(l, W - 84, iy); iy += 32; });
-          y += dH + 18;
-
-          if (loadedPhotos.length > 0) {
-            const hh = 350;
-            drawFloatingPhoto(ctx1, loadedPhotos[0].img, 52, y, W - 104, hh, 18, '#DFC99B');
-            y += hh + 20;
-          }
-
-          // Formal 4-Column Executive Specification Table
-          const tH = 122, tW = W - 104, cW = tW / 4;
-          ctx1.fillStyle = '#FFFFFF'; ctx1.strokeStyle = '#C8A25A'; ctx1.lineWidth = 2.4;
-          roundRectPath(ctx1, 52, y, tW, tH, 14); ctx1.fill(); ctx1.stroke();
-          ctx1.fillStyle = '#FCF6E6'; roundRectPath(ctx1, 52, y, tW, 50, 14); ctx1.fill();
-          const cols = [
-            ['اسم / موديل المسبح', q.model || '—'],
-            ['الصنف / المنشأ', q.origin || '—'],
-            ['الأبعاد القياسية', q.dims || '—'],
-            ['الكمية', q.qty || '—']
-          ];
-          cols.forEach((col, i) => {
-            const cx = W - 52 - cW * (i + 1);
-            if (i > 0) {
-              ctx1.strokeStyle = '#DFC99B'; ctx1.lineWidth = 1.6;
-              ctx1.beginPath(); ctx1.moveTo(cx + cW, y); ctx1.lineTo(cx + cW, y + tH); ctx1.stroke();
-            }
-            ctx1.direction = 'rtl'; ctx1.textAlign = 'center';
-            ctx1.fillStyle = '#78520D'; ctx1.font = '900 22px Zain, sans-serif';
-            ctx1.fillText(col[0], cx + cW / 2, y + 34);
-            ctx1.fillStyle = '#0F172A'; ctx1.font = '900 27px Zain, sans-serif';
-            ctx1.fillText(col[1], cx + cW / 2, y + 96, cW - 20);
-          });
-          y += tH + 18;
-
-          // Full-Width Executive Price Banner
-          const pbH = 124;
-          ctx1.save();
-          ctx1.shadowColor = 'rgba(184,134,11,0.14)'; ctx1.shadowBlur = 20; ctx1.shadowOffsetY = 8;
-          const pg = ctx1.createLinearGradient(52, y, W - 52, y);
-          pg.addColorStop(0, '#FAF0D7'); pg.addColorStop(1, '#FFFDF7');
-          ctx1.fillStyle = pg; roundRectPath(ctx1, 52, y, W - 104, pbH, 16); ctx1.fill();
-          ctx1.restore();
-          ctx1.strokeStyle = '#B8860B'; ctx1.lineWidth = 2.8; roundRectPath(ctx1, 52, y, W - 104, pbH, 16); ctx1.stroke();
-          ctx1.fillStyle = '#8C6214'; roundRectPath(ctx1, W - 64, y + 8, 12, pbH - 16, 6); ctx1.fill();
-          ctx1.direction = 'rtl'; ctx1.textAlign = 'right';
-          ctx1.fillStyle = '#78520D'; ctx1.font = '900 23px Zain, sans-serif';
-          ctx1.fillText('القيمة الإجمالية المعتمدة مع التجهيز والتنصيب المجاني', W - 86, y + 46);
-          if (priceWords) {
-            ctx1.fillStyle = '#0F172A'; ctx1.font = '900 26px Zain, sans-serif';
-            ctx1.fillText(priceWords, W - 86, y + 92, W - 540);
-          }
-          ctx1.direction = 'ltr'; ctx1.textAlign = 'left';
-          ctx1.fillStyle = '#8C4A08'; ctx1.font = '900 58px Zain, Arial, sans-serif';
-          ctx1.fillText(priceFmt, 84, y + 82, 420);
-          y += pbH + 18;
-
-          // Technical Specs Card
-          ctx1.font = '800 24.5px Zain, sans-serif';
-          const spL = wrapLinesRtl(ctx1, q.specs || '—', W - 160, 5);
-          const spH = Math.max(140, 82 + spL.length * 32);
-          ctx1.fillStyle = '#FFFFFF'; ctx1.strokeStyle = '#DFC99B'; ctx1.lineWidth = 2.2;
-          roundRectPath(ctx1, 52, y, W - 104, spH, 16); ctx1.fill(); ctx1.stroke();
-          drawSecHdr(ctx1, 'المواصفات الفنية للمسبح', 'SPECIFICATIONS', 80, y + 38, W - 160, '#B8860B', '#EFE3C8', 4);
-          ctx1.direction = 'rtl'; ctx1.textAlign = 'right'; ctx1.fillStyle = '#1E293B'; ctx1.font = '800 24.5px Zain, sans-serif';
-          let sLy = y + 82; spL.forEach(l => { ctx1.fillText(l, W - 82, sLy); sLy += 32; });
-          y += spH + 16;
-
-          const exTheme = { border: '#DFC99B', rad: 16, bar: '#B8860B', barRad: 4, itemBg: '#FFFDF8', itemRad: 10, numBg: '#FDF6E3', numBorder: '#B8860B', numTxt: '#78520D', okBg: '#FDF6E3', okBorder: '#B8860B', okTxt: '#78520D' };
-          y = drawChecklist2Col(ctx1, 'المزايا التصنيعية لمسابح شانبول التركية', 'ADVANTAGES', advItems, false, y, H - 90, exTheme);
-          y = drawChecklist2Col(ctx1, 'يشمل العرض وتفاصيل التنصيب المجاني', 'SCOPE', incItems, true, y, H - 90, exTheme);
-
-          ctx1.fillStyle = '#FCF8EE'; ctx1.fillRect(0, H - 76, W, 76);
-          ctx1.fillStyle = '#B8860B'; ctx1.fillRect(0, H - 76, W, 3.5);
-          ctx1.direction = 'rtl'; ctx1.textAlign = 'right'; ctx1.fillStyle = '#78520D'; ctx1.font = '900 23px Zain, sans-serif';
-          ctx1.fillText(`صفحة 1 من 2   |   المرجع: ${q.serial || 'Q-0001'}`, W - 54, H - 28);
-          ctx1.direction = 'ltr'; ctx1.textAlign = 'left'; ctx1.fillStyle = '#0F172A'; ctx1.font = '900 20px Zain, Arial, sans-serif';
-          ctx1.fillText('ALBAYATI FIBER POOLS • EXCLUSIVE SANPOL AGENT', 54, H - 29);
-
-          // PAGE 2 — EXECUTIVE
-          drawBackdrop(ctx2, '#FFFDF9', 'rgba(184,134,11,0.48)', 'rgba(200,162,90,0.24)', false);
-          ctx2.fillStyle = tg; ctx2.fillRect(0, 0, W, 14);
-          ctx2.fillStyle = '#FCF8EE'; ctx2.fillRect(0, 14, W, 134);
-          ctx2.fillStyle = '#B8860B'; ctx2.fillRect(0, 148, W, 4);
-          ctx2.direction = 'rtl'; ctx2.textAlign = 'center';
-          ctx2.fillStyle = '#0F172A'; ctx2.font = '900 34px Zain, sans-serif';
-          ctx2.fillText('التفاصيل التعاقدية ومتطلبات الموقع والاعتماد الرسمي', W / 2, 74);
-          ctx2.fillStyle = '#78520D'; ctx2.font = '900 22px Zain, sans-serif';
-          ctx2.fillText(`${q.recipient || 'السادة المحترمين'}   •   ${q.serial || 'Q-0001'} — صفحة 2 من 2`, W / 2, 118);
-
-          let y2 = 186;
-          if (extras.length) {
-            const gGap = 24, gw = (W - 104 - gGap * (extras.length - 1)) / extras.length, gh = 280;
-            extras.forEach((it, idx) => {
-              const gx = W - 52 - gw * (idx + 1) - gGap * idx;
-              drawFloatingPhoto(ctx2, it.img, gx, y2, gw, gh, 16, '#DFC99B');
-              if (it.caption) {
-                ctx2.direction = 'rtl'; ctx2.textAlign = 'center'; ctx2.fillStyle = '#0F172A'; ctx2.font = '800 22px Zain, sans-serif';
-                ctx2.fillText(it.caption, gx + gw / 2, y2 + gh + 32, gw - 16);
-              }
-            });
-            y2 += gh + 56;
-          }
-          y2 = drawChecklist2Col(ctx2, 'متطلبات تهيئة الموقع (على الجهة المستفيدة)', 'SITE READINESS', siteItems, false, y2, H - 560, exTheme);
-          const p2End = H - 206;
-          const tH2 = Math.max(290, p2End - y2);
-          ctx2.fillStyle = '#FFFFFF'; ctx2.strokeStyle = '#DFC99B'; ctx2.lineWidth = 2.2;
-          roundRectPath(ctx2, 52, y2, W - 104, tH2, 16); ctx2.fill(); ctx2.stroke();
-          drawSecHdr(ctx2, 'الشروط والأحكام العامة وضمان الجودة', 'TERMS & WARRANTY', 80, y2 + 38, W - 160, '#B8860B', '#EFE3C8', 4);
-          let ty2 = y2 + 86;
-          ctx2.direction = 'rtl'; ctx2.textAlign = 'right'; ctx2.fillStyle = '#0F172A'; ctx2.font = '800 25px Zain, sans-serif';
-          termItems.forEach((t, i) => {
-            if (ty2 > y2 + tH2 - 96) return;
-            ty2 = drawWrapRtl(ctx2, `${i + 1}. ${t}`, W - 84, ty2, W - 172, 34, 3) + 8;
-          });
-          const wbY = y2 + tH2 - 74;
-          ctx2.fillStyle = '#FDF6E3'; ctx2.strokeStyle = '#C8A25A'; ctx2.lineWidth = 2.2;
-          roundRectPath(ctx2, 80, wbY, W - 160, 56, 12); ctx2.fill(); ctx2.stroke();
-          ctx2.fillStyle = '#8C6214'; roundRectPath(ctx2, W - 89, wbY + 6, 9, 44, 4); ctx2.fill();
-          ctx2.direction = 'rtl'; ctx2.textAlign = 'right'; ctx2.fillStyle = '#78520D'; ctx2.font = '900 24px Zain, sans-serif';
-          ctx2.fillText('ضمان الشركة المصنعة (SANPOL) المعتمد وفق أعلى معايير الجودة الأوروبية', W - 110, wbY + 36);
-          if (sanpolImg) { const sh = 30, sw = sh * ((sanpolImg.naturalWidth || 1) / (sanpolImg.naturalHeight || 1)); ctx2.drawImage(sanpolImg, 104, wbY + 13, sw, sh); }
-          drawSignoffFooter(ctx2, H - 190, '#FCF8EE', '#B8860B', '#8C4A08');
-
+          /* === [MOD-150 & MOD-151 END] === */
         } else {
           // ==================== CANVAS TEMPLATE 1: السويسري (Swiss Architectural Precision) ====================
           drawBackdrop(ctx1, '#FFFFFF', 'rgba(30,58,95,0.36)', 'rgba(37,99,235,0.14)', true);
@@ -13390,13 +13229,15 @@
             y += bh + 16;
           }
 
+          /* === [MOD-152 START] Swiss Spec Tiles with Optional System Type === */
           const tiles = [
             ['اسم / موديل المسبح', q.model || '—', '#2563EB'],
-            ['الصنف / المنشأ', q.origin || '—', '#1E3A5F'],
-            ['الأبعاد القياسية', q.dims || '—', '#2563EB'],
-            ['الكمية', q.qty || '—', '#1E3A5F']
+            ['الصنف / المنشأ', q.origin || '—', '#1E3A5F']
           ];
-          const tGap = 14, tW = (W - 104 - tGap * 3) / 4;
+          if (q.systemType) tiles.push(['النظام', q.systemType, '#2563EB']);
+          tiles.push(['الأبعاد القياسية', q.dims || '—', '#2563EB'], ['الكمية', q.qty || '—', '#1E3A5F']);
+          const tGap = 14, tW = (W - 104 - tGap * (tiles.length - 1)) / tiles.length;
+          /* === [MOD-152 END] === */
           tiles.forEach((t, i) => {
             const tx = W - 52 - tW * (i + 1) - tGap * i;
             ctx1.fillStyle = '#FFFFFF'; ctx1.strokeStyle = '#CBD5E1'; ctx1.lineWidth = 2.2;
@@ -13478,6 +13319,9 @@
               }
             });
             y2 += gh + 56;
+          }
+          /* [MOD-151] */ if (sysItems.length) {
+            y2 = drawChecklist2Col(ctx2, 'تفاصيل المنظومة', 'SYSTEM DETAILS', sysItems, false, y2, H - 860, swTheme);
           }
           y2 = drawChecklist2Col(ctx2, 'متطلبات تهيئة الموقع (تُوفّر من قبل الجهة المستفيدة)', 'SITE READINESS', siteItems, false, y2, H - 560, swTheme);
           const p2End = H - 206;
@@ -14709,6 +14553,7 @@
           quoteDraft.intro = def.intro;
           quoteDraft.advantages = [...def.advantages];
           quoteDraft.includes = [...def.includes];
+          /* [MOD-151] */ quoteDraft.systemDetails = [...(def.systemDetails || [])];
           quoteDraft.siteReqs = [...def.siteReqs];
           quoteDraft.terms = [...def.terms];
           quoteDraft.provider = def.provider;
@@ -14751,12 +14596,14 @@
         document.querySelectorAll('[data-qtpl-val]').forEach(btn => {
           btn.addEventListener('click', () => {
             const val = btn.dataset.qtplVal;
-            db.settings.quoteTemplate = (val === 'editorial' || val === 'executive') ? val : 'swiss';
+            /* === [MOD-150 START] Dual-Gradient Magazine + Swiss Handler === */
+            db.settings.quoteTemplate = (val === 'swiss' || val === 'editorial_ocean') ? val : 'editorial';
             persistAllLayers(true);
             syncQuoteTemplateUI();
             if (activeWinId === 'winQuote' && activeQuoteTab === 'preview') renderQuotePreviewHTML();
-            const labels = { swiss: 'السويسري', editorial: 'المجلة', executive: 'التنفيذي' };
+            const labels = { editorial: 'المجلة (كهرماني)', editorial_ocean: 'المجلة (بحري)', swiss: 'السويسري' };
             toast('تم اختيار نموذج عرض السعر: ' + labels[db.settings.quoteTemplate]);
+            /* === [MOD-150 END] === */
           });
         });
         syncQuoteTemplateUI();
