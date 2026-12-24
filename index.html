@@ -5972,7 +5972,7 @@
     <!-- [MOD-89] Tiny Orange Last Backup Date Tag (Bottom-Right) -->
     <div class="home-backup-badge" id="homeBackupBadge" dir="rtl" aria-hidden="true">آخر نسخة: لا يوجد</div>
     <!-- [MOD-85] Tiny Orange Version & Copyright Tag (Bottom-Left) -->
-    <!-- [MOD-157] --><div class="home-ver-badge" dir="ltr" aria-hidden="true">v11.8</div>
+    <!-- [MOD-159] --><div class="home-ver-badge" dir="ltr" aria-hidden="true">v11.9</div>
   </div>
 
   <!-- ==================== SUB-WINDOW 1: INVOICE EDITOR & A4 PREVIEW ==================== -->
@@ -6717,7 +6717,7 @@
       </div>
 
       <!-- رقم إصدار التطبيق — أسفل يسار النافذة -->
-      <!-- [MOD-157] --><div class="vs-app-version" id="vsAppVersion">v11.8</div>
+      <!-- [MOD-159] --><div class="vs-app-version" id="vsAppVersion">v11.9</div>
     </section>
   </div>
   <!-- ==================== [MOD-121.3 END] ==================== -->
@@ -10619,7 +10619,7 @@
 
       /* === [MOD-121.3 START] VELOQ Support Modal Controller === */
     const VELOQ_SUPPORT_CONFIG = {
-      /* [MOD-157] */ appVersion: 'v11.8',
+      /* [MOD-159] */ appVersion: 'v11.9',
       fields: [
         {
           id: 'whatsapp',
@@ -11765,12 +11765,20 @@
         return `مسبح فايبر كلاس تركي أصلي من شركة شانبول (SANPOL) — ${m.arName}، يعمل بـ${m.system}${fin}، مصنّع كقطعة واحدة متكاملة بطبقات عزل ومتانة عالية وطبقة جيلكوت (Gelcoat) نهائية مقاومة للأوساخ والطحالب.`;
       }
 
+      /* === [MOD-158 START] Helper for Current Formatted Quote Time & Auto-Filled Default Date/Time === */
+      function getCurrentQuoteTimeAr() {
+        const now = new Date();
+        let hr = now.getHours();
+        const p = hr >= 12 ? 'مساءً' : 'صباحاً';
+        hr = hr % 12 || 12;
+        return `${String(hr).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} ${p}`;
+      }
       function createDefaultQuoteDraft(seq) {
         return {
           uid: null,
           serial: fmtQuoteSerial(seq || (db.settings.nextQuoteSerial || 1)),
-          date: '',
-          time: '',
+          date: new Date().toISOString().slice(0, 10),
+          time: getCurrentQuoteTimeAr(),
           /* === [MOD-143 START] Clean Empty Model Defaults (User Catalog or Manual Entry Only) === */
           province: '',
           sanpolModel: '',
@@ -12378,11 +12386,14 @@
             </div>
             <div style="display:flex; align-items:center; gap:10px;">
               ${sanpolSrc ? `<img src="${sanpolSrc}" style="height:18px; width:auto;" alt="SANPOL" />` : ''}
-              <div style="text-align:left; border-right:2px solid ${pal.accent}; padding-right:10px;">
+              <!-- === [MOD-158 START] Dedicated Stacked Issue Date & Time Block in Header === -->
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:1px; text-align:left; border-right:2px solid ${pal.accent}; padding-right:10px; min-width:155px;">
                 <div style="font-size:12px; font-weight:900; color:${pal.accentDark};">مجلة عرض السعر الرسمي</div>
-                <div class="ltr-iso" style="font-size:14.5px; font-weight:900; color:#0F172A;">${esc(q.serial || 'Q-0001')}</div>
-                <div class="ltr-iso" style="font-size:11px; font-weight:800; color:#475569;">${esc(q.date ? fmtDate(q.date) : '—')}${q.time ? ' | ' + esc(q.time) : ''}</div>
+                <div style="font-size:14.5px; font-weight:900; color:#0F172A;"><span class="ltr-iso">${esc(q.serial || 'Q-0001')}</span></div>
+                ${q.date ? `<div style="font-size:11px; font-weight:800; color:#1E293B; line-height:1.3;">تاريخ الإصدار: <span class="ltr-iso" style="font-weight:900; color:#0F172A;">${esc(fmtDate(q.date))}</span></div>` : ''}
+                ${q.time ? `<div style="font-size:11px; font-weight:800; color:#475569; line-height:1.3;">وقت الإصدار: <span style="font-weight:900; color:#1E293B;">${esc(q.time)}</span></div>` : ''}
               </div>
+              <!-- === [MOD-158 END] === -->
             </div>
           </div>
           <div class="q-ed-spread">
@@ -12761,13 +12772,23 @@
           const sh = 34, sw = sh * ((sanpolImg.naturalWidth || 1) / (sanpolImg.naturalHeight || 1));
           ctx1.drawImage(sanpolImg, 440, 74, sw, sh);
         }
-        ctx1.fillStyle = pal.accent; ctx1.fillRect(410, 44, 4, 108);
-        ctx1.direction = 'rtl'; ctx1.textAlign = 'left'; ctx1.fillStyle = pal.accentDark; ctx1.font = '900 23px Zain, sans-serif';
-        ctx1.fillText('مجلة عرض السعر الرسمي', 56, 74);
-        ctx1.direction = 'ltr'; ctx1.textAlign = 'left'; ctx1.fillStyle = '#0F172A'; ctx1.font = '900 30px Zain, Arial, sans-serif';
-        ctx1.fillText(q.serial || 'Q-0001', 56, 114);
-        ctx1.fillStyle = '#475569'; ctx1.font = '800 21px Zain, sans-serif';
-        ctx1.fillText(`${q.date ? fmtDate(q.date) : '—'}${q.time ? ' | ' + q.time : ''}`, 56, 148);
+        /* === [MOD-158 START] Dedicated Stacked Issue Date & Time in Canvas HD Header === */
+        ctx1.fillStyle = pal.accent; ctx1.fillRect(410, 30, 4, 138);
+        ctx1.direction = 'rtl'; ctx1.textAlign = 'left'; ctx1.fillStyle = pal.accentDark; ctx1.font = '900 22px Zain, sans-serif';
+        ctx1.fillText('مجلة عرض السعر الرسمي', 52, 58);
+        ctx1.direction = 'ltr'; ctx1.textAlign = 'left'; ctx1.fillStyle = '#0F172A'; ctx1.font = '900 28px Zain, Arial, sans-serif';
+        ctx1.fillText(q.serial || 'Q-0001', 52, 92);
+        let dtY = 126;
+        if (q.date) {
+          ctx1.direction = 'rtl'; ctx1.textAlign = 'left'; ctx1.fillStyle = '#1E293B'; ctx1.font = '900 20.5px Zain, sans-serif';
+          ctx1.fillText('تاريخ الإصدار: ' + fmtDate(q.date), 52, dtY);
+          dtY += 30;
+        }
+        if (q.time) {
+          ctx1.direction = 'rtl'; ctx1.textAlign = 'left'; ctx1.fillStyle = '#475569'; ctx1.font = '800 20.5px Zain, sans-serif';
+          ctx1.fillText('وقت الإصدار: ' + q.time, 52, dtY);
+        }
+        /* === [MOD-158 END] === */
 
         // 2-Column Editorial Spread Geometry
         const sideX = 52, sideW = 600, mainX = sideX + sideW + 28, mainW = W - 52 - mainX;
